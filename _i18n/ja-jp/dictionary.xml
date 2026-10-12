@@ -3738,6 +3738,10 @@
   <block id="06b44c661a84a26e0ce1a017b3a10bf5" category="list-text">エンタープライズゲートウェイまたはプロキシサービスを使用するには、*OpenAI互換プロキシ*を使用します。</block>
   <block id="06cec8d93319a0a41f62ded52e6e388b" category="list-text">*OpenAI互換プロキシ* — エンタープライズゲートウェイまたはプロキシサービスを使用して、サポートされているモデルに接続します。</block>
   <block id="b1cda2c8041bdb2e7c757f55bc07d4e0" category="list-text">プロバイダータイプの選択：OpenAI、OpenAI互換プロキシ、またはAnthropic</block>
-  <block id="a9e0ed29bcf0eb9114558aea8e38b3dd" category="paragraph"><block ref="ab74dc1a527eb39bc2a75230306dc5a0" category="inline-link-macro-rx"></block>。.プロバイダーエンドポイントの入力を求められた場合は、選択したプロバイダーパスのエンドポイントURLを入力してください。.*ユーザー名*フィールドに、プロバイダのパスで必要な場合は、ユーザー名またはSSO IDを入力してください。.*APIキー*フィールドに、選択したプロバイダーパスから取得したAPIキーを貼り付けてください。.リストからモデルを選択してください。.設定内容を確認し、*保存*を選択してください。</block>
-  <block id="3202e0a5b24589a1f3bedee597ddb7d9" category="paragraph">+ 設定を保存する前に、プロバイダーの種類、エンドポイントURL、APIキー、および選択したモデルを確認してください。</block>
+  <block id="cf72c8170aef768cae71f4e2a449acaf" category="list-text">プロバイダーエンドポイントの入力を求められた場合は、選択したプロバイダーパスのエンドポイントURLを入力してください。</block>
+  <block id="d78f26f4373007724d98776e20cd9322" category="list-text">*ユーザー名*フィールドに、プロバイダのパスで必要な場合は、ユーザー名またはSSO IDを入力してください。</block>
+  <block id="b2914c614292093e506dbf4a10fd671c" category="list-text">*APIキー*フィールドに、選択したプロバイダーパスから取得したAPIキーを貼り付けてください。</block>
+  <block id="73d0a6de3953116536b1666d0db7c78a" category="list-text">リストからモデルを選択してください。</block>
+  <block id="f646c307a4396cd41f6593ce84be57d7" category="list-text">設定内容を確認し、*保存*を選択してください。</block>
+  <block id="26033ba1ab8ce1319bdb0de963d1cdcc" category="paragraph">設定を保存する前に、プロバイダーの種類、エンドポイントのURL、APIキー、および選択したモデルを確認してください。</block>
 </blocks>
