@@ -457,7 +457,6 @@
   <block id="6fc0cd97e3282b970c695d7dbeebf3f2" category="list-text">vSphere 7.0u3以降、仮想ハードウェアバージョン19以降</block>
   <block id="fea0f702d4271201382c08e403cebafd" category="admonition">コンソールエージェントは、UIDとGIDの範囲として19000から19200を予約します。この範囲は固定されており、変更できません。ホスト上で動作するサードパーティ製ソフトウェアがこの範囲内のUIDまたはGIDを使用している場合、エージェントのインストールは失敗します。NetAppでは、競合を避けるため、サードパーティ製ソフトウェアがインストールされていないホストを使用することをお勧めします。</block>
   <block id="e19ab56fe7d068f23f59ec27ff41af1f" category="paragraph">NetApp Consoleのローカル展開では、サービス間通信に固定アドレス空間が使用されます。内部ネットワークには、IPアドレス範囲10.42.0.0/16と10.43.0.0/16が使用されます。Console のローカル展開を展開する前に、これらのIPアドレス範囲が、Console のローカル展開で使用可能なVLAN上の他のVM、DHCPスコープ、DNSレコード、またはロードバランサーのVIPプールに割り当てられていないことを確認してください。</block>
-  <block id="7f8d694395341d127a68a60f906b9eb5" category="paragraph">エージェントのインターフェースのIPアドレスを変更する方法については、ナレッジベースの記事「Agent IP conflict with existing network」を参照してください。</block>
   <block id="1b21b0d71706897b69f108572c444d40" category="list-text">ハイパーバイザ</block>
   <block id="06cfdcafd69514150ade31a714fa78db" category="list-text">サポートされているオペレーティングシステムを実行することが認定されたベアメタルまたはホスト型ハイパーバイザーが必要です。</block>
   <block id="96c5b00de0b07499da2e803348fefa3a" category="list-text">[[podman-versions]]オペレーティングシステムとコンテナの要件</block>
@@ -3419,7 +3418,6 @@
   <block id="69c0257b1ba8a3ba7687d4f7a9883d7f" category="list-text">保管状況が変化した際に、適切なチームにアラートが届くように、メールとWebhookの通知チャネルを設定してください。Webhookは、既存の監視ツールやインシデント管理ツールと連携します。</block>
   <block id="00c24ecc0e9a6f1c6a5202f40e8c96c1" category="paragraph">コンソールのローカル展開は、オンプレミス ONTAP クラスターと NetApp Backup and Recovery をサポートしています。Active Directory と連携してフェデレーション認証を実現し、ローカルユーザー向けの多要素認証もサポートしています。</block>
   <block id="be6ca74d1ea996c7c4fe59d3f22d39a4" category="paragraph">コンソールローカル展開は、ポリシーベースのプロビジョニング、自動コンプライアンスチェック、および完全なデータ主権を必要とする大規模なオンプレミス ONTAP 環境を持つ組織に最適です。</block>
-  <block id="70b86d6aa7fb00fd1d760b33b8607159" category="inline-link-macro">NetApp Console のローカルデプロイメントについて説明します^。</block>
   <block id="0161e3d40bdbea6ca6998c8c60165b33" category="section-title">機能比較</block>
   <block id="21021ea0e52be8e9c599f4dff41e5be0" category="cell">機能</block>
   <block id="23dad8eedc041cc12dbd56726f7f5a94" category="cell">はい（Console エージェントが必要です）</block>
@@ -3455,7 +3453,6 @@
   <block id="5d888c34f4251b9bdd3ba8412b69ff87" category="cell">マーケットプレイスのサブスクリプションとライセンス持ち込み</block>
   <block id="c7eca4d9dd171fc4b4a21c3425a47aa6" category="cell">ライセンス持ち込み（BYOL）</block>
   <block id="5ceffe99385ecce35b5a538a16ca57cb" category="paragraph"><block ref="dc7c11e9da585b9fa1e35ca44da95ccc" category="inline-link-rx"></block>。</block>
-  <block id="f64bf1d04df251b82d06554b478f9ae4" category="paragraph"><block ref="f64bf1d04df251b82d06554b478f9ae4" category="inline-link-macro-rx"></block></block>
   <block id="955bb7127a670884e7aac906d810238a" category="sidebar">コンソールローカルデプロイメントAPIリファレンス</block>
   <block id="7886cf4f03a683503e8235a0eef59e73" category="list-text">*Anthropic*はAnthropicのClaudeモデル用です。</block>
   <block id="dc666edc3ed6edcb6babcae67d26fcd2" category="list-text">Console ローカル展開ソフトウェアを<block ref="5574d9b8352359225831a51c7e6c17ee" category="inline-link-macro-rx"></block>からダウンロードしてください。</block>
@@ -3744,4 +3741,8 @@
   <block id="73d0a6de3953116536b1666d0db7c78a" category="list-text">リストからモデルを選択してください。</block>
   <block id="f646c307a4396cd41f6593ce84be57d7" category="list-text">設定内容を確認し、*保存*を選択してください。</block>
   <block id="26033ba1ab8ce1319bdb0de963d1cdcc" category="paragraph">設定を保存する前に、プロバイダーの種類、エンドポイントのURL、APIキー、および選択したモデルを確認してください。</block>
+  <block id="81d1e7a3b14de10c56b06058647a18fc" category="inline-link-macro">仮想マシンのインターフェイスのIPアドレスを変更する方法を学習します。</block>
+  <block id="91e8c43ac47611ef9752c24803152f9b" category="paragraph"><block ref="91e8c43ac47611ef9752c24803152f9b" category="inline-link-macro-rx"></block></block>
+  <block id="52ae244e9f2a39b24f6e7062c06f1548" category="inline-link-macro">NetApp Consoleのローカル展開について説明します。</block>
+  <block id="a8f4a115cb2472a4344e18b6a59c28a7" category="paragraph"><block ref="a8f4a115cb2472a4344e18b6a59c28a7" category="inline-link-macro-rx"></block></block>
 </blocks>
