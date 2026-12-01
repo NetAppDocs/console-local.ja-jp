@@ -4723,7 +4723,6 @@
   <block id="9f2963feca967b41f82ad4195b2cf7e7" category="list-text">*検出*ページで、*Unified Managerアドレス*、*ユーザー名*、*パスワード*を入力し、*次へ*を選択します。</block>
   <block id="48bbfbfa48d8a0aa9c95d79296c6769f" category="paragraph">Consoleローカル展開では、Unified Managerに接続し、インポート可能なリソースを検出します。Unified Managerには何も変更はありません。</block>
   <block id="4fb936da7ab03104c990bde9f236f172" category="paragraph">検出が失敗してウィザードを終了した場合は、*移行* テーブルの実行に対して *再検出* を選択して、リソースを再度検出してください。</block>
-  <block id="2259005817ec539513c472d2b7b1d16f" category="list-text">*リソースの確認と検証*ページで、各セクションを確認し、必要に応じて選択内容を更新します。デフォルトでは、Consoleローカルデプロイメントでは、対象となるすべてのリソースが選択されます。</block>
   <block id="e8f33e71e49bdb829dfe7157678fda06" category="list-text">*Clusters*で、移行する各クラスターのONTAP管理者パスワードを入力します。ユーザー名のデフォルトは<block ref="21232f297a57a5a743894a0e4a801fc3" prefix=" " category="inline-code"></block>です。ユーザー名が空欄の場合は、入力してください。移行しないクラスターのチェックボックスをオフにしてください。</block>
   <block id="8b845337e9e810e4c595c91743fcd324" category="paragraph">複数のクラスターのパスワードを一度に更新するには、*パスワードの更新*一括操作を使用します。この操作はパスワードのみを変更し、ユーザー名は変更しません。</block>
   <block id="0d0b531af7e98dfb2a795e8d7860cca8" category="paragraph">Consoleローカルデプロイメントは、選択したクラスタを*Unified Manager Fleet*という名前のフリートに追加します。</block>
@@ -5739,4 +5738,8 @@
   <block id="bb9f5114df569c66d5678781a29f9c65" category="paragraph">リリース5.1.0では、TCPポート22、443、および6443を除く、NetApp Consoleのローカル環境へのすべてのインバウンドトラフィックをブロックします。Webインターフェイス用のTCPポート9083など、他のポートを使用する統合は、インストールまたはアップグレード後に機能しなくなるため、アップグレードする前に、ポート443のHTTPSなど、許可されたポートに変更してください。必要最低限のポートのみを開放しておくことで、セキュリティ体制を大幅に強化できます<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block>。</block>
   <block id="5864a64e79490ca23067e45a1c9f4ddc" category="section-title">お客様のNetApp環境の規模に基づいてデプロイを選択してください</block>
   <block id="b5ae8c52170607368232c31be5358a47" category="paragraph">管理する予定のストレージシステムの数に基づいて、NetApp Consoleローカル展開をインストールする際に、小、中、大（プレビュー）の展開サイズを選択できるようになりました。環境の拡大に合わせてサイズを大きくすることはできますが、小さいサイズに戻すことはできません。<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block>および<block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>。</block>
+  <block id="332c5ee23c62d09df03f0747c1bb5968" category="inline-link-macro">デプロイメントのサイズについて</block>
+  <block id="984e0739ecf0e8db6949b7d5df255f82" category="list-text">Unified Managerのシステム数は、Consoleローカル展開サイズの上限を下回っている必要があります。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
+  <block id="7709800a48a4e19454f8b7dac74b8c18" category="paragraph">Unified Managerのシステム数が、Consoleローカル展開サイズの制限を下回っていることを確認してください。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
+  <block id="33fdcfb726a4875fdaa3f9ae8bd50952" category="list-text">「リソースの確認と検証」ページで、各セクションを確認し、必要に応じて選択内容を更新してください。デフォルトでは、Consoleローカルデプロイメントでは、対象となるすべてのリソースが選択されます。Unified Managerのシステム数がお客様のConsoleローカルデプロイメントサイズの制限に達すると、ウィザードにエラーが表示されます。</block>
 </blocks>
