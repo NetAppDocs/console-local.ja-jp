@@ -4600,8 +4600,6 @@
   <block id="7a4a5bd42be69cf736b1f75b1dd6aa9f" category="section-title">StorageGRIDシステムの証明書を更新する</block>
   <block id="96645ffed062e3a54c697e2cd35c556b" category="paragraph">証明書なしで追加したStorageGRIDシステムに有効な証明書をインストールするか、すでに証明書があるシステムの証明書を更新して、Consoleローカル環境とStorageGRID間の接続のセキュリティを確保します。</block>
   <block id="78fe42a06692703f1fb8826a6e78754a" category="paragraph">証明書なしで続行すると、右側のパネルに警告が表示されます。システムが保留状態の間は*Enter system*ボタンは表示されず、システムが劣化状態の間は使用できません。</block>
-  <block id="98bbe1b0ef56ed2baab3af52156c6360" category="paragraph">スーパー管理者、組織管理者、またはストレージ管理者ロールを持つユーザーは、Consoleのローカル環境からGrid Managerを開くことができます。.手順 .*Systems*ページでStorageGRIDシステムを選択し、右側のパネルで*Enter system*を選択します。.Grid Managerに有効な証明書をインストールします。手順については、<block ref="b22c43adadd465553c2888778ad4bf93" category="inline-link-rx"></block>を参照してください。</block>
-  <block id="028a0feacf80e0a017a0e9018075f06d" category="paragraph">+ 「構成」を選択し、次に「証明書」を選択します。.「戻る」を選択してConsoleローカル展開に戻ります。.右側のパネルで、警告内の「証明書を更新する」リンクを選択するか、メニュー（⋮）を開いて「証明書を更新する」を選択します。次に「更新」を選択します。</block>
   <block id="2426996884a0ae9448685fa430e5fba9" category="section-title">Eシリーズ システムの追加</block>
   <block id="5c198a1c6197bb853b2ffa6efee82aa9" category="paragraph">Eシリーズ システムをフリートに追加して、他のストレージシステムと並行してその容量とボリュームを監視できるようにします。</block>
   <block id="fdeda9656c789e152fd743d0bb385177" category="list-text">*システムを追加*を選択し、次に*Eシリーズ*を選択します。</block>
@@ -5742,4 +5740,10 @@
   <block id="984e0739ecf0e8db6949b7d5df255f82" category="list-text">Unified Managerのシステム数は、Consoleローカル展開サイズの上限を下回っている必要があります。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
   <block id="7709800a48a4e19454f8b7dac74b8c18" category="paragraph">Unified Managerのシステム数が、Consoleローカル展開サイズの制限を下回っていることを確認してください。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
   <block id="33fdcfb726a4875fdaa3f9ae8bd50952" category="list-text">「リソースの確認と検証」ページで、各セクションを確認し、必要に応じて選択内容を更新してください。デフォルトでは、Consoleローカルデプロイメントでは、対象となるすべてのリソースが選択されます。Unified Managerのシステム数がお客様のConsoleローカルデプロイメントサイズの制限に達すると、ウィザードにエラーが表示されます。</block>
+  <block id="f65ba2aed764df6d26b463b1e1d8b237" category="paragraph">スーパー管理者、組織管理者、またはストレージ管理者ロールを持つユーザーは、Consoleのローカル環境からGrid Managerを開くことができます。</block>
+  <block id="034ab09dc618503356ca820aa7694620" category="list-text">*Systems*ページでStorageGRIDシステムを選択し、右側のパネルで*Enter system*を選択します。</block>
+  <block id="a764860b0ff14358dc61c3e16bbf03cd" category="list-text">Grid Managerに有効な証明書をインストールします。手順については、<block ref="b22c43adadd465553c2888778ad4bf93" category="inline-link-rx"></block>を参照してください。</block>
+  <block id="d25e6dc50b048f62be088974e11243f9" category="paragraph">*構成*を選択し、次に*証明書*を選択します。</block>
+  <block id="e4326c3e64913f4f36fe0d1538b16ba8" category="list-text">「戻る」を選択してConsoleローカル展開に戻ります。</block>
+  <block id="7175d90d7985689e77d4f73a280995fc" category="list-text">右側のパネルで、警告内の「証明書を更新する」リンクを選択するか、メニュー（⋮）を開いて「証明書を更新する」を選択します。次に「更新」を選択します。</block>
 </blocks>

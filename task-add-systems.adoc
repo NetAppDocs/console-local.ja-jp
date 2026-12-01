@@ -91,9 +91,17 @@ Grid Managerユーザーがルートアクセスまたはメトリッククエ�
 
 証明書なしで続行すると、右側のパネルに警告が表示されます。システムが保留状態の間は*Enter system*ボタンは表示されず、システムが劣化状態の間は使用できません。
 
-スーパー管理者、組織管理者、またはストレージ管理者ロールを持つユーザーは、Consoleのローカル環境からGrid Managerを開くことができます。.手順 .*Systems*ページでStorageGRIDシステムを選択し、右側のパネルで*Enter system*を選択します。.Grid Managerに有効な証明書をインストールします。手順については、 https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["カスタム管理インターフェイス証明書を追加する"^]を参照してください。
+スーパー管理者、組織管理者、またはストレージ管理者ロールを持つユーザーは、Consoleのローカル環境からGrid Managerを開くことができます。
 
-+ 「構成」を選択し、次に「証明書」を選択します。.「戻る」を選択してConsoleローカル展開に戻ります。.右側のパネルで、警告内の「証明書を更新する」リンクを選択するか、メニュー（⋮）を開いて「証明書を更新する」を選択します。次に「更新」を選択します。
+.手順
+. *Systems*ページでStorageGRIDシステムを選択し、右側のパネルで*Enter system*を選択します。
+. Grid Managerに有効な証明書をインストールします。手順については、 https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["カスタム管理インターフェイス証明書を追加する"^]を参照してください。
++
+*構成*を選択し、次に*証明書*を選択します。
+
+. 「戻る」を選択してConsoleローカル展開に戻ります。
+. 右側のパネルで、警告内の「証明書を更新する」リンクを選択するか、メニュー（⋮）を開いて「証明書を更新する」を選択します。次に「更新」を選択します。
+
 
 
 
