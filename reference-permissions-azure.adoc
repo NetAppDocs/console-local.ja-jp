@@ -1,0 +1,94 @@
+---
+sidebar: sidebar 
+permalink: reference-permissions-azure.html 
+keywords: azure, permissions, service principal, blob storage, backup and recovery, search and restore 
+summary: Microsoft EntraサービスプリンシパルがNetApp Backup and Recovery（NetApp Consoleのローカル展開）で必要とするAzure権限を確認します。 
+---
+= NetApp Console ローカル展開での NetApp Backup and Recovery に対する Azure のアクセス許可
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Backup and Recoveryに必要なAzureの権限を付与して、NetApp Consoleのローカル展開でBlob Storage内のBackup and Recoveryリソースを管理できるようにします。
+
+Consoleローカル展開に資格情報を追加するMicrosoft Entraサービスプリンシパルに権限を割り当てます。Consoleローカル展開VMは、これらの資格情報を使用してAzure APIリクエストを行います。
+
+
+
+[[required-azure-permissions-for-backup-and-recovery]]
+== バックアップとリカバリに必要なAzure権限
+
+標準的なバックアップおよびリカバリ操作のために、以下の権限を付与してください：
+
+* Microsoft.Storage/storageAccounts/listkeys/action
+* Microsoft.Storage/storageAccounts/read
+* Microsoft.Storage/storageAccounts/write
+* Microsoft.Storage/storageAccounts/blobServices/containers/read
+* Microsoft.Storage/storageAccounts/listAccountSas/action
+* Microsoft.Resources/subscriptions/locations/read
+* Microsoft.Resources/subscriptions/resourceGroups/read
+* Microsoft.Resources/subscriptions/resourcegroups/resources/read
+* Microsoft.Resources/subscriptions/resourceGroups/write
+* Microsoft.Storage/storageAccounts/managementPolicies/read
+* Microsoft.Storage/storageAccounts/managementPolicies/write
+* Microsoft.Authorization/locks/write
+* Microsoft.Authorization/locks/read
+
+
+これらの権限を持つカスタムロールを作成できます。プレースホルダを置き換え、バックアップ ストレージリソースを含む最も狭いスコープでロールを割り当てます。
+
+[source, json]
+----
+{
+  "Name": "NetApp Backup and Recovery",
+  "Description": "Permissions required for NetApp Backup and Recovery.",
+  "Actions": [
+    "Microsoft.Storage/storageAccounts/listkeys/action",
+    "Microsoft.Storage/storageAccounts/read",
+    "Microsoft.Storage/storageAccounts/write",
+    "Microsoft.Storage/storageAccounts/blobServices/containers/read",
+    "Microsoft.Storage/storageAccounts/listAccountSas/action",
+    "Microsoft.Resources/subscriptions/locations/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/read",
+    "Microsoft.Resources/subscriptions/resourcegroups/resources/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/write",
+    "Microsoft.Storage/storageAccounts/managementPolicies/read",
+    "Microsoft.Storage/storageAccounts/managementPolicies/write",
+    "Microsoft.Authorization/locks/write",
+    "Microsoft.Authorization/locks/read"
+  ],
+  "NotActions": [],
+  "AssignableScopes": [
+    "/subscriptions/{subscriptionId}"
+  ]
+}
+----
+
+
+[[additional-azure-permissions-for-advanced-backup-and-recovery-operations]]
+== 高度なバックアップおよびリカバリ操作のための追加のAzure権限
+
+高度なバックアップおよびリカバリ操作、ならびに検索および復元を行うために、以下の追加権限を付与してください：
+
+* Microsoft.KeyVault/vaults/accessPolicies/write
+* Microsoft.KeyVault/vaults/read
+* Microsoft.ManagedIdentity/userAssignedIdentities/assign/action
+* Microsoft.Network/networkInterfaces/delete
+* Microsoft.Network/networkInterfaces/read
+* Microsoft.Network/networkSecurityGroups/delete
+* Microsoft.Network/privateDnsZones/read
+* Microsoft.Network/privateDnsZones/write
+* Microsoft.Network/privateEndpoints/read
+* Microsoft.Network/privateEndpoints/write
+* Microsoft.Network/virtualNetworks/join/action
+* Microsoft.Resources/deployments/delete
+
+
+現在のデスティネーションの要件については、 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html["NetApp Backup and Recoveryのバックアップ先を設定する"^]を参照してください。
+
+権限を設定したら、link:task-adding-azure-accounts.html["Consoleのローカル展開にAzureの資格情報を追加する"]。

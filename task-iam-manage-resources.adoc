@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-manage-resources.html 
 keywords: resource, hierarchy, association, access, resource permissions, resource hierarchy, iam, identity and access management 
-summary: ユーザーをフリートとフォルダーに追加することで、NetApp Console ローカル展開組織のリソースへのユーザーアクセスを制御します。フリートレベルでユーザーにアクセス権を付与します。 
+summary: NetApp Consoleのローカル展開組織内のフリートとフォルダにリソースを追加してユーザーアクセスを制御し、フリートレベルでアクセスを許可します。 
 ---
 = フォルダーとフリート内のリソースを NetApp Console ローカル展開で管理する
 :hardbreaks:

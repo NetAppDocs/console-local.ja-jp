@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: Active IQ Unified Managerから移行した場合、一部のグラフにはインポートした履歴が表示されます。link:reference-aiqum-metrics-mapping.html["どのグラフにインポートされた履歴が表示され、どの履歴が引き継がれないかを確認します。"]

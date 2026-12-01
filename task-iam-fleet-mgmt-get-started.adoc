@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-fleet-mgmt-get-started.html 
 keywords: iam, quick start, get started, get started with iam, identity and access management 
-summary: NetApp Console のローカル展開において、フォルダとフリート階層を作成し、メンバーを追加し、リソースを追加し、それらのリソースを適切なフリートに配置することで、IDとアクセス管理を設定します。 
+summary: フォルダやフリートを作成し、リソースを追加し、必要なロールを持つメンバーを追加することで、NetApp Consoleのローカル展開におけるIDとアクセスを設定します。 
 ---
 = NetApp Console ローカル展開でのIDとアクセス管理の開始
 :hardbreaks:
@@ -14,45 +14,58 @@ summary: NetApp Console のローカル展開において、フォルダとフ�
 
 
 [role="lead"]
-NetApp Console のローカル展開では、フォルダとフリートの階層を設定し、メンバーと初期権限を追加し、適切なチームがアクセスして管理できるように、リソースを適切なフリートに追加して配置します。
+NetApp Consoleのローカル展開で、フォルダとフリートを作成してリソースを追加し、メンバーに必要なロールを付与します。
 
 .必要なアクセスロール
-スーパー管理者、組織管理者、フォルダ管理者、またはフリート管理者。link:reference-iam-predefined-roles.html["アクセスロールについて"]。
+組織管理者またはスーパー管理者。link:reference-iam-predefined-roles.html["アクセスロールについて"]。
 
-初期設定を完了するには、*Organization admin* または *Super admin* のロールが必要です。セットアップ後は、組織の変更に応じて、リソース、メンバーアクセス、およびフリートアクセスを管理します。
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["1"]リソースの追加または検出
+
+[[sign-in-for-the-first-time]]
+== 初めてログインする
+
+NetApp Consoleローカル環境に最初にサインインしたユーザには、*組織管理者*および*Console運用管理者*のロールのみが自動的に割り当てられます。これらのロールを使用して、そのユーザは他のメンバーを追加し、メンバーの追加に必要なEメールサーバなど、Console > システム構成ページのすべての設定を行います。そのユーザは、ロールを追加することなくActive IQ Unified Managerから移行することもできます。link:task-aiqum-migrate-console.html["Active IQ Unified Managerからの移行方法"]。
+
+他の管理者を追加した後、最初のユーザーがこれらの役割を保持するか、それとも1人以上の他のユーザーにこれらの役割を移すかを決定します。link:concept-iam-choose-roles.html#plan-first-user-roles["アクセスロールの選択方法を確認する"]。
+
+
+
+[[set-up-your-organization]]
+== 組織のセットアップ
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["1"]フォルダとフリート階層を作成する
 [role="quick-margin-para"]
-Console のローカル展開にシステムを追加します。初期設定時には、通常、デフォルトのフリートが選択されている状態でシステムが追加されます。
-
-[role="quick-margin-para"]
-リソースの作成方法や検出方法について説明します。
-
-[role="quick-margin-list"]
-* https://docs.netapp.com/us-en/storage-management-ontap-onprem/index.html["オンプレミス ONTAP クラスター"^]
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["2"]フォルダとフリート階層を作成する
-[role="quick-margin-para"]
-自社の組織構造に合わせて、追加のフリートとフォルダを作成します。
+自社のビジネス構造に合わせて、フォルダとフリートを作成してください。Consoleローカル展開ではデフォルトのフリートが1つ作成されるため、小規模な組織はこの手順を省略できます。
 
 [role="quick-margin-para"]
 link:task-iam-manage-folders-fleets.html["フォルダとフリートを使ってリソースを整理する方法を説明します。"].
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["3つ"]リソースを適切なフリートに関連付ける
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["2"]適切なフリートにリソースを追加する
 [role="quick-margin-para"]
-コンソールのローカルデプロイメントでシステムを追加または検出すると、そのリソースは現在選択されているフリートに自動的に関連付けられます。システムを適切なチームが利用できるようにするには、組織階層内の適切なフリートにシステムを関連付けます。
+フリートを選択し、システムを追加します。Consoleのローカル環境への導入では、各システムが選択されたフリートに自動的に配置されます。初期セットアップ時には、通常、デフォルトのフリートが選択されます。システムを他のフリートで利用できるようにするには、システムをそれらのフリートに関連付けます。
 
 [role="quick-margin-list"]
-* link:task-iam-manage-resources.html["フォルダとフリート内のリソースを管理する方法について説明します。"].
+* link:task-add-systems.html["ストレージシステムを NetApp Console ローカル展開に追加する"]
+* link:task-iam-manage-resources.html["フォルダとフリート内のリソースを管理する方法について説明します。"]
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["4"]メンバーを追加し、開始時の権限を割り当てる
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["3つ"]メンバーを追加して役割を割り当てる
 [role="quick-margin-para"]
-メンバーを追加し、管理対象に基づいて、組織、フォルダ、またはフリートレベルで役割を割り当てます。
+各メンバーが管理する内容に基づいてメンバーを追加し、組織、フォルダ、またはフリートレベルでロールを割り当てます。
+
+
+NOTE: メンバーを追加する前に、メールサーバを設定してください。Consoleローカル展開では、メールサーバ経由で招待状が送信されるためです。ディレクトリユーザやグループを追加するには、ディレクトリサービスも統合する必要があります。link:task-console-configure-notifications-delivery.html#configure-an-email-server["メールサーバーの設定方法"]。link:task-iam-active-directory-integrate.html["ディレクトリサービスとの統合方法をご確認ください"]。
 
 [role="quick-margin-para"]
-link:task-iam-manage-members-permissions.html["メンバーとその権限を管理する方法を説明します"].
+まず役割を計画し、それからメンバーを追加してください：
+
+[role="quick-margin-list"]
+* link:concept-iam-choose-roles.html["NetApp Consoleローカル展開ユーザーのアクセスロールを選択してください"]
+* link:task-iam-manage-members-permissions.html["メンバーとその権限を管理する方法を説明します"]
+
+
+[role="quick-margin-para"]
+別のユーザーに特定のフリートのセットアップを完了させるには、そのユーザーに該当するフリートの*フォルダまたはフリート管理者*ロールを割り当てます。
 
 
 

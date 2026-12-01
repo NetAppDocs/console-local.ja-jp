@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: task-console-events-monitor.html 
+keywords: events, events feed, event types, operational events, netapp console local 
+summary: NetApp Consoleのローカル環境でライブイベントフィードを表示して、環境全体における個々の運用上の事象を確認します。 
+---
+= NetApp Consoleローカル展開でのイベントの表示
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Consoleローカル展開のイベントタブを使用すると、アラートタブに表示されるステートフルなアラートとは別に、環境全体にわたる個別の運用上の事象のライブフィードを確認できます。
+
+.必須アクセスロール
+すべてのロール。イベントは、閲覧権限のあるリソースに関するもののみ表示されます。link:reference-iam-predefined-roles.html["アクセスロールについて"]。
+
+イベントとは、ボリュームの自動サイズ変更や、ボリュームに対するAutonomous Engineの操作など、ある時点で何らかの事象が発生したことを記録するものです。アラートとは異なり、イベントにはオープン状態や解決済み状態はありません。「イベント」タブで確認したり閉じたりする項目はありません。アラートが解決された場合、それはイベントとして表示されず、アラート自体の履歴に記録されます。
+
+
+NOTE: 「イベント」タブには、過去3日間の記録が保持されます。このウィンドウは設定変更できません。3日以上前のイベントは自動的に削除されます。
+
+
+
+[[view-the-events-feed]]
+== イベントフィードを表示する
+
+自動ボリュームサイズ変更などの最近のイベントを確認して、過去3日間にリソースにどのような変更があったかを把握してください。
+
+.手順
+. *Health > Alerts > Overview* を選択します。
+. *イベント*タブを選択します。
+. フィードを確認してください。各行には、イベント名、サービス、ソース（影響を受けるリソースとその詳細へのリンク）、カテゴリ、および重大度（情報、警告、または重大）が表示されます。
+. 必要に応じて、「サービス」、「カテゴリ」、「重要度」の列フィルターを使用してリストを絞り込むか、検索アイコンを使用して特定のイベントを検索してください。
+. 該当する行のソースリンクを選択すると、影響を受けるリソースの詳細が表示されます。
+
+
+
+
+[[related-information]]
+== 関連情報
+
+* link:concept-console-alerts.html["アラートとイベントについて学ぶ"]
+* link:concept-alert-event-rules.html["アラートおよびイベントモニターについて"]
+* link:task-alerts-monitor.html["アラートを監視し、調査する"]
+* link:task-alert-rules-manage.html["通知ルールの作成と管理"]
+

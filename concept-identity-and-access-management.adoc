@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-identity-and-access-management.html 
 keywords: iam overview, overview, how iam works, iam example, organization, folders, fleets, resources, members, roles, permissions, resource hierarchy, identity and access management, access roles, iam, authentication, directory users, AD, Active Directory, directory services 
-summary: NetApp Console のローカル展開における ID およびアクセス管理（IAM）を使用して、場所、部門、フリートなど、ビジネス階層に応じてリソースへのアクセスを構造化および制御します。 
+summary: NetApp Consoleのローカル展開でIDおよびアクセス管理（IAM）を使用して、場所、部門、またはフリートごとにリソースへのアクセスを制御します。 
 ---
 = NetApp Console ローカル展開のIDとアクセス管理について
 :hardbreaks:
@@ -53,15 +53,7 @@ NetApp Consoleのローカル展開をActive Directoryと統合することで�
 [[how-authorization-works]]
 == 認可の仕組み
 
-ユーザーがサインインした後、NetApp Console のローカル展開では、RBAC を使用して、そのユーザーが何を表示および実行できるかを決定します。
-
-認証はActive DirectoryまたはLDAPとの連携によって処理されます。NetApp Consoleのローカル展開における認可は別個のものであり、管理者は組織、フォルダ、またはフリートレベルで事前定義されたロールを割り当てて、各メンバーがアクセスできる内容を制御します。
-
-同じロールであっても、割り当てるスコープによって有効なアクセス権限は異なります。このモデルでは、中央管理者には広範なアクセス権限を付与しつつ、地域管理者やチームレベルの管理者にはそれぞれが管理するフリートへのアクセス権限を制限できます。
-
-組織レベルまたはフォルダレベルで割り当てたロールは、子スコープに継承されます。この継承モデルは、NetApp Console がフォルダとフリート間でアクセス権を委任する方法の重要な部分です。
-
-NetApp は、最小権限の原則に基づいて NetApp Console のローカル展開ロールを設計しており、各ロールにはそのタスクに必要な権限のみが含まれます。
+ユーザーがサインインした後、NetApp Consoleローカル展開ではロールベースアクセス制御（RBAC）を使用して、そのユーザーが閲覧および実行できる操作を決定します。Active DirectoryまたはLDAPとの統合は、サインインのみを処理します。組織、フォルダ、またはフリートレベルで事前定義されたロールを割り当てると、それらのロールは下位のスコープに継承されます。
 
 link:concept-iam-rbac.html#role-inheritance["NetApp Console ローカル展開におけるロールベースのアクセス制御とロール継承について学ぶ"].
 
@@ -70,15 +62,11 @@ link:concept-iam-rbac.html#role-inheritance["NetApp Console ローカル展開�
 [[how-the-iam-hierarchy-works]]
 == IAM階層の仕組み
 
-NetApp Console のローカル展開では、階層構造を使用してリソースをグループ化し、アクセス範囲を限定します。最上位に組織があり、その下にフォルダ、次にフリート、そしてそれらのフリートに関連付けられたリソース（サブフォルダを含む場合もあります）が続きます。
+NetApp Consoleローカルデプロイメントでは、リソースを階層構造：組織、次にフォルダ、次にフリート、そしてそれらのフリートに関連付けられたリソースの順でグループ化します。フォルダとフリートの設計により、各ロールの割り当てが適用される範囲が設定され、管理を委任できるようになります。たとえば、フォルダまたはフリート管理者は、自身が所有する階層構造の部分のみを管理します。
 
-この階層構造こそが、権限委譲を可能にするものです。例えば、組織管理者は組織全体にわたるアクセスを管理できますが、フォルダ管理者やフリート管理者は、自身が所有する階層内のリソースとメンバーのみを管理できます。
+* link:concept-folders-fleets-overview.html["NetApp Console ローカル展開におけるフォルダーとフリートについて"].
+* link:task-iam-manage-folders-fleets.html["組織にフォルダーとフリートを追加する方法を確認します"]。
 
-NetApp Console IAMは、階層構造を定義する組織コンポーネント、その階層構造内に割り当てられるリソース、そして誰が何にアクセスできるかを制御するメンバーとロールという、3種類のコンポーネントに基づいて構築されています。
-
-役割はこの階層を通じて継承されるため、フォルダとフリートの設計は、各アクセス割り当ての適用範囲に直接影響します。
-
-link:task-iam-manage-folders-fleets.html["組織にフリートを追加する方法について説明します。"^].
 
 
 
@@ -100,11 +88,13 @@ link:task-manage-member-security.html["メンバーのセキュリティを管�
 
 NetApp Console のローカル展開における IAM には、アクセス関連のアクティビティを確認およびエクスポートする機能が含まれています。
 
-監査ページからは、メンバーの追加、フリートの作成、リソースの関連付けなど、組織の管理に関連する操作を確認できます。また、監査記録をテナントサービスでフィルタリングしてIAM関連の変更に絞り込んだり、監査ログを外部システムにエクスポートしたりすることもできます。
+監査ページからは、メンバーの追加、フリートの作成、リソースの関連付けなど、組織の管理に関連する操作を確認できます。監査記録をテナントサービスでフィルタリングして、IAM関連の変更に絞り込むこともできます。監査ログをWebhook経由で、レビュー担当者に通知したり、アクセスレビューワークフローを開始したりするように設定されたアプリケーションにエクスポートします。
 
 監査可能性は、IAMの重要な原則です。なぜなら、誰がアクセス権限を変更したか、変更が行われた日時、そして変更が成功したかどうかを検証できるからです。
 
 link:task-audit-console-activity.html["NetApp Console のローカル展開アクティビティを監査する方法を学ぶ"].
+
+link:reference-audit-actions-services.html["監査ページのサービスとアクションについて確認します"]。
 
 
 

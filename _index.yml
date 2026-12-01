@@ -7,55 +7,75 @@ indexpage:
     role-based access control, storage provisioning
   lead: NetApp Consoleのローカル展開を使用して、お客様のストレージ インフラを管理、監視、保護します。
   tiles:
-  - title: NetApp Console のローカル展開について
+  - title: NetApp Consoleローカル展開のセットアップ
     links:
+    - title: NetApp Consoleローカル展開設定のクイックスタート
+      url: "/task-quick-start-console-setup.html"
+    - title: vCenter 環境に Console のローカル展開をインストールする
+      url: "/task-install-console-local-ova.html"
+    - title: 初めてログインする
+      url: "/task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time"
     - title: NetApp Console のローカル展開について
       url: "/concept-netapp-console-local.html"
-    - title: アイデンティティとアクセス管理について
-      url: "/concept-identity-and-access-management.html"
-    - title: NetApp Console ローカル展開によるストレージ管理について
-      url: "/concept-manage-storage.html"
-    - title: LLM統合（AIアシスト管理）について学ぶ
-      url: "/concept-llm-integration.html"
-    - title: NetApp Backup and Recovery について
-      url: "/concept-data-services.html"
     - title: NetApp Console ローカル展開と NetApp Console の比較
       url: "/console-differences.html"
-  - title: コンソールのローカル展開をデプロイし、ストレージシステムを追加します。
-    links:
-    - title: Console のローカル展開について学ぶ
-      url: "/concept-deploy-netapp-console-local.html"
-    - title: vCenter 環境に Console のローカル展開をインストールする
-      url: "/task-install-agent-on-prem-ova.html"
-    - title: ストレージシステムを NetApp Console ローカル展開に追加する
-      url: "/task-add-systems.html"
-    - title: NetApp Consoleのセットアップのクイックスタート
-      url: "/task-quick-start-console-setup.html"
-    - title: LLMを接続し、Console アシスタントを有効にする
-      url: "/task-llm-connect.html"
-    - title: 通知用のメールサーバーを接続する
-      url: "/task-console-configure-notifications-delivery.html"
-  - title: アクセスと組織の設定
+    - title: NetApp Consoleローカル展開のネットワーク要件
+      url: "/reference-ports-on-prem.html"
+  - title: 組織のアクセス権限を管理します
     links:
     - title: IDとアクセス管理の概要
       url: "/task-iam-fleet-mgmt-get-started.html"
+    - title: アクセスロールを選択してください
+      url: "/concept-iam-choose-roles.html"
     - title: フォルダとフリートを作成する
       url: "/task-iam-manage-folders-fleets.html"
-    - title: メンバーを追加して役割を割り当てる
-      url: "/task-iam-manage-members-permissions.html"
     - title: Active Directoryとの統合
       url: "/task-iam-active-directory-integrate.html"
-  - title: ストレージの提供と標準化
+    - title: メンバーを追加して役割を割り当てる
+      url: "/task-iam-manage-members-permissions.html"
+    - title: アイデンティティとアクセス管理について
+      url: "/concept-identity-and-access-management.html"
+  - title: NetApp Consoleローカル展開の設定と保守
+    links:
+    - title: 通知用のメールサーバーを接続する
+      url: "/task-console-configure-notifications-delivery.html"
+    - title: LLMを接続し、Console アシスタントを有効にする
+      url: "/task-llm-connect.html"
+    - title: プロキシ サーバを設定する
+      url: "/task-proxy-configure.html"
+    - title: CA署名付きHTTPS証明書をインストールする
+      url: "/task-install-ca-cert.html"
+    - title: NetApp Consoleローカル展開のアップグレード
+      url: "/task-upgrade-console-local.html"
+    - title: NetApp Consoleローカル展開での監査ログの検索、追跡、エクスポート
+      url: "/task-audit-console-activity.html"
+  - title: ストレージシステムの導入、整理、およびアップグレード
+    links:
+    - title: ストレージシステムを NetApp Console ローカル展開に追加する
+      url: "/task-add-systems.html"
+    - title: Active IQ Unified Managerからの移行
+      url: "/task-aiqum-migrate-console.html"
+    - title: NetApp Console ローカル展開によるストレージ管理について
+      url: "/concept-manage-storage.html"
+    - title: ラベルについて学ぶ
+      url: "/concept-labels.html"
+    - title: ONTAP アップグレードについて学ぶ
+      url: "/concept-ontap-upgrades.html"
+    - title: ONTAPアップグレードの準備状況とステータスの監視
+      url: "/task-ontap-upgrades-monitor.html"
+  - title: ストレージの標準化とプロビジョニング
     links:
     - title: ストレージクラスとポリシーについて
       url: "/concept-storage-classes.html"
     - title: ストレージクラスを作成する
       url: "/task-storage-class-manage.html"
+    - title: ストレージクラスを関連付ける
+      url: "/task-storage-class-volume-associate.html"
     - title: ストレージを手動でプロビジョニングする
       url: "/task-provisioning-manual.html"
-    - title: ストレージを自動的にプロビジョニングします
-      url: "/task-provisioning-automated.html"
-  - title: ストレージの監視、調査、修復
+    - title: AI支援によるストレージの提供
+      url: "/task-provisioning-agentic.html"
+  - title: ストレージの状態を監視する
     links:
     - title: NetApp Console でのストレージの健全性監視について学ぶ
       url: "/concept-monitor-storage.html"
@@ -63,34 +83,44 @@ indexpage:
       url: "/task-storage-dashboard.html"
     - title: NetApp Console ローカル展開でのダッシュボードの使用を開始する
       url: "/task-dashboard-get-started.html"
-    - title: ワークロードアナライザーを使用してボリュームを調査する
-      url: "/concept-workload-analyzer.html"
-    - title: アラートの表示と管理
-      url: "/task-alerts-monitor.html"
-  - title: AIを活用した管理を行う
-    links:
+    - title: インベントリを使用してフリートを監視する
+      url: "/concept-monitor-fleets-inventory.html"
     - title: NetApp Console アシスタントを使用する
       url: "/task-console-asst-use.html"
-    - title: サポートされているLLMプロバイダーとモデル
-      url: "/reference-llm-supported-models.html"
-  - title: Console のローカル展開を維持する
+    - title: LLM統合（AIアシスト管理）について学ぶ
+      url: "/concept-llm-integration.html"
+  - title: 問題を調査して解決する
     links:
-    - title: vCenter にインストールされた Console のローカルデプロイメントを維持する
-      url: "/task-console-local-vm-config.html"
-    - title: NetApp Console ローカル展開操作の監査
-      url: "/task-audit-console-activity.html"
-  - title: APIのドキュメント
+    - title: アラートについて
+      url: "/concept-console-alerts.html"
+    - title: アラートの表示と管理
+      url: "/task-alerts-monitor.html"
+    - title: ストレージクラスのずれを修正する
+      url: "/task-storage-class-drift-remediate.html"
+    - title: 警告の是正措置
+      url: "/reference-alert-remediation.html"
+    - title: ワークロードアナライザーを使用してボリュームを調査する
+      url: "/concept-workload-analyzer.html"
+  - title: APIを使って自動化する
     links:
-    - title: Agentic Platform
+    - title: NetApp ConsoleローカルデプロイメントAPIリファレンス
+      url: https://docs.netapp.com/us-en/console-local-automation/index.html
+    - title: Agentic Platform API
       url: https://docs.netapp.com/us-en/console-local-automation/agentic/get-configs.html
-    - title: 資産
+    - title: アセットAPI
       url: https://docs.netapp.com/us-en/console-local-automation/asset/get-organizations-aggregates.html
-    - title: アイデンティティとアクセス管理
+    - title: アイデンティティとアクセス管理API
       url: https://docs.netapp.com/us-en/console-local-automation/tenancyv4/get-fleets.html
-    - title: ストレージ管理
+    - title: ストレージ管理API
       url: https://docs.netapp.com/us-en/console-local-automation/storage-management/get-v1-organizations-capacitypolicies.html
-  - title: ブログとコミュニティ
+    - title: 組織IDとフリートID
+      url: "/task-iam-rename-organization.html"
+  - title: 支援とリソースを入手する
     links:
+    - title: ヘルプを表示
+      url: "/task-get-help.html"
+    - title: 新機能
+      url: "/whats-new.html"
     - title: NetApp Console ローカル展開
       url: https://www.netapp.com/console
     - title: NetAppコミュニティ

@@ -1,0 +1,136 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-disaster-rec-roles.html 
+keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery, data service roles 
+summary: ディザスタリカバリのロールは、NetApp Consoleのローカル環境におけるリカバリ管理、フェイルオーバー、レプリケーション計画、および表示の各責任を分離します。 
+---
+= NetApp Consoleローカル展開の災害復旧ロール
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+災害復旧ロールは、NetApp Consoleローカル展開において、復旧管理、フェイルオーバー、レプリケーション計画、および表示の責任を分離し、各メンバーが業務に必要なアクセス権のみを持つようにします。
+
+link:concept-iam-choose-roles.html#data-service-role-examples["データサービスのロールを選択する方法"]。
+
+NetApp Disaster Recoveryには以下の役割があります：
+
+* [[disaster-recovery-admin]]*災害復旧管理者*：任意のアクションを実行します。
+* [[disaster-recovery-failover-admin]]*災害復旧フェイルオーバー管理者*：フェイルオーバーと移行を実行します。
+* [[disaster-recovery-application-admin]]*災害復旧アプリケーション管理者*：レプリケーションプランを作成および変更し、テストフェイルオーバーを開始します。
+* [[disaster-recovery-viewer]]*災害復旧ビューア*：アクションを実行せずに情報を表示します。
+
+
+各ロールは、割り当てられた組織、フォルダ、またはフリート内のリソースにのみ適用されます。
+
+link:reference-iam-predefined-roles.html["文書化されたすべてのアクセスロールを比較する"]。
+
+
+
+[[disaster-recovery-role-permissions]]
+== Disaster Recoveryロールの権限
+
+災害復旧の役割権限を比較して、誰が復旧を管理するのか、誰がフェイルオーバーと移行を実行するのか、誰がレプリケーションを計画するのか、誰が閲覧のみを行うのかを決定します。
+
+[cols="28,18,18,18,18"]
+|===
+| アクション | 災害復旧管理者 | ディザスターリカバリーフェイルオーバー管理者 | 災害復旧アプリケーション管理者 | 災害復旧ビューア 
+
+
+5+| *アクティベーションと検出* 
+
+
+| ライセンスを有効化する | はい | × | はい | × 
+
+
+| 無料トライアルを開始する | はい | × | × | × 
+
+
+| ワークロードの検出を開始する | はい | × | × | × 
+
+
+| ダッシュボードとすべてのタブを表示する | はい | はい | はい | はい 
+
+
+| ライセンス情報を表示する | はい | はい | はい | はい 
+
+
+| 認証情報を表示する | はい | はい | × | × 
+
+
+| 資格情報の作成、更新、または削除 | はい | はい | × | × 
+
+
+5+| *サイト* 
+
+
+| サイトを表示 | はい | はい | はい | はい 
+
+
+| サイトまたはクラスターの追加、変更、削除 | はい | × | × | × 
+
+
+| クラスターを表示する | はい | × | × | × 
+
+
+5+| レプリケーション計画 
+
+
+| レプリケーションプランを表示する | はい | はい | はい | はい 
+
+
+| レプリケーションプランの詳細を表示する | はい | はい | はい | はい 
+
+
+| レプリケーションプランを作成または変更する | はい | はい | はい | × 
+
+
+| レポートを作成する | はい | × | × | × 
+
+
+| スナップショットを表示 | はい | はい | はい | はい 
+
+
+| フェイルオーバーテストを実行する | はい | はい | はい | × 
+
+
+| フェイルオーバーを実行する | はい | はい | × | × 
+
+
+| フェイルバックを実行する | はい | はい | × | × 
+
+
+| マイグレーションを実行する | はい | はい | × | × 
+
+
+5+| *設定* 
+
+
+| AppVaultsの作成または変更 | はい | はい | × | × 
+
+
+| リソース変換を作成または変更する | はい | はい | × | × 
+
+
+5+| *リソースグループ* 
+
+
+| リソースグループを表示する | はい | はい | はい | はい 
+
+
+| リソースグループの作成、変更、または削除 | はい | × | はい | × 
+
+
+5+| *ジョブモニタリング* 
+
+
+| ジョブの表示 | はい | × | はい | はい 
+
+
+| ジョブのキャンセル | はい | はい | はい | × 
+|===

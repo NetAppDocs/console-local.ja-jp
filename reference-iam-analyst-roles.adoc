@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-analyst-roles.html 
-keywords: operations support analyst, analyst roles, read-only access, monitoring access, alert access, audit access, identity and access management, access roles, rbac, netapp console local 
-summary: ユーザーに運用サポートアナリストの役割を割り当てることで、アラートや監視機能へのアクセス権限を付与できます。この役割を持つユーザーは、サポートケースを開設することもできます。 
+keywords: operational awareness, incident investigation, alert response, audit readiness, support efficiency, risk monitoring, Operations support analyst, alert monitoring, notification monitoring, audit activity, storage system visibility, role permissions, application roles 
+summary: オペレーションサポートアナリストロールにより、メンバーはNetApp Consoleのローカル展開におけるアラート、通知、監査アクティビティを監視できるようになります。 
 ---
-= NetApp Console ローカル展開における運用サポートアナリストのアクセスロール
+= NetApp Consoleローカル展開のオペレーションサポートアナリストの役割
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,12 +14,17 @@ summary: ユーザーに運用サポートアナリストの役割を割り当�
 
 
 [role="lead"]
-NetApp Console のローカル展開では、ユーザーに運用サポートアナリストのロールを割り当てることで、アラートおよび監視へのアクセス権限を付与できます。
+オペレーションサポートアナリストロールは、NetApp Consoleローカル展開において、メンバーがアラート、通知、監査アクティビティを監視するために必要なアクセス権を提供します。
+
+link:concept-iam-choose-roles.html#application-role-examples["ストレージ管理と監視のロールを選択する方法について学習します"]。
 
 
 
-[[operational-support-analyst]]
-== 運用支援アナリスト
+[[operations-support-analyst-permissions]]
+[[operations-support-analyst]]
+== オペレーションサポートアナリストの権限
+
+アラート、通知、監査活動を監視するメンバーが何を実行できるかを確認するため、運用サポートアナリストの権限を確認してください。
 
 [cols="1,2"]
 |===
@@ -32,5 +37,5 @@ NetApp Console のローカル展開では、ユーザーに運用サポート�
 | 監査ページと通知を表示する | はい 
 
 
-| アラートの表示、ダウンロード、および設定 | はい 
+| アラートの表示とダウンロード、およびアラート通知ルールの設定 | はい 
 |===

@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-platform-roles.html 
-keywords: predefined roles, iam roles, Organization admin, Folder or fleet admin, Super admin, Federation admin, platform roles, role, iam, identity and access management, netapp console local 
-summary: プラットフォームロールをユーザーに割り当てて、NetApp Console のローカル展開の管理、ロールの割り当て、ユーザーの追加、およびフェデレーションの管理に関する権限を付与します。 
+keywords: resource organization, delegated administration, centralized governance, regional autonomy, secure user access, least privilege, Organization admin, Folder or fleet admin, Federation admin, Federation viewer, Super admin, Super viewer, administration roles, platform roles 
+summary: NetApp Consoleローカル展開における管理ロールは、リソースの編成、メンバーアクセス、およびディレクトリサービスの管理を委任します。 
 ---
-= NetApp Console ローカル展開プラットフォームのアクセスロール
+= NetApp Consoleローカル展開の管理者ロールの権限
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,34 +14,32 @@ summary: プラットフォームロールをユーザーに割り当てて、Ne
 
 
 [role="lead"]
-プラットフォームロールをユーザーに割り当てて、NetApp Console のローカル展開の管理、ロールの割り当て、ユーザーの追加、フリートの作成、およびユーザ認証の管理に関する権限を付与します。
+NetApp Consoleのローカル展開における組織管理者、フォルダーまたはフリート管理者、フェデレーション、およびスーパーロールは、リソースの編成、メンバーアクセス、およびディレクトリサービスの管理を委任します。
 
-.大規模多国籍企業における組織内役割の例
-XYZ Corporationはデータのストレージ アクセスを地域別（北米、ヨーロッパ、アジア太平洋）に整理し、地域ごとの統制と一元的な監視体制を両立させています。
+link:concept-iam-choose-roles.html#platform-role-examples["管理ロールの選択方法"]。
 
-XYZ Corporation の Console ローカル展開における *Organization admin* は、初期組織と各地域ごとに個別のフォルダを作成します。各地域の *Folder or fleet admin* は、その地域のフォルダ内にフリート（および関連するリソース）を整理します。
-
-*Folder or fleet admin* の役割を持つ地域管理者は、リソースやユーザーを追加することで、フォルダーを積極的に管理します。これらの地域管理者は、管理するフォルダやフリートを追加、削除、または名前変更することもできます。*Organization admin* は、新しいリソースに対する権限を継承し、組織全体におけるストレージ使用状況の可視性を維持します。
-
-同一組織内では、1人のユーザーに *Federation admin* の役割が割り当てられ、組織と所属企業の IdP とのフェデレーションを管理します。このユーザーは、フェデレーション組織を追加または削除することはできますが、組織内のユーザーやリソースを管理することはできません。*Organization admin* は、フェデレーションの状態を確認したり、フェデレーションに参加している組織を表示したりするために、ユーザーに *Federation viewer* の役割を割り当てます。
-
-以下の表は、各 Console ローカル展開プラットフォームロールが実行できるアクションを示しています。
+以下の表は、それぞれの役割が実行できるアクションを示しています。
 
 
 
-[[organization-administration-roles]]
+[[organization-admin-and-folder-or-fleet-admin-permissions]]
 [[organization-admin-roles]]
-== 組織管理の役割
+== 組織管理者とフォルダーまたはフリート管理者権限
+
+組織管理者とフォルダーまたはフリート管理者が実行できることを比較して、組織全体を管理するユーザーと、割り当てられたフォルダーまたはフリートのみを管理するユーザーを決定します。
 
 [cols="2,1,1"]
 |===
-| Task | 組織管理者 | フォルダまたはフリート管理者 
+| Task | [[organization-admin]]組織管理者 | [[folder-or-fleet-admin]]フォルダまたはフリート管理者 
 
 
-| コンソールのローカル展開環境からシステムを作成、変更、または削除します（システムの追加または検出） | はい | はい 
+| システムを検出または変更する | はい | はい 
 
 
-| フォルダーとフリートの作成、削除を含む | はい | × 
+| フリートからシステムを削除するか、完全に削除する | はい | × 
+
+
+| フォルダとフリートの作成または削除 | はい | はい 
 
 
 | 既存のフォルダとフリートの名前を変更する | はい | はい 
@@ -69,54 +67,41 @@ XYZ Corporation の Console ローカル展開における *Organization admin* 
 |===
 
 
+[[federation-admin-and-federation-viewer-permissions]]
 [[federation-roles]]
-== フェデレーションロール
+== フェデレーション管理者およびフェデレーション閲覧者の権限
+
+フェデレーション管理者とフェデレーション閲覧者の権限を比較して、ディレクトリサービス統合を設定する権限を持つ者と、それらを閲覧することのみを許可する者を決定します。
 
 [cols="2,1,1"]
 |===
-| Task | フェデレーション管理者 | フェデレーションビューアー 
+| Task | [[federation-admin]]フェデレーション管理者 | [[federation-viewer]]フェデレーションビューア 
 
 
-| ディレクトリサービス統合の作成と更新 | はい | × 
+| ディレクトリサービス統合の作成、更新、有効化、無効化、または削除 | はい | × 
 
 
 | フェデレーションとその詳細を表示する | はい | はい 
 |===
 
 
-[[super-admin-and-viewer-roles]]
+[[super-admin-and-super-viewer-permissions]]
 [[super-admin-roles]]
-== スーパー管理者と閲覧者の役割
+== スーパー管理者権限とスーパー閲覧者権限
 
 *Super admin* ロールは、Console 機能、ストレージ、およびデータサービスを管理するための完全なアクセス権を提供します。このロールは、管理運営やガバナンスを監督する方に適しています。一方、*Super viewer* ロールは読み取り専用アクセスを提供し、変更を加えることなく可視性を必要とする監査担当者や関係者に最適です。
 
 組織は、セキュリティリスクを最小限に抑え、最小権限の原則に沿うために、*Super admin* アクセスの使用を控えめにすべきです。ほとんどの組織は、リスクを軽減し監査性を向上させるために、必要な権限のみを持つきめ細かなロールを割り当てるべきです。
 
-.スーパーロールの例
-ABC Corporation には5人の小規模なチームがあり、データサービスおよびストレージ管理のために NetApp Console を活用しています。複数の役割を分担する代わりに、ユーザー管理やリソース構成を含むすべての管理業務を担当する2人の上級チームメンバーに *Super admin* ロールを割り当てています。残りの3人のチームメンバーには *Super viewer* ロールが割り当てられており、設定を変更する権限なしにストレージの状態とデータサービスのステータスを監視できます。
+*スーパー管理者*ロールには、文書に記載されているすべての管理者権限が含まれ、*スーパー閲覧者*ロールには、文書に記載されているすべての閲覧者権限が含まれます。
 
-[cols="2,1"]
+[cols="1,2"]
 |===
-| ロール | 継承されたロール 
+| ロール | アクセス 
 
 
- a| 
-スーパー管理者
- a| 
-* 組織管理者
-* フォルダまたはフリート管理者
-* バックアップとリカバリのスーパー管理者
-* Storage Admin
+| [[super-admin]]スーパー管理者 | 管理者ロールのすべての権限が含まれます。 
 
 
-
-
- a| 
-スーパービューアー
- a| 
-* 組織ビューア
-* バックアップビューアー
-* ストレージビューア
-
-
+| [[super-viewer]]スーパービューアー | すべての閲覧者ロールの権限が含まれます。 
 |===

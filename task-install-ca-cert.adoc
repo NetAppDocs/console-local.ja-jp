@@ -1,0 +1,93 @@
+---
+sidebar: sidebar 
+permalink: task-install-ca-cert.html 
+keywords: CA-signed HTTPS certificate, certificate authority, certificate signing request, NetApp Console local deployment 
+summary: NetApp Consoleのローカル展開用に、CA署名付きHTTPS証明書をインストールまたは更新します。 
+---
+= NetApp Consoleのローカル展開用にCA署名付きHTTPS証明書をインストールします
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Consoleのローカル展開へのアクセスに関する組織のセキュリティ要件を満たすために、CA署名付きHTTPS証明書をインストールします。
+
+デフォルトでは、ConsoleはNetApp Consoleのローカル展開へのHTTPSアクセスに自己署名証明書を使用します。認証局（CA）が署名した証明書に置き換えることができます。
+
+Consoleで証明書署名要求（CSR）を生成するか、既存の認証局署名付き証明書をインストールできます。
+
+
+
+[[generate-a-csr-and-install-a-ca-signed-certificate]]
+[[generate-csr]]
+== CSRを生成し、CA署名付き証明書をインストールする
+
+Consoleで証明書署名要求（CSR）を生成すると、Consoleのローカル環境にキーペアが保存され、証明書のインストール時に秘密鍵が取得されます。
+
+.手順
+. *「管理」>「コンソール」*を選択してください。
+. *設定*ページで、*証明書*タイルから*編集*を選択します。
+. *セキュリティ証明書の構成*ページで、Consoleローカルデプロイメントホストのホスト名またはDNS（共通名）を入力し、*CSRの生成*を選択します。
++
+Consoleは証明書署名要求を表示します。
+
+. CSRを使用して、認証局（CA）に証明書要求を送信します。
++
+インストールする証明書が、プライバシー強化メール（PEM）Base-64エンコードされたX.509形式であることを確認してください。
+
+. 証明書ファイルをアップロードしてから、*インストール*を選択します。
+
+
+
+
+[[install-an-existing-ca-signed-certificate]]
+[[install-existing-certificate]]
+== 既存のCA署名付き証明書をインストールする
+
+Consoleの外部でCSRを生成した場合は、インストール時に証明書と外部に保存されている秘密鍵を提供してください。
+
+.手順
+. *「管理」>「コンソール」*を選択してください。
+. *設定*ページで、*証明書*タイルから*編集*を選択します。
+. 「セキュリティ証明書の設定」ページで、「CA署名付き証明書のインストール」を選択します。
++
+インストールする証明書が、プライバシー強化メール（PEM）Base-64エンコードされたX.509形式であることを確認してください。
+
+. 証明書ファイルと秘密鍵の両方を読み込み、*インストール*を選択してください。
+
+
+
+
+[[renew-the-ca-signed-certificate]]
+== CA署名証明書を更新する
+
+ユーザーがNetApp Consoleのローカル展開にアクセスした際に警告が表示されないように、証明書の有効期限が切れる前に更新してください。
+
+.手順
+. *「管理」>「コンソール」*を選択してください。
+. *設定*ページで、*証明書*タイルから*編集*を選択します。
++
+証明書の表示に関する詳細情報（有効期限を含む）。
+
+. <<generate-csr,CSRを生成し、CA署名付き証明書をインストールする>> または <<install-existing-certificate,既存のCA署名付き証明書をインストールする>> の手順に従ってください。
+
+
+
+
+[[view-the-details-for-the-ca-signed-certificate]]
+== CA署名証明書の詳細を表示する
+
+CA署名証明書の詳細を表示することで、有効期限やその他の関連情報を確認できます。
+
+.手順
+. *「管理」>「コンソール」*を選択してください。
+. *設定*ページで、*証明書*タイルから*表示*を選択します。
++
+証明書の表示に関する詳細情報（有効期限を含む）。
+
+. <<generate-csr,CSRを生成し、CA署名付き証明書をインストールする>> または <<install-existing-certificate,既存のCA署名付き証明書をインストールする>> の手順に従ってください。
+

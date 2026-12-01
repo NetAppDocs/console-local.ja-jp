@@ -1,0 +1,117 @@
+---
+sidebar: sidebar 
+permalink: task-adding-azure-accounts.html 
+keywords: azure, azure blob storage, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, service principal, client secret, application id, tenant id, permissions, backup target, backup and recovery 
+summary: NetApp Console のローカル環境で Azure 資格情報を作成および管理し、NetApp Backup and Recovery が Azure Blob Storage バックアップターゲットを使用できるようにします。 
+---
+= NetApp Consoleローカル展開でのバックアップとリカバリ用のAzure資格情報の作成と管理
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Backup and Recoveryが承認済みのAzure Blob Storageアカウントにアクセスできるように、NetApp Consoleのローカル展開でAzure資格情報を追加および管理します。
+
+.必要なアクセスロール
+スーパー管理者、組織管理者、フォルダ管理者、またはフリート管理者。link:reference-iam-predefined-roles.html["アクセスロールについて"]。
+
+
+
+[[create-a-microsoft-entra-service-principal-and-client-secret]]
+== Microsoft Entraサービスプリンシパルとクライアントシークレットを作成する
+
+Consoleのローカル展開でAzure内の承認済みBackup and Recoveryリソースを管理できるように、Microsoft Entraサービスプリンシパルを作成して承認します。
+
+.手順
+. Microsoft Entraアプリケーションとサービスプリンシパルを登録します。 https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal["Microsoft Entraアプリを登録し、サービスプリンシパルを作成します"^]を参照してください。
+. アプリケーション（クライアント）IDとディレクトリ（テナント）IDを記録してください。
+. link:reference-permissions-azure.html["NetApp Backup and Recovery の Azure アクセス許可"] を付与する Azure カスタム ロールを作成します。
++
+ https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles-portal["Azure カスタム ロールを作成または更新する"^]を参照してください。
+
+. バックアップ ストレージリソースを含む最も狭いスコープで、サービスプリンシパルにカスタムロールを割り当てます。 https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal["Azureロールを割り当てる"^]を参照してください。
+. アプリケーション用のクライアントシークレットを作成し、その値を安全な場所に保存してください。Microsoftは、クライアントシークレットの値を、作成時にのみ表示します。
++
+ https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret["Microsoft Entraアプリケーションに資格情報を追加する"^]を参照してください。
+
+
+
+新しいAzure認証情報が利用可能になるまでには、数分かかる場合があります。
+
+
+
+[[add-azure-credentials-to-netapp-console-local-deployment]]
+== NetApp Consoleのローカル展開にAzure資格情報を追加する
+
+Consoleのローカル環境にAzure認証情報を保存して、Backup and Recoveryが承認済みのAzure Blob Storageバックアップターゲットを検出および管理できるようにします。
+
+.開始する前に
+* ConsoleローカルデプロイメントVMがHTTPS（TCP 443）経由で `login.microsoftonline.com`および `management.azure.com`にアクセスできるようにします。Consoleローカルデプロイメントでは、これらを使用してサービスプリンシパルにサインインし、アクセス可能なサブスクリプションを一覧表示します。link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials["AWSおよびAzureの認証情報に必要な送信ドメインについて"]。
+* パブリックAzureクラウドの認証情報を使用してください。Consoleローカル展開では、Azure Governmentなどの政府機関向けクラウドはサポートされていません。
+
+
+.手順
+. *「管理」>「認証情報」*を選択してください。
+. 「クラウド認証情報」を選択します。
+. *「認証情報の追加」*を選択します。
+. 認証情報の場所として、*Microsoft Azure* と Console ローカルデプロイを選択します。
+. 認証情報名と以下のサービスプリンシパル情報を入力してください：
++
+** アプリケーション（クライアント）ID
+** ディレクトリ（テナント）ID
+** Client secret
+
+
+. 情報を確認し、*追加*を選択します。
+
+
+.結果
+Consoleローカルデプロイメントでは認証情報が保存されます。認証情報を追加した後、クライアントシークレットは表示されません。
+
+
+
+[[use-azure-credentials-with-an-azure-blob-storage-backup-target]]
+== Azure Blob Storage バックアップターゲットで Azure 認証情報を使用する
+
+Backup and Recoveryを承認済みのAzure Blob Storageアカウントに接続することで、それらをオフサイトバックアップのターゲットとして使用できます。
+
+.開始する前に
+* NetApp Backup and Recoveryで少なくとも1つのワークロードを検出します。
+
+
+NetApp Backup and Recoveryでバックアップターゲットを検出し、Consoleのローカル環境に保存したAzureクレデンシャルを選択します。Backup and Recoveryは、クレデンシャルによってアクセスが許可されているAzure Blob Storageアカウントを検出し、それらをバックアップターゲットとして利用できるようにします。手順については、 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target["NetApp Backup and Recoveryでバックアップターゲットを検出する"^]を参照してください。
+
+
+
+[[update-stored-azure-credentials]]
+== 保存されている Azure 資格情報を更新する
+
+Azure でクライアント シークレットをローテーションした後は、保存されているクライアント シークレットを置き換えてください。そうすることで、バックアップとリカバリが Azure Blob Storage のバックアップ ターゲットに継続的にアクセスできるようになります。
+
+Consoleローカル展開では、認証情報セット全体を置き換える必要があります。
+
+.手順
+. *管理 > 認証情報 > クラウド認証情報*を選択します。
+. Azureの認証情報については、アクションメニューを選択し、*認証情報の編集*を選択します。
+. 認証情報名、アプリケーション（クライアント）ID、ディレクトリ（テナント）ID、およびクライアントシークレットを入力してください。
+. 「適用」を選択します。
+
+
+
+
+[[delete-stored-azure-credentials]]
+== 保存されている Azure 資格情報を削除します
+
+使用しなくなった認証情報セットを削除して、Backup and Recoveryがバックアップターゲットへのアクセスにその認証情報を提供しないようにします。
+
+認証情報を削除する前に、それらの認証情報を使用しているバックアップ先を別の認証情報セットに変更してください。 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target["NetApp Backup and Recoveryでバックアップターゲットの認証情報を変更する"^]を参照してください。
+
+.手順
+. *管理 > 認証情報 > クラウド認証情報*を選択します。
+. Azureの認証情報については、アクションメニューを選択し、「認証情報の削除」を選択します。
+. 削除を確認します。
+

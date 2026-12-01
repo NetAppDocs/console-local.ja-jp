@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: メンバーを追加する前に、メールサーバを設定してください。Consoleローカル展開では、メールサーバ経由で招待状が送信されるためです。ディレクトリユーザやグループを追加するには、ディレクトリサービスも統合する必要があります。link:task-console-configure-notifications-delivery.html#configure-an-email-server["メールサーバーの設定方法"]。link:task-iam-active-directory-integrate.html["ディレクトリサービスとの統合方法をご確認ください"]。

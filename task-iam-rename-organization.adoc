@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-rename-organization.html 
 keywords: rename organization, change organization name, name change, rename, change name, iam, ID, integration, fleet, organization, API, identity and access management 
-summary: 必要に応じて、NetApp Console のローカル展開組織の名前を変更できます。 
+summary: NetApp Consoleのローカル展開の組織名を変更し、統合やAPIで必要となる組織IDとフリートIDを確認します。 
 ---
 = NetApp Console のローカル展開組織とフリート ID を管理する
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: 必要に応じて、NetApp Console のローカル展開組織の名�
 
 
 [role="lead"]
-NetApp Console のローカル展開では、NetApp Console の組織には名前と ID があります。組織を識別するために、組織名を決めることができます。特定の連携においては、組織 ID を取得する必要がある場合もあります。
+NetApp Consoleのローカル環境で組織名を変更し、統合やAPIで必要となる組織IDとフリートIDを確認します。
 
 .必要なアクセスロール
 スーパー管理者または組織管理者。link:reference-iam-predefined-roles.html["アクセスロールについて"]。

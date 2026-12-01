@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-storage-class-drift-remediate.html 
-keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, drift detection, storage governance, storage standards, netapp console local 
-summary: NetApp Console ローカル展開におけるストレージクラスのドリフトを検出、分析、および修復します。 
+keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, autofix, drift detection, storage governance, storage standards, netapp console local 
+summary: NetApp Consoleのローカル展開で、ストレージクラスのドリフトを検出して修復し、自動修正を有効にします。 
 ---
 = NetApp Console ローカル展開におけるストレージクラスのドリフトの修正
 :hardbreaks:
@@ -46,12 +46,31 @@ NOTE: 権限が付与されているフリート内のワークロードのみ�
 +
 設定のずれが判明した場合は、意図した設定と実際の設定を比較して、何が変更されたかを判断してください。
 
-. 「Fix It」など、推奨される修復措置を選択してください。
+. *確認と修正*を選択します。
 . 提案された変更内容を確認し、是正措置を適用してください。
 . 「Storage」＞「Storage classes」に戻り、ワークロードがずれた状態として表示されなくなったことを確認してください。
 +
-コンプライアンス評価には、最近の設定変更を反映させるのに数分かかる場合があります。ワークロードが依然として「ずれ」と表示される場合は、アラートの詳細ページに戻り、*分析*を選択して残りの検出結果を確認してください。
+コンプライアンス評価には、最近の設定変更を反映させるのに数分かかる場合があります。ワークロードが依然としてドリフト状態と表示される場合は、アラートの詳細ページに戻り、*Analyze*を選択して分析を再度実行してください。
 
+
+
+
+
+[[turn-on-autofix-for-a-storage-class]]
+== ストレージクラスの自動修正を有効にする
+
+Consoleローカル展開でそのずれが修正されるように、ストレージクラスの自動修正を有効にします。
+
+システム定義クラスでは、*自動修正条件*に*自動拡張を有効にする*と*Snapshotポリシーのリカバリ*がリストされます。*自動拡張を有効にする*は、*使用容量率超過*アラートが発生したときに、想定される自動拡張設定を復元します。*Snapshotポリシーのリカバリ*は、*Snapshotポリシードリフト*アラートに対する修正です。
+
+ユーザー定義クラスでは、「自動修正条件」に「自動修正はサポートされていません」および「このカスタムポリシーには関連付けられた自動修正がありません」と表示されます。
+
+.手順
+. 「Storage」>「Storage classes」を選択してください。
+. システム定義のストレージクラスを選択してください。
+. *Autofix conditions*を選択します。
+. Consoleローカル展開で適用する修正に対して、*Active*をオンにします。
+. *自動修正を有効にする*ダイアログで、*自動修正を有効にする*を選択します。
 
 
 

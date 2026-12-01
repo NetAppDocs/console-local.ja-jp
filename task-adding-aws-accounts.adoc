@@ -1,0 +1,109 @@
+---
+sidebar: sidebar 
+permalink: task-adding-aws-accounts.html 
+keywords: aws, amazon s3, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, access key, secret key, iam user, permissions, backup target, backup and recovery 
+summary: NetApp Consoleのローカル環境でAWS認証情報を作成および管理し、NetApp Backup and RecoveryがAmazon S3バックアップターゲットを使用できるようにします。 
+---
+= NetApp Consoleのローカル展開でBackup and Recovery用のAWS認証情報を作成および管理する
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Consoleのローカル環境にAWS認証情報を追加して管理し、NetApp Backup and Recoveryが承認されたAmazon S3バケットにアクセスできるようにします。
+
+.必要なアクセスロール
+スーパー管理者、組織管理者、フォルダ管理者、またはフリート管理者。link:reference-iam-predefined-roles.html["アクセスロールについて"]。
+
+
+
+[[create-an-aws-iam-user-and-access-key]]
+== AWS IAMユーザーとアクセスキーを作成する
+
+ConsoleローカルデプロイメントがAWS内の承認されたBackup and Recoveryリソースを管理できるように、必要な権限を持つIAMユーザーとアクセスキーを作成します。
+
+.手順
+. IAMユーザーを作成します。 https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html["AWSアカウントにIAMユーザーを作成する"^]を参照してください。
+. link:reference-permissions-aws.html["NetApp Backup and RecoveryのAWS権限"] を許可する顧客管理のIAMポリシーを作成します。
++
+ https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html["IAMポリシーを作成する"^]を参照してください。
+
+. カスタマー管理ポリシーをIAMユーザーに関連付けます。 https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html["IAM ID権限を追加する"^]を参照してください。
+. IAMユーザーのアクセスキーを作成します。 https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html["IAMユーザーアクセスキーを管理する"^]を参照してください。
+. アクセスキーIDとシークレットアクセスキーは安全な場所に保管してください。AWSは、キーを作成したときにのみシークレットアクセスキーを表示します。
+
+
+新しいAWS認証情報が利用可能になるまでには数分かかる場合があります。
+
+
+
+[[add-aws-credentials-to-netapp-console-local-deployment]]
+== NetApp Consoleのローカル展開にAWS認証情報を追加する
+
+Backup and Recoveryが承認されたAmazon S3バックアップターゲットを検出して管理できるように、Consoleのローカル環境にAWS認証情報を保存します。
+
+.開始する前に
+* ConsoleローカルデプロイメントVMがHTTPS（TCP 443）経由で `sts.us-east-1.amazonaws.com`にアクセスできるようにします。Consoleローカルデプロイメントは、アクセスキーを確認するためにこれを使用します。link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials["AWSおよびAzureの認証情報に必要な送信ドメインについて"]。
+* パブリックAWSクラウドの認証情報を使用してください。Consoleのローカル展開では、AWS GovCloud（US）などの政府系クラウドはサポートされていません。
+
+
+.手順
+. *「管理」>「認証情報」*を選択してください。
+. 「クラウド認証情報」を選択します。
+. *「認証情報の追加」*を選択します。
+. *Amazon Web Services*と、認証情報の場所としてConsoleローカル環境を選択します。
+. 認証情報名、アクセスキーID、および秘密アクセスキーを入力してください。
+. 情報を確認し、*追加*を選択します。
+
+
+.結果
+Consoleローカルデプロイメントでは認証情報が保存されます。認証情報を追加した後、シークレットアクセスキーは表示されません。
+
+
+
+[[use-aws-credentials-with-an-amazon-s3-backup-target]]
+== Amazon S3バックアップターゲットでAWS認証情報を使用する
+
+Backup and Recoveryを承認済みのAmazon S3バケットに接続して、オフサイトのバックアップ先として使用できるようにします。
+
+.開始する前に
+* NetApp Backup and Recoveryで少なくとも1つのワークロードを検出します。
+* Backup and RecoveryがONTAPクラスタに必要とするS3のアクセス許可を確認します。 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions["NetApp Backup and RecoveryのS3アクセス許可を設定します"^]を参照してください。
+
+
+NetApp Backup and Recoveryでバックアップターゲットを検出し、Consoleローカル環境に保存したAWS認証情報を選択します。Backup and Recoveryは、認証情報がアクセスを許可されているAmazon S3バケットを検出し、バックアップターゲットとして利用できるようにします。手順については、 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target["NetApp Backup and Recoveryでバックアップターゲットを検出する"^]を参照してください。
+
+
+
+[[update-stored-aws-credentials]]
+== 保存されているAWS認証情報を更新する
+
+AWSでアクセスキーをローテーションしたあと、Backup and Recoveryが引き続きAmazon S3バックアップターゲットにアクセスできるように、保存されているアクセスキーを置き換えます。
+
+Consoleローカル展開では、認証情報セット全体を置き換える必要があります。
+
+.手順
+. *管理 > 認証情報 > クラウド認証情報*を選択します。
+. AWS認証情報の場合は、アクションメニューを選択し、次に*認証情報の編集*を選択します。
+. 認証情報名、アクセスキーID、およびシークレットアクセスキーを入力してください。
+. 「適用」を選択します。
+
+
+
+
+[[delete-stored-aws-credentials]]
+== 保存されているAWS認証情報を削除します
+
+使用しなくなった認証情報セットを削除して、Backup and Recoveryがバックアップターゲットへのアクセスにその認証情報を提供しないようにします。
+
+認証情報を削除する前に、それらの認証情報を使用しているバックアップ先を別の認証情報セットに変更してください。 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target["NetApp Backup and Recoveryでバックアップターゲットの認証情報を変更する"^]を参照してください。
+
+.手順
+. *管理 > 認証情報 > クラウド認証情報*を選択します。
+. AWS認証情報については、アクションメニューを選択し、*認証情報の削除*を選択します。
+. 削除を確認します。
+

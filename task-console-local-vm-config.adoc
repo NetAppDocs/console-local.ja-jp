@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-local-vm-config.html 
-keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host 
-summary: コンソールのローカル展開をデプロイした後でも、既存のvCenterまたはESXiホストに変更を加えることができます。 
+keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host, maintenance console, static routes, search domains, CIDR, pod CIDR, service CIDR, pod network, service network, IP range conflict, 10.42.0.0, 10.43.0.0, maint password 
+summary: メンテナンスコンソールからNetApp ConsoleローカルデプロイVMを保守します。これには、maintパスワード、ルート、検索ドメイン、CIDR、診断ツールなどが含まれます。 
 ---
-= NetApp Consoleのローカルデプロイ用のvCenterまたはESXiホストのメンテナンス
+= NetApp ConsoleローカルデプロイメントVMの保守
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,27 +14,22 @@ summary: コンソールのローカル展開をデプロイした後でも、�
 
 
 [role="lead"]
-NetApp Console ローカルデプロイメントでは、コンソールローカルデプロイメントをデプロイした後でも、既存の vCenter または ESXi ホストに変更を加えることができます。
+maintパスワードの変更、ネットワーク設定の更新、および診断ツールの起動によって、NetApp Consoleローカル展開を実行するVMを安全かつアクセス可能な状態に保ちます。
 
-VMウェブコンソールを使用して、以下のメンテナンス作業を実行します。
-
-* コンソールのローカル展開を再起動します
-* 静的ルートを更新する
-* 検索ドメインを更新する
-
+CPUまたはメモリを追加するには、link:task-console-local-increase-vm-size.html["VMサイズを増やす"]。
 
 .制限事項
-メンテナンスコンソールでは、IPアドレス、DNS、ゲートウェイに関する情報を閲覧することのみ可能で、更新はできません。
+メンテナンスコンソールは、IPアドレス、DNS、およびゲートウェイを表示します。メンテナンスコンソールからこれらを変更することはできません。
 
 
 
-[[access-the-vm-maintenance-console]]
-== VMメンテナンスコンソールにアクセスします
+[[access-the-maintenance-console-of-the-console-local-deployment-vm]]
+== ConsoleローカルデプロイメントVMのメンテナンスコンソールにアクセスする
 
-vSphereクライアントからメンテナンスコンソールにアクセスできます。
+Consoleローカル展開をホストするVMの設定を変更し、診断を実行できるように、メンテナンスメニューにアクセスします。
 
 .手順
-. vSphereクライアントを開き、vCenterにログインしてください。
+. vSphereクライアントを開き、vCenterにログインします。
 . Console のローカル展開をホストする VM インスタンスを選択します。
 . 「Launch Web Console」を選択します。
 . VMインスタンス作成時に指定したユーザー名とパスワードを使用して、VMインスタンスにログインします。ユーザー名は `maint`で、パスワードはVMインスタンス作成時に指定したものです。
@@ -42,29 +37,38 @@ vSphereクライアントからメンテナンスコンソールにアクセス�
 
 
 
-[[change-the-maint-user-password]]
-=== maintユーザーのパスワードを変更する
+[[change-the-maint-user-password-for-the-console-local-deployment-vm]]
+== ConsoleローカルデプロイメントVMのmaintユーザーのパスワードを変更します
 
- `maint`ユーザーのパスワードを変更できます。
+maintパスワードを、会社のセキュリティ基準を満たすように変更してください。場合によっては、パスワードの定期的な変更が義務付けられていることもあります。
 
 .手順
-. vSphereクライアントを開き、vCenterにログインしてください。
+. vSphereクライアントを開き、vCenterにログインします。
 . Console のローカル展開をホストする VM インスタンスを選択します。
 . 「Launch Web Console」を選択します。
 . VMインスタンス作成時に指定したユーザー名とパスワードを使用して、VMインスタンスにログインします。ユーザー名は `maint`で、パスワードはVMインスタンス作成時に指定したものです。
 . 入力 `1`して `System Configuration`メニューを表示します。
-.  `1`を入力してメンテナンスユーザーのパスワードを変更し、画面の指示に従ってください。
+. Enter `1`を押して*Update maintenance password*を選択し、画面の指示に従います。
 
+
+
+
+[[restart-console-local-deployment]]
+== Consoleローカル展開の再起動
+
+Consoleのローカルデプロイメントが応答しない場合は、再度使用できるように再起動してください。
+
+必要に応じて、VMツールを使用してConsoleのローカル展開を再起動します。
 
 
 
 [[view-network-settings-for-the-console-local-deployment-vm]]
-=== コンソールのローカル展開VMのネットワーク設定を表示する
+== コンソールのローカル展開VMのネットワーク設定を表示する
 
-ネットワークの問題を確認またはトラブルシューティングするには、vSphereクライアントでコンソールローカルデプロイメントVMのネットワーク設定を表示します。以下のネットワーク設定は表示のみ可能で、更新はできません：IPアドレスとDNSの詳細。
+VM上のネットワーク問題をトラブルシューティングできるように、IPアドレス、DNS、およびゲートウェイを表示します。
 
 .手順
-. vSphereクライアントを開き、vCenterにログインしてください。
+. vSphereクライアントを開き、vCenterにログインします。
 . Console のローカル展開をホストする VM インスタンスを選択します。
 . 「Launch Web Console」を選択します。
 . VMインスタンス作成時に指定したユーザー名とパスワードを使用して、VMインスタンスにログインします。ユーザー名は `maint`で、パスワードはVMインスタンス作成時に指定したものです。
@@ -74,14 +78,15 @@ vSphereクライアントからメンテナンスコンソールにアクセス�
 
 
 
-[[update-the-static-routes-for-the-console-local-deployment-vm]]
-=== コンソールローカルデプロイメントVMの静的ルートを更新します
+[[update-static-routes-for-the-console-local-deployment-vm]]
+== ConsoleローカルデプロイメントVMの静的ルートを更新します
 
-必要に応じて、コンソールローカルデプロイメントVMの静的ルートを追加、更新、または削除します。
+VMが指定したパスを使用するように、静的ルートを追加、更新、または削除します。
 
 .手順
-. vSphereクライアントを開き、vCenterにログインしてください。
+. vSphereクライアントを開き、vCenterにログインします。
 . Console のローカル展開をホストする VM インスタンスを選択します。
+. 変更によって問題が発生した場合に備えて、仮想マシンのスナップショットを作成し、リカバリポイントを確保します。VMware Toolsとご使用の環境がサポートしている場合は、ゲストファイルシステムの静止機能を有効にしてください。
 . 「Launch Web Console」を選択します。
 . VMインスタンス作成時に指定したユーザー名とパスワードを使用して、VMインスタンスにログインします。ユーザー名は `maint`で、パスワードはVMインスタンス作成時に指定したものです。
 .  `2`を入力して `Network Configuration`メニューを表示します。
@@ -93,17 +98,18 @@ vSphereクライアントからメンテナンスコンソールにアクセス�
 
 
 
-[[update-domain-search-settings-for-the-console-local-deployment-vm]]
-=== コンソールローカル展開VMのドメイン検索設定を更新する
+[[update-search-domains-for-the-console-local-deployment-vm]]
+== ConsoleローカルデプロイメントVMの検索ドメインを更新する
 
-コンソールのローカルデプロイメントVMの検索ドメイン設定を更新できます。
+仮想マシンが指定したドメイン内の名前を解決できるように、検索ドメインを更新してください。
 
 .手順
-. vSphereクライアントを開き、vCenterにログインしてください。
+. vSphereクライアントを開き、vCenterにログインします。
 . Console のローカル展開をホストする VM インスタンスを選択します。
+. 変更によって問題が発生した場合に備えて、仮想マシンのスナップショットを作成し、リカバリポイントを確保します。VMware Toolsとご使用の環境がサポートしている場合は、ゲストファイルシステムの静止機能を有効にしてください。
 . 「Launch Web Console」を選択します。
 . VMインスタンス作成時に指定したユーザー名とパスワードを使用して、VMインスタンスにログインします。ユーザー名は `maint`で、パスワードはVMインスタンス作成時に指定したものです。
-.  `2``を入力して `Network Configuration`メニューを表示します。
+.  `2`を入力して `Network Configuration`メニューを表示します。
 . 入力 `8`してドメイン検索設定を更新し、画面の指示に従ってください。
 . Enterキーを押します。
 . 必要に応じて、さらに変更を加えてください。
@@ -112,14 +118,39 @@ vSphereクライアントからメンテナンスコンソールにアクセス�
 
 
 
-[[access-the-console-local-deployment-diagnostic-tools]]
-[[connect-vcenter-host]]
-=== コンソールのローカル展開診断ツールにアクセスする
+[[change-the-pod-and-service-network-cidrs-for-console-local-deployment]]
+[[change-pod-service-network-cidrs]]
+== Consoleのローカル展開用にポッドとサービスネットワークのCIDRを変更する
 
-コンソールのローカル展開に関する問題をトラブルシューティングするには、診断ツールにアクセスしてください。NetApp サポートから、問題のトラブルシューティング時にこの操作を求められる場合があります。
+ポッドとサービスのネットワークが、ネットワーク上のアドレスと競合する場合は、デフォルトの10.42.0.0/16および10.43.0.0/16の範囲から外してください。
+
+
+CAUTION: 範囲を変更すると、内部プラットフォームが再インストールされ、VMが再起動されます。再起動が完了するまで、Consoleのローカル展開は利用できません。
 
 .手順
-. vSphereクライアントを開き、vCenterにログインしてください。
+. vSphereクライアントを開き、vCenterにログインします。
+. Console のローカル展開をホストする VM インスタンスを選択します。
+. 変更によって問題が発生した場合に備えて、仮想マシンのスナップショットを作成し、リカバリポイントを確保します。VMware Toolsとご使用の環境がサポートしている場合は、ゲストファイルシステムの静止機能を有効にしてください。
+. 「Launch Web Console」を選択します。
+. VMインスタンス作成時に指定したユーザー名とパスワードを使用して、VMインスタンスにログインします。ユーザー名は `maint`で、パスワードはVMインスタンス作成時に指定したものです。
+. 入力 `1`して `System Configuration`メニューを表示します。
+. Enter `5`を押して、*Update Pod/Service Network CIDR*を選択します。
+. プロンプトで、新しいポッドネットワーク CIDR と新しいサービスネットワーク CIDR を入力します。
+. 事前チェックで `No reachability detected to configured ranges.`と報告されることを確認します。
+. 変更を確認するには、 `yes`を入力します。
+. 仮想マシンが再起動するまでお待ちください。
+
+
+
+
+[[access-the-console-local-deployment-diagnostic-tools]]
+[[connect-vcenter-host]]
+== コンソールのローカル展開診断ツールにアクセスする
+
+NetAppサポートから依頼される場合があるため、問題のトラブルシューティングを行えるように診断ツールを開きます。
+
+.手順
+. vSphereクライアントを開き、vCenterにログインします。
 . Console のローカル展開をホストする VM インスタンスを選択します。
 . 「Launch Web Console」を選択します。
 . VMインスタンス作成時に指定したユーザー名とパスワードを使用して、VMインスタンスにログインします。ユーザー名は `maint`で、パスワードはVMインスタンス作成時に指定したものです。
@@ -130,18 +161,16 @@ vSphereクライアントからメンテナンスコンソールにアクセス�
 
 
 [[access-the-console-local-deployment-diagnostic-tools-remotely]]
-=== コンソールのローカル展開診断ツールにリモートでアクセスする
+== コンソールのローカル展開診断ツールにリモートでアクセスする
 
-Puttyなどのツールを使用して、診断ツールにリモートでアクセスできます。ワンタイムパスワードを割り当てることで、コンソールのローカルデプロイメントVMへのSSHアクセスを有効にします。
-
-SSHアクセスにより、コピー＆ペーストなどの高度なターミナル機能を利用できるようになります。
+診断ツールを自分のコンピューターから実行できるように、ワンタイムパスワードを設定してください。
 
 .手順
-. vSphereクライアントを開き、vCenterにログインしてください。
+. vSphereクライアントを開き、vCenterにログインします。
 . Console のローカル展開をホストする VM インスタンスを選択します。
 . 「Launch Web Console」を選択します。
 . VMインスタンス作成時に指定したユーザー名とパスワードを使用して、VMインスタンスにログインします。ユーザー名は `maint`で、パスワードはVMインスタンス作成時に指定したものです。
 .  `3`を入力して `Support and Diagnostics`メニューを表示します。
-.  `2`を入力して診断ツールにアクセスし、画面の指示に従って24時間で有効期限が切れるワンタイムパスワードを設定してください。
+.  `2`を入力してワンタイムパスワードを設定し、画面の指示に従ってください。パスワードは24時間後に期限切れになります。
 . PuttyなどのSSHツールを使用して、ユーザー名 `diag`と設定したワンタイムパスワードを使用して、コンソールのローカルデプロイメントVMに接続します。
 

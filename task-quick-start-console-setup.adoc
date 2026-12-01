@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: task-quick-start-console-setup.html 
 keywords: quick start, setup, set up, console local, admin setup, getting started, folders, fleets, rbac, members, data services, netapp console 
-summary: NetApp Console のローカル展開を設定するには、ソフトウェアのインストール、組織の計画と作成、統合の設定、およびデータサービスのセットアップを行います。 
+summary: ソフトウェアのインストール、組織の作成、統合の設定、データサービスの設定を行って、NetApp Consoleのローカル展開をセットアップします。 
 ---
-= NetApp Console ローカル展開のセットアップのクイックスタート
+= NetApp Consoleローカル展開設定のクイックスタート
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,7 +14,7 @@ summary: NetApp Console のローカル展開を設定するには、ソフト�
 
 
 [role="lead"]
-NetApp Consoleのローカル デプロイをインストールした後、適切なチームが適切なストレージ リソースを安全に管理できるように組織をセットアップします。このチェックリストを使用して、構造の計画、リソースの整理、メンバーの追加、統合の構成、およびデータ サービスの有効化を行ってください。
+NetApp Consoleのローカル展開をインストールしたあと、適切なチームが適切なストレージリソースを安全に管理できるように組織を設定してください。組織構造を計画し、リソースを整理し、メンバーを追加し、統合を設定して、データサービスを有効にします。
 
 .必要なアクセスロール
 スーパー管理者または組織管理者。link:reference-iam-predefined-roles.html["アクセスロールについて"]。
@@ -22,34 +22,37 @@ NetApp Consoleのローカル デプロイをインストールした後、適�
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["1"] NetApp Console ローカル展開のインストール
 [role="quick-margin-list"]
 * インストールワークフローを確認して、導入プロセスを理解してください。link:concept-deploy-netapp-console-local.html["NetApp Console ローカル展開のインストールワークフローについて"]。
-* お客様のvCenterにNetApp Consoleのローカル展開をインストールします。link:task-install-agent-on-prem-ova.html["NetApp Consoleのローカル展開のインストール"]。
+* お客様のvCenterにNetApp Consoleのローカル展開をインストールします。link:task-install-console-local-ova.html["NetApp Consoleのローカル展開のインストール"]。
+* 初めてサインインします。最初にサインインしたユーザーには、自動的に*組織管理者*および*Console運用管理者*ロールが割り当てられます。link:task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time["最初のユーザーができることを確認する"]。
 
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["2"]組織を計画する
 [role="quick-margin-list"]
 * フォルダとフリートを使ってリソースを整理する方法を学びましょう。link:concept-folders-fleets-overview.html["フォルダーとフリートについて"]。
 * ロールベースアクセス制御（RBAC）がメンバーに必要なアクセス権限を付与する仕組みを説明します。link:concept-iam-rbac.html["NetApp Console ローカル展開におけるロールベースアクセス制御について学ぶ"]。
-* アイデンティティとアクセス管理ワークフローを確認します。link:task-iam-fleet-mgmt-get-started.html["フリートおよびリソース管理のためのIAMを始める"]。
+* 各メンバーに必要な役割を決定します。link:concept-iam-choose-roles.html["アクセスロールを選択してください"]。
 
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["3つ"]組織を設定する
+[role="quick-margin-para"]
+以下のタスクを順番に完了してください。link:task-iam-fleet-mgmt-get-started.html["IDとアクセス管理の概要"]では、ワークフローについてさらに詳しく説明しています。
+
 [role="quick-margin-list"]
-* ストレージシステムを NetApp Console ローカル展開に追加します。link:task-add-systems.html["ストレージ システムの追加"]。
 * 自社の事業構造に合ったフォルダとフリートの階層構造を作成してください。link:task-iam-manage-folders-fleets.html["フォルダとフリートを作成する"]。
-* リソースを適切なフォルダーとフリートに関連付けます。link:task-iam-manage-resources.html["リソースをフォルダーとフリートに関連付ける"]。
+* ストレージシステムを適切なフリートに追加してください。link:task-add-systems.html["ストレージ システムの追加"]。
+* Consoleローカル展開ではメンバーの招待状がメールサーバ経由で送信されるため、メールサーバを設定してください。link:task-console-configure-notifications-delivery.html#configure-an-email-server["メールサーバーの設定"]。
+* ディレクトリユーザーがConsoleローカル展開にアクセスできるようにする場合は、Active Directoryと統合してください。link:task-iam-active-directory-integrate.html["Active Directoryとの統合"]。
 * メンバーを追加し、初期の役割を割り当てます。link:task-iam-manage-members-permissions.html["メンバーを追加して役割を割り当てる"]。
 
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["4"]統合とサービスの設定
 [role="quick-margin-list"]
-* Active Directoryと統合することで、ディレクトリユーザーがコンソールのローカル展開にアクセスできるようにします。link:task-iam-active-directory-integrate.html["Active Directoryとの統合"]。
 * 大規模言語モデル（LLM）を接続することで、コンソールアシスタントとAI支援による管理が可能になります。link:task-llm-connect.html["LLMを接続する"]。
-* コンソールのローカル展開における通知配信方法を設定します。link:task-console-configure-notifications-delivery.html["通知配信の設定"]。
+* Webhookなど、Consoleローカル展開で通知を配信するその他の方法を設定します。link:task-console-configure-notifications-delivery.html["通知配信の設定"]。
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["五"] NetApp Backup and Recoveryのセットアップ
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["五"]データサービスの設定
 [role="quick-margin-list"]
-* link:https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html#use-a-netapp-backup-and-recovery-byol-license["NetApp Backup and Recovery のライセンスを取得する"^]。高度なバックアップおよびリカバリサービスへのアクセスが不要な場合は、この手順をスキップできます。
-* NetApp Console ローカル展開に NetApp Backup and Recovery ライセンスを追加します。link:task-manage-licenses.html["NetApp Console ローカル デプロイでのライセンスの管理"]。
-* link:https://docs.netapp.com/us-en/data-services-backup-recovery/br-rbac-setup.html["ユーザーに NetApp Backup and Recovery へのアクセス権を付与する"].
+* ONTAPワークロードをバックアップおよびリストアします。link:task-backup-rec-setup.html["NetApp Backup and Recoveryのセットアップ"]。
+* 障害、故障、または計画メンテナンス後に、VMwareおよびKubernetesアプリケーションを復旧します。link:task-disaster-rec-setup.html["NetApp Disaster Recoveryのセットアップ"]。
 

@@ -72,5 +72,8 @@ LUNも分析できますが、ボリュームに比べて表示される統計�
 
 各分析セクションにある予測トグルを使用して、チャートのタイムラインを現在時刻以降に延長し、観測された傾向に基づいて将来の値を予測します。点線は、予測値と実際のデータを区別する線です。アナライザーは、予測結果から閾値を超える可能性が高いと判断された場合、閾値を超えるまでの推定時間とともに、インサイト メッセージも表示します。
 
+
+NOTE: Active IQ Unified Managerから移行した場合、一部のグラフにはインポートした履歴が表示されます。link:reference-aiqum-metrics-mapping.html["どのグラフにインポートされた履歴が表示され、どの履歴が引き継がれないかを確認します。"]
+
 .関連情報
 link:task-analyzer-volume-latency-investigate.html["ボリュームの高遅延を調査する"].link:task-analyzer-volume-throughput-investigate.html["ボリュームの高スループット要求を調査する"].link:task-analyzer-volume-capacity-investigate.html["ボリュームの容量増加を調査する"].link:reference-workload-analyzer-metrics.html["NetApp Console ローカル展開における Workload Analyzer のメトリックについて"].

@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: task-backup-rec-setup.html 
+keywords: backup and recovery, set up, get started, license, roles, credentials, AWS credentials, Azure credentials, Amazon S3, Azure Blob Storage, access key, service principal, data services, netapp console local 
+summary: ライセンスの追加、ロールの割り当て、クラウドバックアップターゲットの認証情報の追加を行って、NetApp Consoleのローカル環境にNetApp Backup and Recoveryをセットアップします。 
+---
+= NetApp Backup and RecoveryをNetApp Consoleのローカル展開でセットアップする
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+ONTAPワークロードをNetApp Backup and Recoveryで保護するには、NetApp Consoleのローカル環境へのデプロイを準備してから、サービス内で保護を設定します。
+
+.必要なアクセスロール
+スーパー管理者、組織管理者、またはフォルダーまたはフリート管理者。ライセンスを追加するには、スーパー管理者または組織管理者が必要です。link:reference-iam-predefined-roles.html["アクセスロールについて"]。
+
+
+
+[[license-advanced-backup-and-recovery-services-in-console-local-deployment]]
+== Consoleローカル展開で高度なバックアップおよびリカバリサービスのライセンスを登録する
+
+高度なBackup and Recoveryサービスをご利用になりたい場合のみ、ライセンスが必要です。
+
+* ライセンスファイルをConsoleローカル展開にアップロードします。link:task-manage-licenses.html#add-a-license["ライセンスの追加方法を確認する"]。
+
+
+
+
+[[control-who-can-use-backup-and-recovery-in-console-local-deployment]]
+== Consoleローカル展開でBackup and Recoveryを使用できるユーザーを制御する
+
+* 各メンバーの保護任務に合ったBackup and Recoveryロールを選択してください。link:reference-iam-backup-rec-roles.html["バックアップとリカバリの役割を確認する"]。
+* 組織、フォルダ、またはフリートレベルでロールを割り当てます。link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["メンバーにアクセスロールを追加する方法を確認します"]。
+
+
+
+
+[[connect-backup-and-recovery-to-amazon-s3-or-azure-blob-storage]]
+== バックアップとリカバリをAmazon S3またはAzure Blob Storageに接続する
+
+Amazon S3 または Azure Blob Storage にバックアップする場合は、AWS または Azure の認証情報を追加します。Backup and Recovery は、これらを使用してバックアップ先にアクセスします。Console ローカル展開では、Google Cloud の認証情報やクラウドマーケットプレイスのサブスクリプションはサポートされていません。
+
+* IAMユーザーアクセスキーを作成し、Consoleローカル展開に追加します。link:task-adding-aws-accounts.html["AWS認証情報を追加する方法を学びましょう"]。
+* Microsoft Entraサービスプリンシパルを作成し、Consoleのローカル展開に追加します。link:task-adding-azure-accounts.html["Azure認証情報を追加する方法"]。
+
+
+
+
+[[protect-your-ontap-workloads-with-backup-and-recovery]]
+== Backup and Recoveryを使用してONTAPワークロードを保護する
+
+* ONTAPシステムでバックアップとリカバリを有効にし、ワークロードの保護を開始します https://docs.netapp.com/us-en/data-services-backup-recovery/concept-start-prereq.html#prepare-to-use-backup-and-recovery-on-netapp-console-local-deployment["NetApp Console ローカル展開でバックアップとリカバリを使用する準備をする"^]。
+

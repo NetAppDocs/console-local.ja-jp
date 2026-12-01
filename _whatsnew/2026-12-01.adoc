@@ -1,0 +1,246 @@
+= 管理機能
+:allow-uri-read: 
+
+
+
+
+[[administration-features]]
+=== 管理機能
+
+管理機能を使用すると、アクセス、ネットワーク接続、監査、サポートデータ、移行、VMなどを含む、NetApp Consoleのローカル展開のセットアップ、保護、および保守を行うことができます。アップグレードを行う前に、受信ポートの変更内容を確認してください。ブロックされたポートへの接続は機能しなくなります。
+
+
+
+==== Consoleオペレーションロールを使用してシステム設定へのアクセスを制御する
+
+NetApp Consoleのローカル展開における「Console」>「System configurations」ページで、設定を構成するユーザーと表示のみを行うユーザーを制御できるようになりました。Console運用管理者が設定を構成し、Console運用ビューアーは変更を加えずに設定を確認します。 https://docs.netapp.com/us-en/console-local/reference-iam-console-operations-roles.html["Consoleオペレーション関連の役割について学ぶ"^]。
+
+
+
+==== メンバーの追加と役割の割り当てを1ページで行えます
+
+新しいユーザーがより迅速にアクセスできるように、NetApp Consoleのローカル環境の1つのページからメンバーを追加してロールを割り当てることができるようになりました。ロールのカテゴリではなく、検索可能な1つのロールリストから選択します https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html["メンバーの追加とロールの割り当てについて"^]および https://docs.netapp.com/us-en/console-local/task-iam-manage-roles.html["メンバーアクセスの管理について"^]。
+
+
+
+==== Active Directoryグループに役割を割り当てる
+
+NetApp Consoleのローカル展開でActive Directoryグループをフェデレーショングループとして追加し、組織、フォルダ、またはフリートレベルでアクセスロールを割り当てることで、ディレクトリベースのチームをより迅速にオンボーディングできるようになりました。 https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html["Active Directoryグループの役割について学ぶ"^]および https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html["Active Directoryとの統合について学ぶ"^]。
+
+
+
+==== 複数のドメイン コントローラで認証機能を維持する
+
+プライマリ ドメイン コントローラに障害が発生した場合でも、NetApp Consoleのローカル展開でディレクトリ認証を引き続き利用できるように、バックアップ ドメイン コントローラを追加できるようになりました。また、UPNまたはBind DNを使用して接続したり、ディレクトリ検索を特定のOUに制限したり、Active Directory統合を削除せずに更新したりすることもできます。 https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html["Active Directoryとの統合について学ぶ"^]。
+
+
+
+==== Active Directoryの障害発生時にもアクセスを維持する
+
+Active Directoryが利用できない場合、または組織管理者がいない場合に、ローカル管理者ユーザーを有効にして、NetApp Consoleのローカル環境への緊急アクセスを維持できるようになりました。障害発生時にユーザーを管理し、ロールを更新するために使用します。 https://docs.netapp.com/us-en/console-local/task-iam-activate-local-admin-account.html["ローカル管理者ユーザーについて"^]
+
+
+
+==== 送信トラフィックをプロキシ経由でルーティングする
+
+NetApp Consoleのローカル展開からのアウトバウンドインターネットトラフィックが組織のネットワークポリシーに従うように、明示的または透過的なプロキシ サーバを設定できるようになりました。 https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["プロキシ サーバの構成について"^]
+
+
+
+==== CA署名付き証明書で接続を保護する
+
+接続が組織のセキュリティポリシーに準拠するように、NetApp Consoleのローカル展開用にCA署名付きHTTPS証明書をインストールできるようになりました https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["CA署名付きHTTPS証明書について"^]。
+
+
+
+==== 監査ページでConsoleアシスタントのワークフローを確認する
+
+他の監査対象アクションとともに、NetApp Consoleローカル環境の監査ページでConsoleアシスタントのワークフローを確認できるようになりました。ワークフローを展開して、システムの推奨事項などの詳細を確認します。 https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#review-console-assistant-workflows["Consoleアシスタントのワークフローのレビューについて"^]。
+
+
+
+==== 相関IDを使用してアクションからONTAPの変更をトレースする
+
+NetApp Consoleのローカル展開でのアクションから、それがもたらしたONTAPの変更までを追跡できるようになりました。Consoleのローカル展開では、監査イベント、ONTAP監査ログ、および変更されたONTAPオブジェクトのコメントに1つの相関IDが追加されるため、SIEMツールで1つのタイムラインを構築できます。 https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#trace-console-action-to-ontap["ConsoleのアクションをONTAPにトレースする方法について"^]
+
+
+
+==== 監査ログをWebhook宛先にエクスポートする
+
+NetApp ConsoleのローカルデプロイメントからWebhookの宛先に監査ログをエクスポートできるようになりました。これにより、記録されたアクションに注意が必要な場合に、外部アプリケーションからチームに通知したり、レビューワークフローを開始したりできます。 https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#export-audit-logs-to-external-applications["監査ログのエクスポートについて学ぶ"^]。
+
+
+
+==== AutoSupportがNetAppサポートにログとアラートを送信するタイミングを変更する
+
+NetApp Console のローカル展開で AutoSupport の設定を確認し、ストレージ システムのログとアラートを NetApp サポートに送信するタイミングを変更できるようになりました。AutoSupport はデフォルトで有効になっています。 https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["AutoSupport構成について学ぶ"^]。
+
+
+
+==== アップグレードする前に、ブロックされている受信ポートから接続を移動してください
+
+リリース5.1.0では、TCPポート22、443、および6443を除く、NetApp Consoleのローカル環境へのすべての受信トラフィックがブロックされます。WebインターフェイスにTCPポート9083を使用するなど、他のポートを使用する統合は、インストールまたはアップグレード後に機能しなくなるため、アップグレードする前に、ポート443のHTTPSなど、許可されたポートに変更してください。 https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["NetApp Consoleのローカル展開用ネットワークポートについて"^]。
+
+
+
+==== Active IQ Unified Managerからの移行
+
+1回のガイド付き移行で、Active IQ Unified Managerのクラスタ、ユーザ、設定をNetApp Consoleのローカル環境に移行し、90日分の履歴データをインポートしてトレンドを維持できるようになりました。 https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html["移行計画について"^]および https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html["Unified Managerからの移行について学ぶ"^]。
+
+
+
+==== 展開サイズを選択し、後で増やす
+
+管理予定のストレージシステムの数に基づいて、NetApp Consoleローカル展開をインストールする際に、小、中、大の展開サイズを選択できるようになりました。環境の拡大に合わせてサイズを大きくすることはできますが、小さいサイズに戻すことはできません。 https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["OVAからのインストールについて"^]および https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["VMサイズを増やす方法について"^]。
+
+
+
+==== ポッドとサービスネットワークのCIDRを変更する
+
+デフォルトの範囲がネットワークと競合する場合、メンテナンスコンソールからNetApp Consoleのローカル展開の内部ポッドおよびサービスネットワークの範囲を変更できるようになりました。この変更によりVMが再起動されるため、ダウンタイムを計画してください。 https://docs.netapp.com/us-en/console-local/task-console-local-vm-config.html#change-pod-service-network-cidrs["ポッドとサービスネットワークのCIDRを変更する方法を確認します"^]。
+
+
+
+==== VMリソース、証明書の有効期限切れ、構成変更の失敗に関するアラートを受け取る
+
+NetApp Consoleのローカル環境に導入されたVMのCPU、メモリ、ディスクスペースが不足していることを確認できるようになったため、サービスが低下したり停止したりする前にリソースを追加できます。また、TLS証明書の有効期限が近づいた場合や、プロキシや導入サイズの変更などの構成変更が失敗した場合も、アラートページに表示されます。 https://docs.netapp.com/us-en/console-local/reference-vm-alerts.html["ConsoleローカルデプロイのVMアラートについて"^]。
+
+
+
+[[storage-management-features]]
+=== ストレージ管理機能
+
+ストレージ管理機能を使用すると、Consoleローカル展開が管理するストレージシステムの追加、プロビジョニング、監視、保護を行ったり、それらのアラートやイベントに対応したりすることができます。
+
+
+
+==== ストレージロールを使用して通知を管理します
+
+ストレージ管理者は、NetApp Consoleのローカル環境でアラート通知ルールを表示、作成、変更、削除できるようになりました。ストレージビューアは、ルールを変更することなく通知を表示できます。 https://docs.netapp.com/us-en/console-local/reference-iam-storage-roles.html["ストレージロールのアクセス許可について"^]および https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html["通知ルールについて"^]。
+
+
+
+==== アラートと併せてイベントを表示する
+
+アラート概要ページの「イベント」タブで、自動ボリュームサイズ変更やAutonomous Engineの動作などのイベントのライブフィードを、ステートフルアラートとは別に確認できるようになりました。 https://docs.netapp.com/us-en/console-local/task-console-events-monitor.html["イベントの表示について"^]および https://docs.netapp.com/us-en/console-local/concept-console-alerts.html["アラートとイベントについて学ぶ"^]。
+
+
+
+==== アラート、イベント、またはその両方の通知をルーティングする
+
+アラート、イベント、またはその両方に一致する通知ルールを作成できるようになり、条件はフリート、システム、またはストレージクラスに限定できます。これにより、ジョブ完了などの運用イベントを、アラートに使用しているのと同じ通知チャネルを通してルーティングできます。 https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html["通知ルールの設定について学ぶ"^]。
+
+
+
+==== アラートモニターの確認とカスタマイズ
+
+NetApp Consoleローカル展開の「モニター」ページで、NetAppが提供するすべてのアラートモニターとイベントモニターを確認できるようになりました。アラートモニターを有効または無効にしたり、しきい値を調整したりできます https://docs.netapp.com/us-en/console-local/concept-alert-event-rules.html["アラートおよびイベントモニターについて"^]。
+
+
+
+==== フリートインベントリ全体の保護と正常性を監視します
+
+これで、フリート全体の保護範囲と関係性の健全性を確認したり、システム、SVM、ボリュームなど全体にわたるハードウェアと運用状況を監視したりできるようになりました。新しい保護ビューとヘルスビューが、NetApp Consoleローカル環境のフリートインベントリにある容量、パフォーマンス、セキュリティの各ビューに加わりました。 https://docs.netapp.com/us-en/console-local/concept-monitor-fleets-inventory.html["インベントリを使用したフリートの監視について"^]
+
+
+
+==== ラベルを使用してストレージにタグ付けし、整理する
+
+ラベルカタログと組織全体のラベル付けルールを作成し、検出時またはプロビジョニング時にシステム、SVM、ボリューム、LUNにラベルを手動で適用できるようになりました。カタログを管理するにはラベル管理者ロールを、ラベルを適用するにはラベルユーザーロールを割り当ててください。 https://docs.netapp.com/us-en/console-local/concept-labels.html["ラベルについて学ぶ"^]。
+
+
+
+==== ストレージをプロビジョニングする際に、システム推奨事項を取得する
+
+ストレージクラスを指定してボリュームまたはLUNをプロビジョニングする際に、ストレージクラスのポリシーとの適合度に基づいてランク付けされた、推奨システムの上位から選択できるようになりました。ボリュームとLUNの作成はバックグラウンドジョブとして実行されるようになり、開始時、完了時、または失敗した際に通知が届きます。 https://docs.netapp.com/us-en/console-local/task-provisioning-manual.html["ストレージのプロビジョニングについて学ぶ"^]。
+
+
+
+==== ストレージクラスを既存のボリュームに関連付ける
+
+NetApp Consoleのローカル展開で、既存のボリュームのストレージクラスを関連付け、変更、または削除できるようになりました。これにより、ボリュームはそのクラスに基づいて監視されます https://docs.netapp.com/us-en/console-local/task-storage-class-volume-associate.html["ストレージクラスをボリュームに関連付ける方法について"^]。
+
+
+
+==== ストレージクラスのずれに対する自動修正を有効にする
+
+システム定義のストレージクラスで自動修正を有効にできるようになりました。これにより、一致するドリフトアラートが発生した際に、NetApp Consoleローカル展開によって、想定される自動拡張またはSnapshotポリシーの設定がリストアされます。 https://docs.netapp.com/us-en/console-local/task-storage-class-drift-remediate.html["ストレージクラスのドリフトの修復について"^]
+
+
+
+==== StorageGRIDおよびEシリーズシステムを追加する
+
+同じガイド付きのシステム追加フローを使用して、オンプレミスのONTAPクラスタに加えて、StorageGRIDおよびEシリーズシステムをNetApp Consoleのローカル展開に追加できるようになりました。 https://docs.netapp.com/us-en/console-local/task-add-systems.html["システムの追加について学習する"^]。
+
+
+
+==== アラートをグループ化して一括修復する
+
+「修正可能なアラート」タブから、アラートルールごとにグループ化されたアラートを確認し、各アラートを個別に処理する代わりに、グループ全体に対して単一の修正措置または却下措置を適用できるようになりました。 https://docs.netapp.com/us-en/console-local/reference-alert-remediation.html["アラートの修復措置について学ぶ"^]。
+
+
+
+==== ホームページで修復可能なアラートグループを検索する
+
+NetApp Consoleローカル展開のホームページから直接修復可能なアラートグループを確認できるようになりました。このリストは、「推奨される修復策」カードに代わるものです。 https://docs.netapp.com/us-en/console-local/task-storage-dashboard.html["ホームページの指標について"^]
+
+
+
+==== ONTAPアップグレードの計画と監視
+
+Upgradesダッシュボードから、フリート全体のアップグレードの準備状況、CVEの露出、ONTAPバージョンの分布を確認し、自動化された事前チェックと事後チェックを使用して単一システムのアップグレードを計画できるようになりました。進行中のアップグレードを追跡し、フリート全体のアップグレード履歴を確認します。ONTAPのアップグレードは、NetApp Consoleのローカル環境への導入 https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["ONTAP アップグレードについて学ぶ"^]および https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["アップグレードの監視について"^]におけるテクノロジプレビューです。
+
+
+
+==== MetroClusterフリート関係の監視
+
+他の保護関係と同じフリートビューで、ONTAP MetroClusterの保護関係とその健常性を追跡できるようになりました。 https://docs.netapp.com/us-en/console-local/concept-ontap-metrocluster-fleet-support.html["MetroClusterフリートサポートについて"^]
+
+
+
+==== EシリーズおよびStorageGRIDのアラートの監視
+
+ONTAPおよびNetApp Backup and Recoveryのアラートと同じアラートページで、NetApp Consoleのローカル環境にあるEシリーズおよびStorageGRIDのアラートを監視できるようになりました。各アラートには深刻度と影響範囲が含まれており、これらのアラートを通知ルールに含めることができます。 https://docs.netapp.com/us-en/console-local/reference-e-series-alerts.html["Eシリーズのアラートについて"^]および https://docs.netapp.com/us-en/console-local/reference-storagegrid-alerts.html["StorageGRIDアラートについて学ぶ"^]。
+
+
+
+==== メトリクス、プロビジョニング、およびONTAP管理にConsoleアシスタントを使用する
+
+NetApp Consoleのローカル展開でConsoleアシスタントを使用して、容量とパフォーマンスのメトリックを分析し、プロビジョニングの推奨事項を取得したり、ボリューム、LUN、CIFS/SMB共有をプロビジョニングしたり、サポートされているONTAP管理操作を実行したりできるようになりました。利用可能な操作は、お客様のロールによって異なります。Consoleアシスタントはテクノロジプレビュー版です https://docs.netapp.com/us-en/console-local/reference-console-assistant-operations.html["サポートされているコンソールアシスタント操作について"^]。
+
+
+
+==== Consoleアシスタントが確認なしで実行する処理の量を制御します
+
+ConsoleアシスタントがNetApp Consoleローカル環境でどの機能を使用するか、およびそれぞれの自律性のレベルを選択できるようになりました。これにより、ストレージの変更に対してチームが必要とするレビューを確実に実施できます。「ストレージの分析」と「ストレージの管理」については、「オフ」、「新しいリクエストごとに承認を求める」、または「承認なしでアシスタントが処理を進めることを許可」を選択してください。Consoleアシスタントはテクノロジプレビュー版です。 https://docs.netapp.com/us-en/console-local/task-console-asst-use.html#console-assistant-capabilities["Consoleアシスタントがアクションを実行する前に確認を求めるタイミングを選択する方法について説明します"^]。
+
+
+
+[[data-services-features]]
+=== データサービス機能
+
+データサービス機能により、データを保護および復元するNetAppサービスがConsoleのローカル環境に導入され、各サービスを使用できるユーザーを制御するロールが提供されます。
+
+Consoleローカル展開5.1.0には、以下のデータサービスバージョンが含まれています。
+
+[cols="2,1,3"]
+|===
+| 製品名 | version | 前回のリリースからの変更点 
+
+
+| NetApp Backup and Recovery | 5.9.0 |  https://docs.netapp.com/us-en/console-relnotes/whats-new.html#09-november-2026["NetApp Console ページの新機能"^]に移動します。 
+
+
+| NetApp Disaster Recovery | 4.3.9 | Consoleローカル展開の初回リリースです。 https://docs.netapp.com/us-en/data-services-disaster-recovery/release-notes/dr-whats-new.html#09-november-2026["NetApp Disaster Recoveryページの新着情報"^]に移動してください。 
+|===
+
+
+==== NetApp Disaster Recoveryを使用したVMwareおよびKubernetesアプリケーションの保護とリカバリ
+
+NetApp Consoleのローカル環境に導入されたNetApp Disaster Recoveryを使用して、VMwareおよびKubernetesアプリケーションを保護し、停止、障害、または計画メンテナンスのあとにリカバリできるようになりました。Disaster Recoveryのロールにより、誰がサービスを使用できるかを制御します。 https://docs.netapp.com/us-en/console-local/reference-iam-disaster-rec-roles.html["ディザスタリカバリの役割について"^]および https://docs.netapp.com/us-en/console-local/concept-data-services.html["データサービスについて学ぶ"^]。
+
+
+
+==== NetApp Backup and RecoveryのAWSおよびAzureの認証情報を管理する
+
+これで、NetApp Backup and Recoveryを、NetApp Consoleのローカル展開に保存されているAWSまたはAzureの認証情報を使用してクラウドバックアップターゲットに接続し、異なるアカウントやアクセス範囲ごとに個別の認証情報セットを管理できるようになりました。 https://docs.netapp.com/us-en/console-local/task-adding-aws-accounts.html["AWS認証情報について学ぶ"^] または https://docs.netapp.com/us-en/console-local/task-adding-azure-accounts.html["Azureの資格情報について学ぶ"^]。

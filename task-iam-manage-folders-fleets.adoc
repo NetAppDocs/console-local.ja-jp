@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-manage-folders-fleets.html 
 keywords: folders, fleets, resource hierarchy, create folders, create fleets, iam, identity and access management, fleet id, initial iam setup, fleet hierarchy design, folder hierarchy configuration, rbac setup, tenancy setup, organizational onboarding, team structure alignment, delegated administration model, access governance planning, operational readiness 
-summary: ビジネス構造に合わせてフォルダとフリートを追加してください。フォルダとフリートを作成したら、それらにリソースを関連付けたり、メンバーのフリートへのアクセス権を管理したりできます。 
+summary: ビジネス構造に合わせてフォルダとフリートを追加し、それらにリソースを関連付け、メンバーがそれらのフリートにアクセスできるように管理します。 
 ---
 = フォルダーとフリートをNetApp Consoleのローカル展開組織に追加する
 :hardbreaks:
@@ -78,10 +78,7 @@ NOTE: メンバーはフォルダ単位ではなく、フリート単位で作�
 . 「組織」ページから、「フォルダーまたはフリートの追加」を選択します。
 . 「フォルダー」または「フリート」を選択してください。
 . *名前と場所*：フォルダまたはフリートの名前を入力し、場所を選択します。
-
-
-[[associate-resource-folder]]
-. オプション：*リソース*セクションを展開して、リソースをフリートまたはフォルダに関連付けます。
+. [[associate-resource-folder]]（オプション）*Resources* セクションを展開して、リソースをフリートまたはフォルダに関連付けます。
 +
 .. 関連付けたいリソースの横にあるチェックボックスをオンにしてから、*フリートに関連付ける*を選択してください。Console のローカル展開にシステムをまだ追加していない場合は、この手順は後で行うことができます。
 +
@@ -90,7 +87,7 @@ NOTE: メンバーは、フォルダ内のリソースがフリートに割り�
 
 
 
-. オプション：*アクセス*セクションを展開して、メンバーにアクセス権限を割り当てます。*メンバーを追加*を選択して、アクセス権と役割を割り当てます。デフォルトでは、フリートを作成したユーザーがそのフリートにアクセスできます。
+. （オプション）「アクセス」セクションを展開して、メンバーにアクセス権を割り当てます。「メンバーを追加」を選択して、アクセス権とロールを割り当てます。デフォルトでは、フリートを作成したユーザーがそのフリートにアクセスできます。
 +
 link:reference-iam-predefined-roles.html["アクセスロールについて"].
 

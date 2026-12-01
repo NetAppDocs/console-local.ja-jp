@@ -1,0 +1,175 @@
+---
+sidebar: sidebar 
+permalink: task-install-console-local-ova.html 
+keywords: install, on-premises installation, vCenter, ESXi, VMware, OVA, deployment size, small, medium, large, NetApp Console local deployment 
+summary: ローカル システムまたはコンテンツ ライブラリから OVA を導入して、VMware vCenter に NetApp Console のローカル導入をインストールします。 
+---
+= OVA から VMware vCenter に NetApp Console ローカル展開をインストールする
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+組織のインフラストラクチャ内でストレージ管理操作を維持するために、VMware vCenter に NetApp Console のローカル デプロイメントをデプロイします。
+
+NetApp Support SiteからOVAをダウンロードするか、URLをコピーします。
+
+
+
+[[prepare-to-install-netapp-console-local-deployment]]
+== NetApp Consoleのローカル デプロイのインストール準備
+
+インストール前に、VMホストが要件を満たしていること、およびNetApp Consoleのローカル展開で必要なネットワークにアクセスできることを確認してください。NetAppデータサービス（NetApp Backup and Recoveryなど）を使用するには、NetApp Consoleのローカル展開用のクラウド プロバイダ認証情報を作成してください。
+
+
+
+[[choose-a-deployment-size-for-netapp-console-local-deployment]]
+=== NetApp Consoleローカル展開の展開サイズを選択してください
+
+管理する予定のONTAP、StorageGRID、およびEシリーズシステムの数に基づいて、展開サイズを選択してください。
+
+ホストには、選択したサイズの仮想CPUとメモリが確保されている必要があります。後からより大きなサイズに変更することはできますが、より小さなサイズに変更することはできません。link:task-console-local-increase-vm-size.html["VMサイズを増やす方法について"]。
+
+[cols="1,1,1,2"]
+|===
+| 展開サイズ | 予約済みvCPU | 予約済みメモリ | 管理可能なシステム 
+
+
+| 小規模 | 12 | 48 GB | 最大約10システム 
+
+
+| 中 | 16 | 64 GB | 約10～40システム 
+
+
+| 大サイズ（プレビュー） | 24 | 80 GB | 約40～80システム 
+|===
+実際の容量は、システムの規模とワークロードによって異なります。サイジングのガイダンスについては、NetAppアカウント担当者にお問い合わせください。
+
+
+NOTE: Largeは技術プレビュー版として提供されています。このプレビュー版では、NetAppは一般提供開始前に、提供内容、コンテンツ、およびスケジュールを変更する権利を留保します。
+
+
+
+[[review-vmware-host-requirements-for-netapp-console-local-deployment]]
+=== NetApp Consoleのローカル展開に関するVMwareホストの要件を確認します
+
+NetApp Consoleローカル展開をデプロイする前に、ホストが要件を満たしていることを確認してください。
+
+デプロイ規模に応じて予約されたvCPUとメモリに加えて、ホストは以下の要件を満たす必要があります：
+
+* CPU：デプロイメントサイズに応じたvCPU（予約済み）
+* RAM：デプロイメントサイズに必要なメモリ容量（予約済み）
+* ディスク容量：900 GB（シックプロビジョニングを推奨）
+* vSphere 7.0u3以降、仮想ハードウェアバージョン19以降
+
+
+[NOTE]
+====
+* VMが起動すると、CPUとメモリは単に割り当てられるだけでなく、ESXiホスト上で予約されます。対象ホストに、導入規模に必要なvCPUとメモリが予約容量として確保されていることを確認してください。ホスト上に既存のVM予約があると、利用可能な容量が減少します。
+* データストアは、最低限のディスク書き込み性能を満たす必要があります：fsync p99の書き込みレイテンシは20ms以下、4Kランダム書き込みIOPSは200以上です。レイテンシが50msを超えるか、IOPSが30を下回ると、デプロイメントが失敗します。
+* IPv6はサポートされていません。静的IPv4アドレスが必要です。
+* NetApp Console のローカル展開は、ESXi ホスト上に直接インストールするのではなく、vCenter 環境にインストールしてください。
+
+
+====
+
+
+[[set-up-network-access-for-netapp-console-local-deployment]]
+=== NetApp Consoleのローカル展開用のネットワーク アクセスの設定
+
+ネットワークが内部通信にデフォルトのアドレス範囲を使用していないことを確認してください。
+
+デフォルトでは、NetApp Consoleローカルデプロイメントは、内部ポッドおよびサービスネットワークに10.42.0.0/16および10.43.0.0/16の範囲を使用します。デプロイする前に、これらの範囲が、Consoleローカルデプロイメントで使用されるVLAN上の他のVM、DHCPスコープ、DNSレコード、またはロードバランサVIPプールに割り当てられていないことを確認してください。割り当てられている場合は、Consoleローカルデプロイメントをデプロイしてから、ポッドおよびサービスネットワークのCIDRを変更します。link:task-console-local-vm-config.html#change-pod-service-network-cidrs["ポッドとサービスネットワークのCIDRを変更する方法を確認します"]。
+
+環境で VM に外部ファイアウォール ポリシーが適用されている場合は、link:reference-ports-on-prem.html#allowed-inbound-ports["NetApp Consoleのローカル展開で許可される受信ポート"] を確認してください。
+
+
+
+[[install-netapp-console-local-deployment-in-vmware-vcenter]]
+== NetApp Console のローカル展開を VMware vCenter にインストール
+
+VMware vCenter 環境に事前設定済みのOVAをデプロイします。
+
+
+
+[[download-the-netapp-console-local-deployment-ova]]
+=== NetApp Consoleローカル展開OVAのダウンロード
+
+.  https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab["NetAppサポート サイト"^]からConsoleローカル展開ソフトウェアをダウンロードします。
+
+
+
+
+[[deploy-the-netapp-console-local-deployment-ova-in-vmware-vcenter]]
+=== 展開する NetApp Console のローカル展開用 OVA を VMware vCenter に
+
+VMware vCenterにログインして、NetApp Consoleのローカル展開を実行します。
+
+.手順
+. 環境によっては、自己署名証明書を信頼済み証明書にアップロードする必要があります。インストール後、この証明書を置き換えることができます。
+. ローカルシステムまたはコンテンツライブラリからOVAを展開します。
++
+[cols="1,3"]
+|===
+| ソース | 手順 
+
+
+| ローカルシステム  a| 
+.. 右クリックして「OVFテンプレートのデプロイ…」を選択します。
+.. OVA URLを入力するか、その場所を参照して、*次へ*を選択します。
+
+
+
+
+| コンテンツライブラリ  a| 
+.. コンテンツライブラリに移動して、Console OVAを選択します。
+.. 「アクション」>「このテンプレートから新しい仮想マシン」を選択します。
+
+
+|===
+. OVFテンプレートのデプロイウィザードを完了します。
+. VMの名前とフォルダを選択し、*次へ*を選択します。
+. コンピューティング リソースを選択し、*次へ* を選択します。
+. テンプレートの詳細を確認し、*次へ*を選択します。
+. ライセンス契約に同意し、*次へ*を選択します。
+. 「構成」で、環境に適した展開サイズを選択し、「次へ」をクリックします。
+. 明示的なプロキシ、透過的なプロキシ、またはプロキシなしのいずれかを選択してください。
+. ホストの要件を満たすデータストアを選択し、*次へ*を選択します。
+. 必要なエンドポイントへのアウトバウンドアクセスが可能なIPv4ネットワークを選択し、*次へ*を選択します。
+. *テンプレートのカスタマイズ*ウィンドウで、以下のフィールドを入力します：
++
+** *仮想マシンの構成*
++
+*** *メンテナンスパスワード*：NetApp Consoleローカル展開のメンテナンスコンソールにアクセスできる `maint`ユーザーのパスワードを設定します。
+*** *NTP サーバ*：時刻同期に使用する NTP サーバを 1 つ以上指定します。link:reference-ports-on-prem.html#required-outbound-ntp-port["必要な送信NTPポートについて"]。
+*** *Hostname*：検索ドメインを含めずにVM のホスト名を入力します。たとえば、FQDN `console10.searchdomain.company.com`に対して `console10`を入力します。
+*** *プライマリDNS*：名前解決に使用するプライマリDNSサーバーを指定します。
+*** *セカンダリDNS*：名前解決に使用するセカンダリDNSサーバーを指定します。
+*** *検索ドメイン*：ホスト名の解決に使用する検索ドメインを指定します。たとえば、FQDN `console10.searchdomain.company.com`に対して `searchdomain.company.com`を入力します。
+*** *IPv4アドレス*：ホスト名にマッピングされたIPアドレスを入力してください。
+*** *IPv4サブネットマスク*：IPv4アドレスのサブネットマスクを入力してください。
+*** *IPv4ゲートウェイアドレス*：IPv4アドレスのゲートウェイを入力してください。
+
+
+
+
+. 「次へ」を選択します。
+. 「完了準備完了」ページを確認し、「完了」を選択してください。
++
+vSphereタスクバーにデプロイの進行状況が表示されます。
+
+. VMの電源をオンにします。
+
+
+
+
+[[replace-the-self-signed-certificate-with-a-ca-signed-https-certificate]]
+== 自己署名証明書をCA署名付きHTTPS証明書に置き換える
+
+組織のセキュリティ要件を満たすために、デフォルトの自己署名証明書を認証局（CA）署名付きHTTPS証明書に置き換えてください。
+
+link:task-install-ca-cert.html["CA署名付きHTTPS証明書をインストールする方法を確認する"]。

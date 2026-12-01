@@ -1,0 +1,70 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-labels-roles.html 
+keywords: label governance, consistent metadata, storage organization, policy compliance, controlled label use, delegated labeling, Label admin, Label user, label catalog, labeling rules, label application, role assignment scope, application roles 
+summary: NetApp Consoleのローカル展開において、ラベル管理者とラベルユーザーのロールは、ラベルのガバナンスと、承認されたラベルのストレージリソースへの適用を分離します。 
+---
+= ラベルの役割（NetApp Consoleローカル展開用）
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Consoleのローカルデプロイにおけるラベルのロールは、誰がラベルのガバナンスを管理し、誰が承認されたラベルをストレージリソースに適用するかを制御します。
+
+link:concept-iam-choose-roles.html#application-role-examples["ストレージ管理と監視のロールを選択する方法について学習します"]。
+
+
+
+[[label-role-responsibilities]]
+== ラベルの役割と責任
+
+* [[label-admin]]*ラベル管理者*：ラベルカタログとラベル付けルールを所有します。ラベルとラベル付けルールを作成および管理でき、ストレージリソースにラベルを適用できます。組織レベルでのみ割り当てられます。
+* [[label-user]]*ラベルユーザー*：日常業務向けに構築されています。ストレージリソースに既存のラベルを適用することはできますが、ラベルやラベル付けルールを作成することはできません。組織、フォルダ、またはフリートレベルで割り当てて、ラベル付けできるストレージの範囲を指定できます。
+
+
+
+
+[[label-role-permissions]]
+== ラベルロールの権限
+
+ラベル管理者権限とラベルユーザー権限を比較して、ラベルカタログとルールを管理する担当者、および承認されたラベルをストレージリソースに適用する担当者を決定します。
+
+[cols="40,20a,20a"]
+|===
+| 機能とアクション | ラベル管理者 | ラベルユーザー 
+
+
+3+| *ラベルカタログ* 
+
+
+| ラベルの作成、編集、または削除  a| 
+はい
+ a| 
+×
+
+
+
+3+| *ラベル表示に関する規則* 
+
+
+| ラベル付けルールの作成、編集、削除、有効化、無効化  a| 
+はい
+ a| 
+×
+
+
+
+3+| *ラベルを適用* 
+
+
+| システム検出時、プロビジョニング時、またはインベントリから既存のラベルを適用する  a| 
+はい
+ a| 
+はい
+
+|===

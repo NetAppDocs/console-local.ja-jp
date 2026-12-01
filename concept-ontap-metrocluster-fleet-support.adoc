@@ -1,0 +1,54 @@
+---
+sidebar: sidebar 
+permalink: concept-ontap-metrocluster-fleet-support.html 
+keywords: metrocluster, mcc, protection relationships, snapmirror, disaster recovery, ontap, netapp console local 
+summary: ローカル環境に導入されたNetApp Consoleが、どのようにONTAP MetroClusterシステムを検出し、残りのフリートとともに保護関係の健常性を表示するかをご確認ください。 
+---
+= ONTAP MetroClusterの、NetApp Consoleローカル展開におけるサポートについて確認する
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Consoleのローカル環境への導入により、ONTAP MetroClusterシステムが検出され、フリートの他のシステムと並んで保護関係の健常性が表示されるため、MetroClusterのステータスを追跡するための別のツールは必要ありません。
+
+Consoleのローカル環境でMetroClusterサポートを使用して、次の操作を行います：
+
+* MetroCluster構成のプライマリシステムとセカンダリシステムの両方を検出して追加します。
+* フリート内の他の保護リレーションシップとともに、MetroClusterリレーションシップの健常性を表示します。
+* MetroCluster関係を、SnapMirror非同期レプリケーションやSnapMirror Active Syncなどの他のONTAP保護関係タイプと区別します。
+
+
+
+NOTE: MetroClusterリレーションシップの作成または再構成、およびスイッチオーバーやテイクオーバーの操作は、Consoleローカル展開ではサポートされていません。
+
+
+
+[[detect-metrocluster-relationships]]
+== MetroCluster関係の検出
+
+MetroCluster構成の両方のパートナー クラスターを同じフリートに追加すると、Consoleローカル導入によって関係が検出され、表示されます。ご自身で関係を作成する必要はありません。
+
+Canvasでは、2つのシステムが線で結ばれています。線を選択すると、MetroClusterリレーションシップとその接続ステータスが表示されます。テーブルビューで、クラスタのリレーションシップビューを開くと、ソースシステムと宛先システムが表示されます。
+
+パートナー クラスターが異なるフリートにある場合、*接続* セクションには、現在のフリートではピア サイトが利用できないと表示されます。
+
+
+
+[[protection-relationship-types]]
+== 保護関係の種類
+
+ONTAPは、システム間で複数のタイプの保護関係をサポートします。Consoleローカル展開では、特定の関係にどのタイプの保護が適用されるかを識別できるように、これらを区別しています：
+
+* *MetroCluster*：2つのONTAPクラスタ間の同期双方向保護関係であり、通常は継続的な可用性を確保するために使用されます。
+* *SnapMirror 非同期レプリケーション*：ソースボリュームと宛先ボリューム間の、スケジュールされた一方向のレプリケーション関係。
+* *SnapMirror Active Sync*：ビジネス クリティカルなワークロードの自動フェイルオーバーをサポートする同期レプリケーション関係。
+
+
+.関連情報
+* link:task-add-systems.html["ストレージシステムを NetApp Console ローカル展開に追加する"]
+

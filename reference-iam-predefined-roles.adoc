@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-predefined-roles.html 
-keywords: predefined roles, iam roles, Organization admin, Folder or fleet admin, Super admin, storage roles, analyst roles, backup and recovery roles, role categories, rbac, identity and access management, access roles, netapp console local 
-summary: NetApp Console ローカル展開のアイデンティティとアクセス管理には、組織のメンバーに割り当てることができる定義済みのロールが含まれています。 
+keywords: access governance, least privilege, separation of duties, delegated administration, operational oversight, data protection accountability, predefined roles, platform roles, application roles, data service roles, role assignment scope, role permissions 
+summary: NetApp Consoleのローカル展開における事前定義されたロールは、組織、フォルダ、またはフリートのスコープで、管理、ストレージ、およびデータサービスに対する権限を付与します。 
 ---
-= NetApp Console ローカル展開アクセスロール
+= NetApp Consoleローカル展開のアクセスロール
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,106 +14,95 @@ summary: NetApp Console ローカル展開のアイデンティティとアク�
 
 
 [role="lead"]
-NetApp Consoleのローカル展開におけるIDとアクセス管理（IAM）では、リソース階層のさまざまなレベルにわたって組織のメンバーに割り当てることができる事前定義されたロールが提供されます。これらのロールを割り当てる前に、各ロールに含まれる権限を理解しておく必要があります。ロールは、プラットフォーム、アプリケーション、データ サービスのカテゴリに分類されます。
+NetApp Consoleのローカル展開における事前定義されたロールは、組織、フォルダ、またはフリートのスコープで、管理、ストレージ、およびデータサービスに対する権限を付与します。
 
+メンバーがそのデータサービスにアクセスするには、Backup and Recoveryなどのデータサービス用のロール、またはSuper adminなどのより広範な権限を持つロールが必要です。
 
-
-[[platform-roles]]
-== プラットフォームロール
-
-プラットフォームロールは、NetApp Console のローカル展開管理権限（ロールの割り当てやユーザー管理を含む）を付与します。Console のローカル展開には、複数のプラットフォームロールがあります。
+link:concept-iam-choose-roles.html["アクセスロールの選択方法を確認する"]。
 
 [cols="1,2"]
 |===
-| プラットフォームの役割 | 責任 
+| ロール | 責任 
 
 
-| link:reference-iam-platform-roles.html#organization-admin-roles["組織管理者"] | 組織内のすべてのフリートとフォルダーへの無制限のアクセス、任意のフリートまたはフォルダーへのメンバーの追加、明示的なロールが関連付けられていない任意のタスクの実行、および任意のデータサービスの使用をユーザーに許可します。Org admin ロールを持つユーザーは、LLM 連携、メールサーバー設定、および Webhook の追加も設定できます。このロールを持つユーザーは、適切な認証情報があれば、フォルダーとフリートの作成、ロールの割り当て、ユーザーの追加、システムの管理などによって組織を管理できます。 
+| link:reference-iam-backup-rec-roles.html["バックアップとリカバリ バックアップ管理者"] | ローカルスナップショットへのバックアップ、セカンダリストレージへのレプリケーション、およびオブジェクトストレージへのバックアップを実行します。 
 
 
-| link:reference-iam-platform-roles.html#organization-admin-roles["フォルダまたはフリート管理者"] | 割り当てられたフリートとフォルダーへの無制限のアクセスをユーザーに許可します。管理するフォルダーやフリートにメンバーを追加できるほか、割り当てられたフォルダーやフリート内のリソースに対して、あらゆるタスクを実行したり、あらゆるデータサービスやアプリケーションを使用したりすることができます。 
+| link:reference-iam-backup-rec-roles.html["バックアップとリカバリのバックアップビューア"] | 操作を行わずにNetApp Backup and Recoveryの情報を表示します。 
 
 
-| link:reference-iam-platform-roles.html#federation-roles["フェデレーション管理者"] | ユーザーが Console を使用してディレクトリサービスフェデレーションを作成および管理できるようにすることで、ユーザーは既存のディレクトリ認証情報を使用して認証を行うことができます。 
+| link:reference-iam-backup-rec-roles.html["バックアップとリカバリクローン管理者"] | NetApp Backup and Recoveryを使用してアプリケーションとデータをクローンします。 
 
 
-| link:reference-iam-platform-roles.html#federation-roles["フェデレーションビューアー"] | コンソールを使用して、既存のディレクトリサービス連携を表示できるようにします。フェデレーションを作成または管理できません。 
-
-
-| link:reference-iam-platform-roles.html#super-admin-roles["スーパー管理者"] | ユーザーにすべての管理者権限を付与します。この役割は、Console関連の責任を複数のユーザーに分散させる必要がない小規模な組織向けに設計されています。 
-
-
-| link:reference-iam-platform-roles.html#super-admin-roles["スーパービューアー"] | ユーザーにすべての閲覧者ロールを付与します。このロールは、Console の責任を複数のユーザーに分散させる必要がない小規模な組織向けに設計されています。 
-|===
-
-
-[[application-roles]]
-== アプリケーションの役割
-
-以下は、アプリケーションカテゴリにおける役割の一覧です。各役割は、指定された範囲内で特定の権限を付与します。必要なアプリケーションまたはプラットフォームロールを持たないユーザーは、該当するアプリケーションにアクセスできません。
-
-[cols="1,2"]
-|===
-| アプリケーションロール | 責任 
-
-
-| link:reference-iam-analyst-roles.html["オペレーションサポートアナリスト"] | 監査ページなどのアラートおよび監視ツールへのアクセスを提供します。 
-
-
-| link:reference-iam-storage-roles.html["Storage Admin"] | ストレージの健全性およびガバナンス機能の管理、ストレージリソースの検出、既存システムの変更および削除を行います。 
-
-
-| link:reference-iam-storage-roles.html["ストレージビューア"] | ストレージの状態とガバナンス機能を表示するほか、以前に検出されたストレージリソースも表示します。既存のストレージシステムを検出、変更、または削除することはできません。 
-
-
-| link:reference-iam-storage-roles.html["システムヘルススペシャリスト"] | ストレージ、健全性、ガバナンス機能の管理。ストレージ管理者のすべての権限を持ちますが、既存のシステムを変更または削除することはできません。 
-|===
-
-
-[[console-assistant-access]]
-== コンソールアシスタントへのアクセス
-
-メンバーがコンソールアシスタントを使用するには、組織管理者またはスーパー管理者がLLM統合を設定する必要があります。各メンバーは、割り当てられた役割、組織、フォルダ、またはフリートの範囲で許可されているリソースのみを表示または変更できます。link:reference-console-assistant-operations.html["サポートされているコンソールアシスタントの操作について説明します。"]
-
-
-
-[[data-service-roles]]
-== データサービスロール
-
-以下は、データサービスカテゴリにおける役割の一覧です。各役割は、指定された範囲内で特定の権限を付与します。必要なデータサービスロールまたはプラットフォームロールを持たないユーザーは、データサービスにアクセスできません。
-
-[cols="1,2"]
-|===
-| データサービスの役割 | 責任 
+| link:reference-iam-backup-rec-roles.html["バックアップとリカバリ復元管理者"] | NetApp Backup and Recoveryを使用してワークロードをリストアします。 
 
 
 | link:reference-iam-backup-rec-roles.html["バックアップとリカバリのスーパー管理者"] | NetApp Backup and Recoveryで任意のアクションを実行します。 
 
 
-| link:reference-iam-backup-rec-roles.html["バックアップとリカバリの管理者"] | ローカルスナップショットへのバックアップ、セカンダリストレージへのレプリケーション、およびオブジェクトストレージへのバックアップを実行します。 
+| link:reference-iam-console-operations-roles.html["Consoleオペレーション管理者"] | Console > システム構成ページで、通知配信、プロキシ、移行などの設定を構成し、Consoleの構成および移行に関するアラートを表示します。 
 
 
-| link:reference-iam-backup-rec-roles.html["バックアップとリカバリ復元管理者"] | バックアップとリカバリでワークロードを復元します。 
+| link:reference-iam-console-operations-roles.html["Console操作ビューア"] | Console > System configurationsページで、Eメール、プロキシ、移行などの設定や、Console移行アラートを表示します。 
 
 
-| link:reference-iam-backup-rec-roles.html["バックアップとリカバリクローン管理者"] | バックアップとリカバリでアプリケーションとデータをクローニングします。 
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin["災害復旧管理者"] | NetApp Disaster Recoveryでアクションを実行します。 
 
 
-| link:reference-iam-backup-rec-roles.html["バックアップおよびリカバリビューアー"] | バックアップと復元に関する情報を表示します。 
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin["災害復旧アプリケーション管理者"] | NetApp Disaster Recoveryでレプリケーションプランを作成および変更し、テストフェイルオーバーを開始します。 
 
 
-| 分類ビューア | ユーザーがNetApp Data Classificationスキャン結果を表示できるようにします。このロールを持つユーザーは、コンプライアンス情報を表示し、アクセス権限を持つリソースのレポートを生成できます。これらのユーザーは、ボリューム、バケット、またはデータベーススキーマのスキャンを有効または無効にすることはできません。Data Classificationには管理者ロールがありません。 
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin["ディザスターリカバリーフェイルオーバー管理者"] | NetApp Disaster Recoveryでフェイルオーバーと移行を実行します。 
 
 
-| SnapCenter 管理者 | アプリケーション向けNetApp Backup and Recoveryを使用して、オンプレミスのONTAPクラスターからスナップショットをバックアップする機能を提供します。このロールを持つメンバーは、次のアクションを実行できます。 * 「Backup and Recovery」＞「Applications」のすべてのアクションを実行する * 権限を持つフリートおよびフォルダー内のすべてのシステムを管理する * すべてのNetApp Consoleサービスを使用する SnapCenterにはビューア ロールはありません。 
+| link:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer["災害復旧ビューア"] | 操作を実行せずにNetApp Disaster Recovery情報を表示します。 
+
+
+| link:reference-iam-platform-roles.html#federation-roles["フェデレーション管理者"] | ディレクトリサービスとの連携を作成および管理します。 
+
+
+| link:reference-iam-platform-roles.html#federation-roles["フェデレーションビューアー"] | 変更せずにディレクトリサービスの統合情報を表示します。 
+
+
+| link:reference-iam-platform-roles.html#organization-admin-roles["フォルダまたはフリート管理者"] | 組織全体へのアクセス権を取得することなく、割り当てられたフォルダーやフリート（メンバーやリソースを含む）を管理できます。 
+
+
+| link:reference-iam-labels-roles.html["ラベル管理者"] | ラベルカタログとラベル付けルールを作成および管理し、ストレージリソースにラベルを適用します。組織レベルでのみ割り当てられます。 
+
+
+| link:reference-iam-labels-roles.html["ラベルユーザー"] | システム検出時、プロビジョニング時、またはインベントリから既存のラベルを適用します。ラベルまたはラベル付けルールを作成または管理できません。 
+
+
+| link:reference-iam-analyst-roles.html["オペレーションサポートアナリスト"] | アラート、通知、および監査アクティビティを監視します。 
+
+
+| link:reference-iam-platform-roles.html#organization-admin-roles["組織管理者"] | 組織内のすべてのフォルダ、フリート、メンバー、およびリソースを管理します。明示的なアクセス権限なしで、LLM統合、通知配信、およびサービスを設定します。 
+
+
+| 組織ビューア | 組織およびそのリソースへの読み取り専用アクセス権限であり、変更を加える権限はありません。スーパービューアーロールには、このロールが含まれます。 
+
+
+| link:reference-iam-storage-roles.html["Storage Admin"] | ストレージの状態とガバナンスを管理し、ストレージリソースを検出し、既存のシステムを変更します。 
+
+
+| link:reference-iam-storage-roles.html["ストレージビューア"] | ストレージの状態とガバナンス機能を表示するほか、以前に検出されたストレージリソースも表示します。既存のストレージシステムを検出、変更、または削除することはできません。 
+
+
+| link:reference-iam-platform-roles.html#super-admin-roles["スーパー管理者"] | すべての管理者ロールの権限を付与します。小規模な組織で、Consoleのローカル環境への導入に関する責任を専門家間で分担しない場合は、このロールを使用してください。 
+
+
+| link:reference-iam-platform-roles.html#super-admin-roles["スーパービューアー"] | すべての閲覧者ロールの権限を付与します。メンバーが変更権限を持たずに幅広い可視性を必要とする場合は、このロールを使用してください。 
+
+
+| link:reference-iam-storage-roles.html["システムヘルススペシャリスト"] | システムを変更または削除することなく、ストレージの状態とガバナンスを管理し、システムを検出します。 
 |===
 
 
 [[related-links]]
 == 関連リンク
 
-* link:concept-identity-and-access-management.html["NetApp Console の ID とアクセス管理について説明します"]
-* link:task-iam-fleet-mgmt-get-started.html["NetApp Consoleでのアイデンティティとアクセス管理を開始する"]
-* link:task-iam-manage-members-permissions.html["NetApp Console 組織でメンバーを追加してロールを割り当てる"]
+* link:concept-identity-and-access-management.html["NetApp Console ローカル展開におけるアイデンティティとアクセス管理について"]
+* link:task-iam-fleet-mgmt-get-started.html["NetApp Console ローカル展開でのIDとアクセス管理の開始"]
+* link:task-iam-manage-members-permissions.html["メンバーを追加してロールを割り当てる（NetApp Console ローカル展開）"]
 * https://docs.netapp.com/us-en/console-automation/tenancyv4/overview.html["NetApp Console IAM の API について"^]
 

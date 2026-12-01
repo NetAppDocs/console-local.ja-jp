@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-ports-on-prem.html 
-keywords: networking, network requirements, ports, on-premises, TCP, UDP, firewall, connectivity requirements, Console local, Console local connectivity, netapp console local, inbound ports, OVA 
-summary: NetApp Console のローカル展開用 OVA は、独自の内部ファイアウォールを管理します。お客様の環境で VM に対して外部ファイアウォールポリシーが適用されている場合は、管理ホストから以下の受信ポートにアクセスできることを確認してください。 
+keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, outbound domains, allow domains, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
+summary: NetApp Consoleのローカル展開で許可またはブロックされる受信ポート、およびNTP、認証情報、AutoSupportに必要な送信ポート、ドメイン、URL。 
 ---
-= NetApp Console ローカル展開の受信ポート
+= NetApp Consoleローカル展開のネットワーク要件
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,39 +14,89 @@ summary: NetApp Console のローカル展開用 OVA は、独自の内部ファ
 
 
 [role="lead"]
-NetApp Console のローカル展開用 OVA は、独自の内部ファイアウォールを管理します。お客様の環境で VM に対して外部ファイアウォールポリシーが適用されている場合は、管理ホストから以下の受信ポートにアクセスできることを確認してください。
+インストールまたはアップグレードの前にネットワーク アクセスを構成できるように、NetApp Consoleのローカル展開で許可またはブロックされるインバウンドポートと、必要となるアウトバウンドアクセスを確認してください。
 
-[cols="10,10,80"]
+
+
+[[allowed-inbound-ports-for-netapp-console-local-deployment]]
+[[allowed-inbound-ports]]
+== NetApp Consoleローカル展開用の許可された受信ポート
+
+リリース5.1.0以降、Consoleローカル展開では、新規インストールまたはアップグレード後、ネットワークからの受信TCPトラフィックはポート22、443、および6443のみで許可されます。Consoleローカル展開のVMファイアウォールは、このポリシーを適用し、その他のすべての受信トラフィックをブロックします。NetAppは、この許可リストに対する例外をサポートしていません。
+
+[IMPORTANT]
+====
+リリース5.1.0にアップグレードする前に、ブロックされているポートを使用している統合または管理プロセスを特定し、ポート443のHTTPSなど、許可されているポートに移行してください。ブロックされたポートを使用する統合機能は、アップグレード後に動作しなくなりますが、アップグレード時にその旨の警告は表示されません。たとえば、TCPポート9083でWebインターフェイスにアクセスしている場合は、TCPポート443でHTTPSを使用するようにURLを変更してください。
+
+====
+ネットワークで仮想マシンの前に外部ファイアウォールを使用している場合は、以下の受信ポートをファイアウォール経由で許可してください。ポート22と6443は、表示されている送信元と条件に限定してください。
+
+[cols="10,10,40,40"]
 |===
-| ポート | Protocol | 目的 
+| ポート | Protocol | 目的 | いつ許可するか 
 
 
-| 22 | TCP | SSHを使用してリモートメンテナンスおよび診断シェルにアクセス 
+| 22 | TCP | 承認されたメンテナンスおよび診断のためのSSHアクセス | 承認された管理ホストからのみ、かつメンテナンスでSSHアクセスが必要な場合に限る 
 
 
-| 123 | UDP | 時刻同期のためのNTP 
+| 443 | TCP | ConsoleローカルデプロイメントWebインターフェースへのHTTPSアクセス | Webインターフェイスへのアクセスが必要なネットワークから 
 
 
-| 2379 | TCP | RKE2コントロールプレーンのetcdクライアントトラフィック用etcdクライアントAPI 
-
-
-| 2380 | TCP | etcdメンバー間レプリケーション用のetcdピアポート 
-
-
-| 6443 | TCP | kubectlおよびRKE2 APIへのアクセス用Kubernetes APIサーバー 
-
-
-| 8472 | UDP | RKE2ノード間のポッド間トラフィックのためのCanal/Flannel VXLANオーバーレイ 
-
-
-| 9091 | TCP | CNIの健全性と指標に関するCalico Felixの指標エンドポイント 
-
-
-| 9100 | TCP | ホストメトリクスのスクレイピングのためのPrometheus node_exporter 
-
-
-| 9345 | TCP | RKE2スーパーバイザーおよびサーバー登録エンドポイント 
-
-
-| 10250 | TCP | kubelet の metrics-server および kube-apiserver 用 Kubelet API 
+| 6443 | TCP | プラットフォームAPIへのアクセス | 承認された管理ホストからのみ、かつ、NetAppがプラットフォームAPIを使用するように指示した場合にのみ 
 |===
+
+
+[[blocked-inbound-ports-for-netapp-console-local-deployment]]
+[[blocked-inbound-ports]]
+== NetApp Consoleのローカル展開でブロックされた受信ポート
+
+Consoleローカル展開では、以下のポートを含む、その他のすべての受信ポートがブロックされます：
+
+* TCP 21（FTP）
+* TCP 23（Telnet）
+* TCP 80 （HTTP）
+* TCP 8000
+* TCP 8080
+* TCP 8088
+* TCP 8888
+* TCP 9083
+
+
+インストールまたはアップグレードを行う前に、関連する制限事項についてlink:reference-local-known-limitations.html["Consoleローカル展開の既知の制限事項"]を確認してください。
+
+
+
+[[required-outbound-ntp-port-for-netapp-console-local-deployment]]
+[[required-outbound-ntp-port]]
+== NetApp Consoleのローカル展開に必要なアウトバウンドNTPポート
+
+時刻同期を行うため、Consoleローカル展開VMがUDPポート123経由でネットワークタイムプロトコル（NTP）サーバにアクセスできるようにします。
+
+
+
+[[required-outbound-domains-for-aws-and-azure-credentials-in-netapp-console-local-deployment]]
+[[required-outbound-domains-for-cloud-credentials]]
+== NetApp Consoleのローカル展開におけるAWSおよびAzureの認証情報に必要なアウトバウンドドメイン
+
+AWSまたはAzureの認証情報を追加できるように、Consoleローカル展開VMからの以下の送信接続を許可します。Consoleローカル展開用にプロキシ サーバを設定する場合は、プロキシ上のドメインも許可してください。これらの送信ルールは、Consoleローカル展開で許可される受信ポートとは異なります。
+
+[cols="30,8,12,20,30"]
+|===
+| ドメイン | ポート | Protocol | 必要でした | 使用目的 
+
+
+| `sts.us-east-1.amazonaws.com` | 443 | TCP（HTTPS） | AWS認証情報を追加する | アクセスキーを確認し、そのAWSアカウントIDを読み取る 
+
+
+| `login.microsoftonline.com` | 443 | TCP（HTTPS） | Azure 資格情報を追加する | Microsoft Entra IDへのサービスプリンシパルのサインイン 
+
+
+| `management.azure.com` | 443 | TCP（HTTPS） | Azure 資格情報を追加する | サービスプリンシパルがアクセスできるAzureサブスクリプションの一覧 
+|===
+
+
+[[required-outbound-url-for-autosupport-in-netapp-console-local-deployment]]
+[[required-outbound-url-for-autosupport]]
+== NetApp Console ローカル展開における AutoSupport に必要なアウトバウンド URL
+
+AutoSupportメッセージがNetAppサポートに届くように、ConsoleローカルデプロイメントVMがHTTPS（TCP 443）経由で `https://support.netapp.com/put/AsupPut`にアクセスできるようにします。Consoleローカルデプロイメント用にプロキシ サーバを設定する場合は、プロキシ上でもURLを許可してください。

@@ -1,0 +1,157 @@
+---
+sidebar: sidebar 
+permalink: reference-aiqum-metrics-mapping.html 
+keywords: Active IQ Unified Manager, AIQUM, NCL, metrics, metrics mapping, historical data, import history, performance metrics, capacity metrics, labels, migration, aggregate, node, volume, LUN, LIF, QoS, NFS, CIFS 
+summary: インポートされたActive IQ Unified Managerの履歴がどのチャートに表示されるか、およびNetApp Consoleのローカル展開に引き継がれない履歴はどれかを確認してください。 
+---
+= NetApp ConsoleローカルデプロイメントがActive IQ Unified Managerからインポートする履歴データ
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Active IQ Unified Manager（Unified Manager）からの移行後、90日間のパフォーマンスと容量の履歴をNetApp Consoleのローカル展開にインポートできます。どのチャートやダッシュボードカードにその履歴が表示されるか、またどの履歴が引き継がれないかを確認してください。
+
+* link:concept-aiqum-migration.html#historical-data-you-can-import["インポートできる履歴データについて"]
+* link:task-aiqum-migrate-console.html#import-historical-data["Unified Managerの履歴をインポートする方法"]
+
+
+
+
+[[what-history-carries-over]]
+== 引き継がれる履歴
+
+Consoleローカルデプロイメントでは、移行したクラスタの90日間の履歴がインポートされるため、グラフには移行前の傾向が表示されます。このインポートには、ボリューム、LUN、アグリゲート、ノード、クラスタ、LIF、NIC、CIFS、NFS、QoSワークロードのパフォーマンス履歴、およびボリューム、アグリゲート、LUN、ストレージVMの容量履歴が含まれます。Unified Managerのすべてのメトリックをインポートするわけではありません。
+
+以下の点に留意してください：
+
+* グラフには、Unified Managerにデータがない期間のギャップが表示されます。Consoleローカル展開では、ギャップをゼロの値で埋めることはありません。
+* 一部のUnified Managerデータには、Consoleのローカル環境への導入において同等のものがありません。そのため、一部のグラフでは、移行前の期間の履歴が部分的にしか表示されないか、まったく表示されません。
+* アグリゲート、クラスタ、およびLUNのパフォーマンス履歴には、ONTAP 9.15.0以降が必要です。FC、NVMe/FC、およびFlash Cacheの履歴は、そのハードウェアを搭載したクラスタにのみ存在します。
+* 容量予測には容量の履歴データが必要です。インポートされた容量履歴は、移行前のデータを予測に提供します。
+
+
+
+
+[[where-imported-history-appears-in-console-local-deployment]]
+== Consoleローカル展開でインポートされた履歴が表示される場所
+
+Consoleのローカル展開におけるこれらのビューには、インポートされた履歴が表示されます。
+
+[cols="2,2,3,3"]
+|===
+| Consoleローカル展開での表示 | Unified Manager チャート | 引き継がれる履歴 | 引き継がれない履歴 
+
+
+| link:concept-workload-analyzer.html["ワークロードアナライザー"]、*レイテンシー分析* | レイテンシ（合計、内訳、クラスタコンポーネント） | ボリュームの合計レイテンシ、読み取りレイテンシ、書き込みレイテンシ。 | 遅延センター別の内訳は、Unified Managerクラスタコンポーネントの内訳と一致します。 
+
+
+| Workload Analyzer、*スループット分析* | IOPSとMB/s | ボリュームごとの合計IOPS、読み取りIOPS、書き込みIOPS、およびスループット。 | FabricPoolボリュームのクラウドスループット。 
+
+
+| ワークロードアナライザー、*リソース利用率* | 利用状況（ノードとアグリゲート） | ノードのCPUおよびプロセッサのビジー値、ならびにノードおよびアグリゲートの余裕度。 | 特定されていません。 
+
+
+| Workload Analyzer、*容量分析* | ボリューム容量 | 使用済み、空き、および合計サイズ。使用済みおよび予約済みのSnapshotスペース。重複排除と圧縮による削減量。使用済み論理スペース。 | ボリュームのコンパクションによる削減量。 
+
+
+| link:reference-dashboard-card-templates.html#performance-templates["*パフォーマンス容量*カード"] | 使用済みパフォーマンス容量、利用可能なIOPS | ノードおよびアグリゲートのヘッドルーム（利用率、レイテンシ、およびオペレーション）。 | 特定されていません。 
+
+
+| link:reference-dashboard-card-templates.html["ボリューム、LUN、およびアグリゲートのダッシュボード"] | ボリューム、LUN、およびアグリゲートのパフォーマンスと容量のグラフ | これらのオブジェクトのパフォーマンスおよび容量に関する指標。 | 特定されていません。 
+
+
+| ノードダッシュボード | ノードのパフォーマンスチャート | ノードのパフォーマンス指標には、CPU、ネットワーク、プロトコル操作、レイテンシ、スループットなどが含まれます。 | ノード容量。 
+
+
+| SVMダッシュボード | IOPSを含むSVMのパフォーマンスチャート - プロトコル | CIFSおよびNFSのパフォーマンス。ストレージVMの使用済み容量と総容量。 | 一般的なSVMオペレーション、レイテンシ、およびスループット。 
+
+
+| フルになるまでの時間ダッシュボード | 容量動向 | ボリュームとアグリゲートの容量。 | クラスター容量。 
+
+
+| Workload AnalyzerとダッシュボードにおけるQoSデータ | IOPS/TB、キャッシュミス率、QoSポリシービュー | QoSワークロードの遅延、処理、およびスループット。 | QoSポリシーの上限値と下限値、IOPS/TB、およびキャッシュミス率。 
+|===
+
+
+[[metrics-and-data-that-console-local-deployment-does-not-import]]
+== Consoleローカル展開でインポートされない指標とデータ
+
+Consoleローカル展開には、以下のUnified Managerのメトリックとデータに相当するものがないため、それらはインポートされません。
+
+[cols="1,1,3,2"]
+|===
+| Type | オブジェクト | インポートされていません | ギャップに気づくかもしれない箇所 
+
+
+| Performance | ストレージ VM（SVM） | 一般的な操作、レイテンシ、およびスループットの指標。 | SVMダッシュボード 
+
+
+| Performance | ディスク | すべてのディスクメトリック。 | 特定されていません 
+
+
+| Performance | プロセッサ | すべてのプロセッサ指標。 | 特定されていません 
+
+
+| Performance | QoS | サービスセンター、ワークロードの詳細、およびキューの指標。 | Workload Analyzerにおける遅延センター別のレイテンシの内訳 
+
+
+| Performance | QoSワークロード | QoSポリシーの上限および下限設定（最大および最小IOPS）、ならびにIOPS/TB、キャッシュミス率、論理サイズ、ストレージ効率などの比率。Unified Managerがボリューム、LUN、またはファイルにマッピングしないワークロード。 | Workload Analyzer の QoS 制限ライン 
+
+
+| Performance | VMwareとデータストア | VMwareおよびデータストアに関するすべてのメトリック。 | 特定されていません 
+
+
+| Performance | FabricPoolボリューム | オブジェクトストアのI/Oパフォーマンス指標。 | Workload Analyzer のクラウドスループット 
+
+
+| Performance | Aggregate | HDDとSSDの階層分割および整合性ポイントに関する指標。 | 特定されていません 
+
+
+| Performance | ノード | HA予測ヘッドルームおよびローカルユーザーの指標。 | 特定されていません 
+
+
+| Performance | LUN | 部分ブロックに関する指標。 | 特定されていません 
+
+
+| Performance | NIC | 利用率とエラー率の指標。 | 特定されていません 
+
+
+| Performance | CIFS | 読み取りおよび書き込みスループットの指標。ブロック数と基本レイテンシの指標。 | 特定されていません 
+
+
+| Performance | NFS | プロトコルに依存しないNFSメトリクス。ブロック数と基本レイテンシのメトリクス。 | 特定されていません 
+
+
+| Performance | 外部キャッシュ | キャッシュ読み取りスループットの指標。 | 特定されていません 
+
+
+| Capacity | クラスタ | RAW物理ディスク容量。Unified ManagerはクラスタのRAW物理ディスク容量を追跡しますが、これはConsoleローカル環境でのクラスタ容量とは異なります。 | クラスターごとの満杯までの時間と容量の表示 
+
+
+| Capacity | ノード | すべてのノード容量指標。 | ノードの容量ビュー 
+
+
+| Capacity | Infinite Volume | すべてのInfinite Volume容量指標。 | 特定されていません 
+
+
+| Capacity | 外部キャッシュ | すべての外部キャッシュ容量指標。 | 特定されていません 
+
+
+| Capacity | すべてのオブジェクト | クローン作成時の容量削減量と、割り当て済みの総容量。Unified Managerの内部値（サンプル数やスナップショット数など）。 | 特定されていません 
+|===
+
+
+[[related-information]]
+== 関連情報
+
+* link:concept-aiqum-migration.html["Active IQ Unified ManagerからNetApp Consoleローカル展開への移行を計画する"]
+* link:task-aiqum-migrate-console.html["Active IQ Unified ManagerのNetApp Consoleローカル展開への移行"]
+* link:task-aiqum-migrate-console.html#import-historical-data["Unified Managerの90日間の履歴をインポートします"]
+* link:concept-workload-analyzer.html["NetApp Console ローカル展開ワークロードアナライザーについて"]
+* link:reference-dashboard-card-templates.html["定義済みダッシュボードとカスタムダッシュボードカードのリファレンス（ NetApp Console ローカル展開）"]
+

@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: reference-local-known-limitations.html 
-keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, IP range 
+keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, blocked ports, firewall 
 summary: NetApp Console ローカル展開における既知の制限事項のリファレンス。 
 ---
 = NetApp Console ローカル展開における既知の制限事項
@@ -23,26 +23,28 @@ summary: NetApp Console ローカル展開における既知の制限事項の�
 
 
 
-[[possible-conflict-with-ip-addresses-in-the-10-42-0-016-and-10-43-0-016-ranges]]
-=== 10.42.0.0/16および10.43.0.0/16の範囲のIPアドレスとの競合の可能性
+[[inbound-access-is-limited-to-approved-ports]]
+=== インバウンドアクセスは承認されたポートに制限されます
 
-NetApp Consoleのローカル展開では、サービス間通信に固定アドレス空間が使用されます。内部ネットワークには、IPアドレス範囲10.42.0.0/16と10.43.0.0/16が使用されます。Console のローカル展開を展開する前に、これらのIPアドレス範囲が、Console のローカル展開で使用可能なVLAN上の他のVM、DHCPスコープ、DNSレコード、またはロードバランサーのVIPプールに割り当てられていないことを確認してください。
+リリース5.1.0以降、Consoleローカル環境の新規インストールおよびアップグレードでは、承認されたポートでのインバウンドアクセスのみを許可し、その他のすべてのインバウンドトラフィックをブロックします。NetAppは、インバウンドポートの許可リストに対する例外をサポートしていません。ブロックされたポートに依存する統合や管理プロセスは、インストールまたはアップグレード後に動作しなくなります。
 
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["仮想マシンのインターフェイスのIPアドレスを変更する方法を学習します。"^]
+アップグレードする前に、依存関係を承認済みのセキュアなポートに移動してください。Webインターフェイスにアクセスするには、TCPポート443でHTTPSを使用してください。
+
+Consoleのローカル展開に関するlink:reference-ports-on-prem.html#allowed-inbound-ports["許可された受信ポート"]およびlink:reference-ports-on-prem.html#blocked-inbound-ports["ブロックされた受信ポート"]を確認してください。
 
 
 
 [[shared-linux-hosts-are-not-supported]]
 === 共有Linuxホストはサポートされていません
 
-NetApp Console のローカル展開は、他のアプリケーションと共有されている VM ではサポートされていません。VM は NetApp Console のローカル展開専用である必要があります。
+他のアプリケーションと共有されているVMでは、Consoleのローカル展開はサポートされていません。VMはConsoleのローカル展開専用である必要があります。
 
 
 
 [[third-party-agents-and-extensions]]
 === サードパーティのエージェントと拡張機能
 
-サードパーティのエージェントまたは VM 拡張機能は、NetApp Console のローカルデプロイメント VM ではサポートされていません。
+ConsoleローカルデプロイメントVMでは、サードパーティのエージェントやVM拡張機能はサポートされていません。
 
 
 
@@ -59,3 +61,62 @@ NetApp Console のローカル展開は、他のアプリケーションと共�
 
 | Active Directoryとの統合 | ローカルユーザーとActive Directoryユーザー間で、重複するメールアドレスはサポートされていません。例えば、最初にローカル組織の管理者が後からActive Directoryユーザーとして自身を追加する場合、別のメールアドレスを使用する必要があります。 
 |===
+
+
+[[storagegrid-limitations]]
+== StorageGRIDの制限
+
+Consoleローカル展開は、StorageGRID 11.9、12.0、および12.1.0をサポートしています。制限事項が一部のバージョンのみに適用される場合は、該当するバージョンが記載されています。
+
+
+
+[[grid-manager-operations-not-available]]
+=== Grid Managerの操作は利用できません
+
+Consoleのローカル展開からは、以下のGrid Managerの操作は利用できません。これらの操作を実行するには、Grid Managerに直接サインインしてください。
+
+[cols="1,3"]
+|===
+| Grid Managerメニュー | 操作は利用できません 
+
+
+| ユーザ | ログアウトリンク、APIドキュメントリンク、パスワード変更 
+
+
+| ノード | ノード > SANtricity System ManagerタブからSANtricity System Managerにアクセスします。アラートを表示した際に、推奨アクションの中からいくつかのリンクを選択します。サポートされていないGrid Managerページへのリンクは機能しません。 
+
+
+| テナント | テナントアカウントへのサインインは、テナント作成ウィザードまたはテナントページから行います。テナントマネージャーを使用します。Consoleのローカル展開でテナントアカウントを作成できますが、テナントユーザーはそこにサインインできません。 
+
+
+| ILM | ストレージグレードのリンク（11.9および12.0） 
+
+
+| 構成 | グリッドパスワード、セキュリティ設定 > ブラウザの非アクティブタイムアウト、シングルサインオン、SNMPエージェント > BMCインタフェース用MIBファイル 
+
+
+| メンテナンス | リカバリパッケージ、ソフトウェアアップデート 
+
+
+| サポート | グリッドトポロジー（11.9）。ログ収集（11.9）。バージョン12.0および12.1.0では、ログ収集はサポートされていますが、ログのダウンロードは利用できません。PrometheusのメトリクスとGrafanaダッシュボードへのすべてのリンク。旧バージョンのアラームに関するすべてのオプション（11.9）。リンクコスト（11.9と12.0）。NMSエンティティ（11.9）。 
+|===
+
+
+[[updated-display-names-dont-appear-in-console-local-deployment]]
+=== Consoleのローカル展開で更新された表示名が表示されない
+
+名前変更手順を使用してサイトまたはグリッドの新しい表示名を定義した場合、新しい表示名はConsoleのローカル展開には反映されません。システムには、新しい表示名ではなく、引き続きシステム名が表示されます。
+
+
+
+[[error-when-filtering-alerts]]
+=== アラートのフィルタリング中にエラーが発生しました
+
+Consoleローカル環境でGrid Managerを使用する場合、アラートページの内容を複数のフィルタでフィルタリングするとエラーが発生します。
+
+
+
+[[error-when-editing-grid-federation-connection]]
+=== グリッドフェデレーション接続の編集時にエラーが発生しました
+
+Consoleのローカル展開でGrid Managerを使用する場合、グリッドフェデレーション接続を編集する際にゲートウェイタイムアウトエラーが発生する可能性があります。

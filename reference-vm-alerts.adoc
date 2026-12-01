@@ -1,0 +1,92 @@
+---
+sidebar: sidebar 
+permalink: reference-vm-alerts.html 
+keywords: VM alerts, CPU usage alert, memory usage alert, disk space alert, low disk space, certificate expiry, certificate expired, proxy configuration failed, resource profile configuration failed, NFS persistent volume configuration failed, health alerts, alert severity, alert thresholds, warning, critical, troubleshoot, Alerts page, deployment size, resource profile, impact area, netapp console local 
+summary: NetApp Consoleのローカル環境への導入でVMに対して生成される、CPU、メモリ、ディスクスペース、証明書、および構成のアラートを、重大度としきい値とともに確認します。 
+---
+= NetApp ConsoleローカルデプロイメントVMアラートリファレンス
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Consoleローカル展開では、仮想マシンのCPU、メモリ、またはディスク容量が不足した場合、TLS証明書の有効期限が近づいた場合、および構成変更が失敗した場合に、アラートページにアラートが表示されます。
+
+
+
+[[resource-usage-alerts]]
+== リソース使用状況アラート
+
+Consoleローカル展開サービスが遅延、タイムアウト、または失敗する前に、VMでより多くのCPU、メモリ、またはディスク容量が必要になるタイミングを確認します。アラート文では、展開サイズをリソースプロファイルと呼んでいます。
+
+link:task-console-local-increase-vm-size.html["VMサイズを増やす方法について"]。
+
+[cols="20,10,12,25,33"]
+|===
+| アラート名 | 重大度 | 影響範囲 | 発生したとき | 推奨する対処方法 
+
+
+| Console CPU使用率が高い | 警告 | Performance | 5分間の平均CPU使用率は80%を超え、10分間では最大90%に達します。 | VMにCPUを追加し、その後デプロイサイズを拡大する計画を立ててください。 
+
+
+| Console CPU使用率がクリティカルです | 重大 | Performance | 5分間の平均CPU使用率が10分間90%を超えています。 | VMにCPUを追加し、次にデプロイメントサイズを、例えばSmallからMediumへと拡大します。問題が続く場合は、NetAppサポートにお問い合わせください。 
+
+
+| Consoleのディスク空き容量が少なくなっています | 警告 | Capacity | ファイルシステムの使用率が24時間、80%を超え90%以下になっている。 | VMにディスク容量を追加し、その後デプロイサイズを拡大する計画を立ててください。 
+
+
+| Consoleのディスク容量が極めて不足しています | 重大 | Capacity | ファイルシステムの使用率が24時間連続で90%を超えている。 | VMにディスク容量を追加し、デプロイメントサイズを（たとえばSmallからMediumに）増やして、Consoleローカル展開で追加された容量が使用されるようにします。問題が解決しない場合は、NetAppサポートにお問い合わせください。 
+
+
+| Consoleメモリ使用量が多い | 警告 | 使用の可否 | メモリ使用率は5分間で80%を超え、最大で90%に達します。 | VMにメモリを追加し、その後デプロイサイズを拡大する計画を立ててください。 
+
+
+| Consoleメモリ使用量は重要です | 重大 | 使用の可否 | メモリ使用率が5分間で90%を超えました。 | VMにメモリを追加し、次にデプロイメントサイズを、たとえば「Small」から「Medium」に増やします。問題が続く場合は、NetAppサポートにお問い合わせください。 
+|===
+
+
+[[how-resource-usage-alerts-open-and-close]]
+== リソース使用状況アラートがオープンおよびクローズされる仕組み
+
+リソース使用状況アラートがいつ閉じるかを確認することで、修正がうまくいったかどうかを判断できます。
+
+* 各ファイルシステムはそれぞれ独自のディスクアラートを発報し、アラートの詳細にはマウントポイントの名前が表示されます。
+* 各リソースについて、一度に1つの重要度しか表示されません。使用率が90%を超えると、警告に代わって重大なアラートが表示されます。
+* 使用率がしきい値を下回ると、アラートは自動的に解除されます。使用率が80%未満のまま、警告が発生した期間と同じ期間が経過すると、警告は解除されます：メモリの場合は5分、CPUの場合は10分、ディスクの場合は24時間です。
+
+
+
+
+[[configuration-and-certificate-alerts]]
+== 設定と証明書に関するアラート
+
+失敗したVM構成変更、または有効期限が近づいているか既に期限切れになっているTLS証明書を見つけて、修正してください。
+
+[cols="30,12,15,43"]
+|===
+| アラート名 | 重大度 | 影響範囲 | 説明 
+
+
+| 証明書の有効期限が切れました | 重大 | セキュリティ | VMのTLS証明書の有効期限が切れました。 
+
+
+| 証明書の有効期限が近づいています | 警告 | セキュリティ | VMのTLS証明書は10日後に期限切れになります。 
+
+
+| NFS永続ボリューム構成に失敗しました | 重大 | 構成 | NFS永続ボリュームの設定に失敗したため、NFS永続ボリュームを設定できませんでした。 
+
+
+| プロキシ設定に失敗しました | 重大 | 構成 | プロキシ設定の適用に失敗しました。これは、プロキシに依存する機能のアウトバウンド通信に影響を与える可能性があります。 
+
+
+| リソースプロファイル構成に失敗しました | 重大 | 構成 | 展開サイズの変更を適用できませんでした。 
+|===
+.関連情報
+* link:concept-console-alerts.html["NetApp Console ローカル展開のアラートについて"]
+* link:task-alerts-monitor.html["NetApp Console ローカル展開でアラートを監視および調査する"]
+* link:task-install-ca-cert.html["NetApp Consoleのローカル展開用にCA署名付きHTTPS証明書をインストールします"]
+

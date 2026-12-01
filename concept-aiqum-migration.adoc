@@ -1,0 +1,173 @@
+---
+sidebar: sidebar 
+permalink: concept-aiqum-migration.html 
+keywords: Active IQ Unified Manager, AIQUM, migration, NCL, clusters, users, roles, directory server, email server, performance service levels, performance policies, storage classes, fleet, validation, historical data 
+summary: NetApp Consoleのローカル環境に引き継ぐActive IQ Unified Managerのリソースを決定し、移行でインポートされない項目について計画を立てます。 
+---
+= Active IQ Unified ManagerからNetApp Consoleローカル展開への移行を計画する
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Active IQ Unified Manager（Unified Manager）からNetApp Consoleのローカル展開にどのリソースを引き継ぐかを決定し、移行でインポートされない項目について計画を立ててください。
+
+
+
+[[requirements-and-limits-for-a-unified-manager-migration]]
+== Unified Managerへの移行に関する要件と制限
+
+* スーパー管理者またはConsole運用管理者ロールを持つユーザーは、移行を実行できます。link:task-aiqum-migrate-console.html#before-you-begin["必要なロールを取得する方法を確認する"]。
+* Consoleローカル展開では、Unified Manager 9.13以降からの移行、およびONTAP 9.12以降を実行しているクラスタの移行がサポートされています。
+
+
+
+
+[[resources-you-can-migrate-from-active-iq-unified-manager]]
+== Active IQ Unified Manager から移行できるリソース
+
+移行ウィザードは、以下のUnified Managerリソースを検出し、インポートするリソースを選択できるようにします：
+
+[cols="1,3"]
+|===
+| リソース | Consoleローカルデプロイメントがそれをインポートする方法 
+
+
+| クラスタ | Consoleのローカルデプロイでは、選択したクラスターを*Unified Manager Fleet*という名前のフリートに追加します。各クラスターのONTAP管理者認証情報を指定します。 
+
+
+| ローカル ユーザ | Consoleローカル展開では、選択したユーザーをインポートし、各ユーザーにロールを割り当てます。 
+
+
+| リモートユーザー | Consoleローカル展開では、選択したユーザーがインポートされ、各ユーザーに役割が割り当てられます。リモートユーザーはディレクトリサーバーにサインインします。 
+
+
+| ディレクトリサーバー | Unified Managerディレクトリサーバーを移行するか、移行しないかを選択できます。Consoleローカル展開では、リモートユーザーのサインインにディレクトリサーバーを使用します。Consoleローカル展開では、有効化されているActive Directoryサーバーのみが移行されます。 
+
+
+| メールサーバー | Consoleローカル展開ですでに設定されているメールサーバーを使用するか、Unified Managerのメールサーバーを移行するかを選択します。Consoleローカル展開では、メールサーバーを使用してローカルユーザーを招待し、通知を送信します。 
+
+
+| パフォーマンスサービスレベル | Consoleローカルデプロイメントでは、パフォーマンスポリシーとして選択した各カスタムパフォーマンスサービスレベルをインポートし、インポートされたポリシーごとにストレージクラスを作成します。 
+|===
+移行が成功したら、90日分の履歴データをインポートすることもできます。
+
+
+
+[[resource-dependencies-in-a-unified-manager-migration]]
+[[resource-dependencies]]
+== Unified Manager移行におけるリソースの依存関係
+
+一部のリソースは他のリソースに依存しています：
+
+* *ローカルユーザー*：Consoleローカル展開では、Unified ManagerまたはConsoleローカル展開にEメールサーバーがある場合にのみ、ローカルユーザーがインポートされます。
+* *リモートユーザー*：Consoleローカルデプロイメントでは、以下の場合にのみインポートされます：
++
+** Consoleローカル展開にはディレクトリサーバーがなく、Unified Managerのディレクトリサーバーを移行します。
+** Consoleローカル展開環境には、Unified Managerディレクトリサーバーと同じ設定のActive Directoryサーバーが既に存在します。Consoleローカル展開では、ベースDNとIPアドレスを比較して一致を確認します。
+
+
+* *ディレクトリサーバー*：Consoleのローカル環境にすでにディレクトリサーバーがある場合、ウィザードはUnified Managerのディレクトリサーバーを移行するオプションを無効にします。
+
+
+
+
+[[resources-that-console-local-deployment-does-not-import-from-unified-manager]]
+[[resources-not-imported]]
+== Consoleのローカル展開でUnified Managerからインポートされないリソース
+
+Consoleローカルデプロイメントでは、検出されたすべてのリソースがインポートされるわけではありません。ウィザードは、各リソースがインポートの準備ができているかどうかを表示し、準備ができていない場合はその理由を説明します。
+
+* *システム定義のパフォーマンスサービスレベル*：Consoleローカル展開には、システム定義のパフォーマンスポリシーが既に含まれています。各レベルにおいて、ストレージクラスが存在しない場合は作成し、ワークロードをそれに関連付けます。
+* *既存のConsoleローカル展開パフォーマンスポリシーに一致するカスタムパフォーマンスサービスレベル*：Consoleローカル展開では重複データはインポートされません。
+* *割り当てられたスペースごとにピークIOPSを設定するパフォーマンスサービスレベル*：Consoleローカル展開ではこれらのレベルはインポートされません。
+* *Consoleローカルデプロイメントでインポートできないユーザー*：
++
+** データベースユーザー、ロックされたユーザー、メンテナンスユーザー、およびリモートグループ。
+** 同じメールアドレスでConsoleのローカル展開にすでに存在するユーザー。
+** Unified Managerでディレクトリサーバーが利用できない場合、または移行後のリモートユーザー。
+** 移行後にメールサーバーが利用できない場合のローカルユーザー。
+
+
+* *OpenLDAPディレクトリサーバー*：Consoleローカル展開では、Active Directoryのみが移行されます。
+* *その他のUnified Manager設定*：Consoleローカル展開では、クラスター、ユーザー、ディレクトリサーバー、メールサーバー、およびパフォーマンスサービスレベルのみが移行されます。アラート設定、しきい値、ラベルなどのその他の設定は移行されません。
+
+
+
+
+[[console-local-deployment-roles-for-imported-unified-manager-users]]
+[[user-roles-in-console]]
+== インポートされたUnified ManagerユーザーのConsoleローカル展開ロール
+
+Consoleローカル展開では、インポートされた各ユーザーに、Unified Managerにおけるユーザーの役割に基づいて役割が割り当てられます：
+
+[cols="1,1,1"]
+|===
+| Unified Managerにおける役割 | Consoleローカル展開における役割 | Scope 
+
+
+| アプリケーション管理者 | スーパー管理者 | 組織 
+
+
+| ストレージ管理者 | Storage Admin | 艦隊 
+
+
+| 演算子 | ストレージビューア | 艦隊 
+|===
+フリート範囲のロールの場合、Consoleローカル展開では*Unified Manager Fleet*のロールが割り当てられます。Consoleローカル展開ではユーザーグループは移行されません。
+
+Consoleローカル展開では、すべてのアプリケーション管理者にスーパー管理者ロールが割り当てられます。組織が最小権限の原則に従っている場合は、インポートされた割り当てを確認し、ユーザーが完全な管理者権限を必要としない場合は、各ユーザーにさらに具体的な役割を割り当ててください。link:reference-iam-platform-roles.html#super-admin-roles["スーパー管理者権限について学ぶ"]。
+
+
+
+[[migration-statuses-and-next-actions-in-a-unified-manager-migration]]
+== Unified Manager移行における移行ステータスと次のアクション
+
+移行ウィザードには3つのステップがあります：*検出*、*リソースの確認と検証*、および*移行*。検証と移行はバックグラウンドで実行され、数分かかる場合があります。ウィザードを離れて、*Active IQ Unified Managerの移行*ページで進捗状況を追跡できます。
+
+「移行」テーブルには、各実行のステータスと、次に実行できるアクションが表示されます：
+
+[cols="1,3"]
+|===
+| ステータス | 次のアクション 
+
+
+| *検証に失敗しました* | *エラーを修正*を選択し、エラーを修正してから、再度検証してください。 
+
+
+| *移行* | 移行が完了するまでお待ちください。何もする必要はありません。 
+
+
+| *移行済み* | オプションで *履歴のインポート* を選択して、90日分の履歴データをインポートします。 
+
+
+| *部分的に移行済み*、履歴ステータスは*失敗* | インポートを再試行するには、*インポート履歴*を選択してください。 
+
+
+| *失敗* | 失敗したリソースのみを再試行するには、保留中のアクション *移行* を選択してください。 
+|===
+検出が失敗してウィザードを終了した場合は、実行に対して*再検出*を選択してください。
+
+
+
+[[historical-data-you-can-import-from-unified-manager]]
+[[historical-data-you-can-import]]
+== Unified Managerからインポートできる履歴データ
+
+移行が成功したあと、移行したクラスタの容量とパフォーマンスの履歴を90日分インポートして、Consoleローカル展開のチャートに移行前の傾向を表示できます。
+
+このデータはウィザードから直接インポートするものではありません。Consoleローカル展開からエクスポータツールをダウンロードし、Unified Managerホスト上で実行して、作成されたファイルをアップロードします。
+
+履歴データをインポートする前に、以下の点を考慮してください：
+
+* Consoleローカル展開では、過去90日間のデータのみをインポートします。容量履歴については、直近30日間については日ごとに1つのデータポイントを、残りの60日間については週ごとに1つのデータポイントをインポートします。パフォーマンス履歴については、直近30日間の5分間隔のサンプルと、残りの60日間の1時間ごとの集計データをインポートします。
+* Unified Managerに一定期間のレコードがない場合、Consoleローカル展開のチャートにはギャップが表示されます。Consoleローカル展開では、ギャップをゼロの値で埋めることはありません。
+
+
+link:reference-aiqum-metrics-mapping.html["どのグラフにインポートされた履歴が表示され、何が引き継がれないかを確認します"]。
+
+link:task-aiqum-migrate-console.html["Unified ManagerからConsoleのローカル環境へ移行する方法について説明します。"]。

@@ -52,19 +52,14 @@ RBACアクセスが必要です。標準を定義し、ストレージをプロ�
 * 一貫性のあるテンプレートを使用することで、ワークロードが自社の基準に沿ってプロビジョニングされるようにします。
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["4"]ストレージクラスをフリートに関連付ける
-[role="quick-margin-list"]
-* 該当するストレージクラスを、適用対象のフリートに関連付けます。
-* 適切なクラスを適切なフリートに割り当てることで、プロビジョニング時に正しいオプションが表示されるようにします。
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["五"] ボリュームまたはLUNをプロビジョニングする
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["4"] ボリュームまたはLUNをプロビジョニングする
 [role="quick-margin-list"]
 * 運用モデルに合った方法を使用して、ボリュームまたはLUNをプロビジョニングしてください。
 * チームがストレージを要求、承認、提供する方法に合ったワークフローを選択してください。
+* ストレージクラスを既存のボリュームに関連付けることもできますし、後でその関連付けを解除することもできます。
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-6.png["六"]ワークロードを監視し、ドリフトを修復する
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["五"]ワークロードを監視し、ドリフトを修復する
 [role="quick-margin-list"]
 * ワークロードを監視し、定義されたポリシーからの逸脱を検出します。
 * ポリシーに準拠していない設定を修正し、ポリシーとの整合性を回復してください。

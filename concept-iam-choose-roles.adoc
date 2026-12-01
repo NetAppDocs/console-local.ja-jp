@@ -1,0 +1,245 @@
+---
+sidebar: sidebar 
+permalink: concept-iam-choose-roles.html 
+keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, backup and recovery roles, disaster recovery admin, disaster recovery failover admin, disaster recovery application admin, disaster recovery viewer, NetApp Console local deployment 
+summary: 各ユーザーのNetApp Consoleローカル展開のロールを、それぞれの管理、ストレージ管理、およびデータサービスの職務に合わせます。 
+---
+= NetApp Consoleローカル展開ユーザーのアクセスロールを選択してください
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Consoleのローカル展開では、各担当者の役割を管理、ストレージ、データサービスの業務に合わせて調整することで、必要なアクセス権限のみを付与できます。
+
+誰がConsoleのローカル環境の導入を管理し、誰がストレージを扱い、誰がデータを保護または調査するかを決定します。次に、各ユーザーに対し、必要なリソースが保持されているフォルダまたはフリートにおいて、その業務をカバーする最小限のロールを付与します。
+
+* link:concept-iam-rbac.html["ロールとスコープがアクセスを制御する仕組みについて"]。
+* link:reference-iam-predefined-roles.html["文書化されたすべてのアクセスロールを比較する"]。
+* link:concept-folders-fleets-overview.html#organization-design-examples["フォルダーとフリートが割り当ての境界をどのように設定するかを確認します"]。
+
+
+
+
+[[prepare-before-you-assign-roles]]
+[[prepare-before-assigning-roles]]
+== ロールを割り当てる前の準備
+
+役割を割り当てるのはこれらの範囲なので、まずフォルダーとフリートを作成してください。小規模組織はデフォルトのフリートを使用できます。メンバーを追加する前に、メールサーバーを設定し、ディレクトリユーザー向けにはディレクトリサービスも設定する必要があります。link:task-iam-fleet-mgmt-get-started.html["IDとアクセスの設定方法を確認します"]。
+
+
+
+[[start-with-what-each-user-does]]
+[[match-jobs-to-roles]]
+== 各ユーザーが何をするかから始めましょう
+
+ユーザーの職務内容に合致する説明文を見つけ、その横に役割を割り当ててください。ジョブが複数の行にまたがる場合は、それぞれの役割を割り当ててください。各役割からの権限は加算されます。
+
+[cols="3,2"]
+|===
+| ユーザー | 割り当て 
+
+
+2+| *Consoleローカル展開を管理* 
+
+
+| リソースをフォルダとフリートに整理し、組織全体にわたるアクセスを管理します | link:reference-iam-platform-roles.html#organization-admin["*組織管理者*"]、およびlink:reference-iam-console-operations-roles.html#console-operations-admin["*Consoleオペレーション管理者*"]（ユーザーがConsole ＞ システム構成ページでプロキシまたは移行設定も構成する場合） 
+
+
+| 地域またはチームを率い、そのフリート、リソース、およびメンバーを管理します | link:reference-iam-platform-roles.html#folder-or-fleet-admin["*フォルダまたはフリート管理者*"]そのフォルダまたはフリートで 
+
+
+| 企業ディレクトリサービスの統合を管理します | link:reference-iam-platform-roles.html#federation-admin["*フェデレーション管理者*"]、またはlink:reference-iam-platform-roles.html#federation-viewer["*フェデレーションビューアー*"]で変更せずにレビューします 
+
+
+| Console > システム構成ページの設定（通知配信、プロキシ、移行など）を構成します | link:reference-iam-console-operations-roles.html#console-operations-admin["*Consoleオペレーション管理者*"]、またはlink:reference-iam-console-operations-roles.html#console-operations-viewer["*Console操作ビューア*"]を使用して変更せずに確認します 
+
+
+| 小規模チームの管理、ストレージ、データサービス全般を担当します | link:reference-iam-platform-roles.html#super-admin["*スーパー管理者*"] 
+
+
+| 変更を加えることなく、監査人のように広範囲の可視性を必要とする | link:reference-iam-platform-roles.html#super-viewer["*スーパービューアー*"] 
+
+
+2+| *ストレージの管理と監視を行います* 
+
+
+| ストレージシステムを検出して変更します | link:reference-iam-storage-roles.html#storage-admin["*ストレージ管理者*"]、およびユーザーがフリートからシステムを削除する必要がある場合はlink:reference-iam-platform-roles.html#organization-admin["*組織管理者*"]またはlink:reference-iam-platform-roles.html#super-admin["*スーパー管理者*"] 
+
+
+| システムを検出し、その健全性を管理するが、システムを変更または削除してはならない | link:reference-iam-storage-roles.html#system-health-specialist["*システムヘルススペシャリスト*"] 
+
+
+| ストレージシステムと通知を管理せずに監視します | link:reference-iam-storage-roles.html#storage-viewer["*ストレージビューア*"] 
+
+
+| アラート、通知、監査アクティビティを監視します | link:reference-iam-analyst-roles.html#operations-support-analyst["*オペレーションサポートアナリスト*"] 
+
+
+| ラベルカタログとラベル表示規則を維持管理するか、承認済みのラベルのみを適用する | link:reference-iam-labels-roles.html#label-admin["*ラベル管理者*"]組織レベルで、またはlink:reference-iam-labels-roles.html#label-user["*ラベルユーザー*"]ラベルのみを適用する 
+
+
+2+| *データサービスと連携します* 
+
+
+| Backup and Recoveryでワークロードを保護します | link:reference-iam-backup-rec-roles.html#backup-and-recovery-super-admin["*バックアップおよびリカバリのスーパー管理者*"]サービスの設定とすべての操作の実行。別個の職務については、link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-admin["*バックアップとリカバリのバックアップ管理者*"]、link:reference-iam-backup-rec-roles.html#backup-and-recovery-restore-admin["*バックアップとリカバリのリストア管理者*"]、link:reference-iam-backup-rec-roles.html#backup-and-recovery-clone-admin["*バックアップおよびリカバリクローン管理者*"]、またはlink:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-viewer["*バックアップおよびリカバリ用バックアップビューア*"] 
+
+
+| ディザスターリカバリーを使用してワークロードを複製および復旧します | link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin["*災害復旧管理者*"]サービスの設定とすべての操作の実行。別個の職務については、link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin["*災害復旧フェイルオーバー管理者*"]、link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin["*災害復旧アプリケーション管理者*"]、またはlink:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer["*災害復旧ビューア*"] 
+|===
+
+
+[[choose-where-to-assign-each-role]]
+[[choose-scope]]
+== 各役割の割り当て先を選択してください
+
+各役割は、ユーザーの業務範囲を網羅する最小限の範囲で割り当ててください：
+
+* 組織レベルで割り当てて、すべてのフォルダとフリートにわたるロールをユーザーに付与します。
+* フォルダに割り当てることで、ユーザーに1つのリージョンまたは部門内のすべてのフリートに対して同じアクセス権限を付与できます。
+* ユーザーをそのフリートのリソースに制限するには、フリートで割り当てます。
+
+
+フォルダーの割り当ては、その配下にあるすべてのフリートに適用されます。より低いスコープでの割り当ては権限を追加するものであり、ユーザーがより高いスコープから継承したアクセス権を削除することはできません。
+
+各役割は、その職務のリソースを保持するスコープで割り当ててください。例えば、1つのフリートのストレージシステムと保護を管理するユーザーには、そのフリートでの*Storage admin*と*Backup and recovery backup admin*が必要です。
+
+* link:concept-iam-rbac.html#role-inheritance["ロール継承の仕組みについて学習します"]。
+
+
+
+
+[[choose-roles-for-administering-console-local-deployment]]
+[[platform-role-examples]]
+== Consoleローカル展開を管理する役割を選択します
+
+中央責任者、地域責任者、および専門家間で管理業務をどのように分担するかを決定する。
+
+
+
+[[decide-what-the-first-user-keeps]]
+[[plan-first-user-roles]]
+=== 最初のユーザーが保持するものを決定する
+
+最初にサインインしたユーザーは、*組織管理者*および*Console運用管理者*のみを保持します：
+
+* *組織管理者*により、そのユーザーはアクセスとフリートを管理できます。
+* *Consoleオペレーション管理者*は、Active IQ Unified Managerからの移行を含め、Console > System configurationsページのすべてをそのユーザーが設定できるようにします。
+
+
+他の管理者を追加した後、これらのロールをそのユーザーに残すか、1人以上の他のユーザーに移動してください：
+
+* *Consoleオペレーション管理者* を移動する場合は、*組織管理者* も持つユーザーに割り当ててください。その後、そのユーザーは設定の構成、移行、および他のユーザーへのアクセス権の付与を行うことができます。
+* Consoleローカル展開には、常に少なくとも1人の組織管理者が必要です。最初のユーザーから役割を削除する前に、別のユーザーにその役割を割り当ててください。
+
+
+
+
+[[delegate-administration-to-regional-leads]]
+[[delegate-platform-administration]]
+=== 管理業務を地域リーダーに委任する
+
+ストレージシステムを地域ごとにグループ化している組織では、管理業務を責任分担ごとに分けます：
+
+* 中央統治責任者は*Organization admin*の権限を保持します。このロールではLLM統合も構成し、システムをフリートから削除したり、完全に削除したりすることができます。
+* 地域リーダーは、自身の地域フォルダに対して*フォルダまたはフリート管理者*権限を保持します。フリート、リソース、メンバーを管理し、システムの検出や変更を行うことができます。自身が管理するフォルダおよびフリートの権限のみを管理します。フリートからのシステムの削除、システムの完全な削除、LLM統合の設定、通知配信の設定を行うことはできません。
+
+
+
+
+[[keep-administration-with-a-small-team]]
+[[centralize-platform-administration]]
+=== 管理業務は少人数のチームで行う
+
+*Super admin*は控えめに使用してください。完全な管理者アクセス権を必要としないユーザーには、より具体的なロールを割り当ててください。
+
+* link:reference-iam-platform-roles.html["組織管理者、フォルダまたはフリート管理者、フェデレーション、およびスーパーロールの権限の確認"]。
+* link:reference-iam-console-operations-roles.html["Console運用ロールの権限を確認"]。
+
+
+
+
+[[choose-roles-for-storage-management-and-monitoring]]
+[[application-role-examples]]
+== ストレージ管理と監視のロールを選択してください
+
+ストレージシステムを変更する担当者、監視のみを行う担当者、ラベルを管理する担当者を決定します。
+
+
+
+[[divide-storage-monitoring-and-label-work]]
+[[divide-storage-monitoring-label-work]]
+=== ストレージ、監視、ラベル付けの作業を分担する
+
+ストレージチームがサポート対象のストレージシステムをフリートに追加し、その健全性を監視する際には、以下の制約事項を考慮して計画を立ててください：
+
+* *ストレージ管理者*は、Consoleローカル展開でシステムを検出、変更、削除できます。
+* *システムヘルススペシャリスト*はSystem Managerの認証情報を入力できますが、通知を表示することはできません。
+* *ストレージビューア*は、割り当てられた範囲内の通知を表示できますが、システムを検出することはできません。
+* *運用サポートアナリスト*は、アラートを表示するだけでなく、設定することもできます。
+* link:reference-iam-storage-roles.html["ストレージロールの権限を確認する"]。
+* link:reference-iam-analyst-roles.html["オペレーションサポートアナリストの権限を確認する"]。
+* link:reference-iam-labels-roles.html["ラベルのロール権限を確認する"]。
+
+
+
+
+[[choose-roles-for-data-services]]
+[[data-service-role-examples]]
+== データサービスのロールを選択してください
+
+データの保護、リストア、クローン作成を誰が行うのか、また、ディザスタリカバリの計画と実行を誰が行うのかを決定します。
+
+
+
+[[divide-backup-restore-and-clone-work]]
+[[separate-protection-responsibilities]]
+=== バックアップ、復元、クローン作業を分割する
+
+保護チームは、保護対象のフリート全体で、バックアップ、リストア、クローン作成のタスクを異なるユーザーに割り当てることができます。バックアップとリカバリのロールの中で、*バックアップとリカバリのスーパー管理者*のみが、ホストを追加し、プラグインをインストールし、ホスト、インスタンス、およびvCenterの認証情報を追加し、ライセンスを有効化します。他の業務を分離する際には、その設定作業を完了できるユーザーを想定して計画を立ててください。
+
+* link:reference-iam-backup-rec-roles.html["バックアップとリカバリのロール権限を確認する"]。
+
+
+
+
+[[divide-replication-planning-from-failover]]
+[[separate-recovery-responsibilities]]
+=== レプリケーション計画とフェイルオーバー計画を分ける
+
+復旧チームがワークロードを複製し、フェイルオーバーを実行する際には、以下の境界を考慮して計画を立ててください：
+
+* *災害復旧アプリケーション管理者*は、レプリケーションプランの作成と変更、およびテストフェイルオーバーの実行はできますが、フェイルオーバー、フェイルバック、または移行は実行できません。
+* *災害復旧フェイルオーバー管理者*は、フェイルオーバー、フェイルバック、移行を実行し、レプリケーションプランを作成および変更することもできますが、サイトやクラスターを追加することはできません。
+* サイトやクラスタの追加、ワークロードの検出、レポートの作成は、*災害復旧管理者*のみが行えます。その設定を完了できるユーザーを想定して計画を立ててください。
+* link:reference-iam-disaster-rec-roles.html["ディザスターリカバリーのロール権限を確認する"]。
+
+
+
+
+[[assign-roles-to-service-accounts-and-federated-groups]]
+[[plan-member-types]]
+== サービスアカウントとフェデレーショングループにロールを割り当てる
+
+サービスアカウント、ディレクトリユーザー、フェデレーショングループを含むすべてのメンバーがConsoleのローカル環境にアクセスするには、少なくとも1つのロールが必要です。
+
+* フェデレーショングループにロールを割り当てて、すべてのメンバーに同じアクセス権限を付与します。
+* 各サービスアカウントには、その統合に必要な最小限の役割を割り当ててください。
+
+
+
+
+[[review-console-local-deployment-access-as-responsibilities-change]]
+[[review-access]]
+== 責任範囲の変更に伴うConsoleのローカル展開アクセスの見直し
+
+メンバーが異動、新しいチームへの参加、または退職した際には、アクセス権を見直してください。新しい職務に合わせて、ロールを追加または変更してください。メンバーの最後のロールは削除できないため、メンバーのアクセスをすべて終了するには、そのメンバーを削除してください。
+
+* link:task-iam-manage-roles.html["組織全体でメンバーが保持しているロールを確認します"]。
+* link:task-iam-users-fleets-assign.html["フォルダまたはフリートにアクセスできるユーザーを確認する"]。
+* link:task-iam-manage-members-permissions.html["メンバーを追加し、初期ロールを割り当てる"]。
+

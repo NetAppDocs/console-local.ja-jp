@@ -1,0 +1,37 @@
+---
+sidebar: sidebar 
+permalink: task-autosupport-enable.html 
+keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment 
+summary: AutoSupportをNetApp Consoleのローカル環境で設定して、ストレージシステムのログとアラートをNetAppサポートに送信し、メッセージのスケジュールを変更します。 
+---
+= AutoSupportを設定する
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console ローカル展開で AutoSupport を設定すると、ストレージシステムのログとアラートを NetApp サポートに自動送信し、プロアクティブな監視と問題解決を実現できます。
+
+必要に応じて、AutoSupportメッセージを手動で送信することもできます。link:task-get-help.html["NetAppサポートと共有するためにログファイルを手動で送信する方法について説明します。"]。
+
+
+NOTE: Consoleのローカル展開では、AutoSupportが自動的に有効になります。このタスクを使用して、設定を確認したり、メッセージの送信タイミングを変更したりできます。
+
+.必須の役割
+スーパー管理者またはConsoleオペレーション管理者。link:reference-iam-console-operations-roles.html["Consoleオペレーション関連の役割について学ぶ"]。
+
+.開始する前に
+* ConsoleローカルデプロイメントVMがHTTPS（TCP 443）経由で `https://support.netapp.com/put/AsupPut`にアクセスできるようにします。link:reference-ports-on-prem.html#required-outbound-url-for-autosupport["AutoSupportに必要なアウトバウンドURLについて確認する"]。
+
+
+.手順
+. システム構成ページを表示するには、*管理 > Console*を選択します。
+. AutoSupport 設定ページを開くには、*AutoSupport メッセージ* タイルの *編集* を選択します。
+. AutoSupportの設定を確認してください。
+. 設定を変更するには、AutoSupportメッセージを有効にするチェックボックス、または送信する曜日と時刻を更新します。
+. *保存*を選択して、AutoSupport構成を保存します。
+

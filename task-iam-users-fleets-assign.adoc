@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-users-fleets-assign.html 
 keywords: assign members, fleet, folder, access control, roles, storage management, netapp console 
-summary: NetApp Console ローカル展開におけるフォルダーとストレージ フリートのメンバー アクセス割り当てを監査または変更します。 
+summary: NetApp Consoleのローカル展開で、フォルダまたはフリートにアクセスできるメンバーを確認または変更します。 
 ---
 = NetApp Console ローカル展開でのフリートアクセス割り当ての表示または変更
 :hardbreaks:
@@ -14,7 +14,9 @@ summary: NetApp Console ローカル展開におけるフォルダーとスト�
 
 
 [role="lead"]
-フォルダーとストレージ フリートのメンバー アクセス割り当てを監査または変更するには、NetApp Console ローカル展開を使用します。フォルダ管理者やフリート管理者は、通常このビューから作業を行います。このビューには、管理対象のスコープのみが表示されるためです。
+NetApp Consoleのローカル展開で、フォルダまたはフリートにアクセスできるメンバーを確認または変更します。
+
+フォルダ管理者やフリート管理者は、通常このビューから作業を行います。このビューには、管理対象のスコープのみが表示されるためです。
 
 .必要なアクセスロール
 スーパー管理者、組織管理者、フォルダ管理者、またはフリート管理者。link:reference-iam-predefined-roles.html["アクセスロールについて"]。
@@ -62,7 +64,7 @@ NOTE: メンバーがフォルダーまたは組織から役割を継承した�
 ** *メンバーの役割を変更する*：組織管理者以外の役割を持つメンバーについては、既存の役割を選択し、新しい役割を選択します。この変更はこのスコープにのみ適用され、上位スコープから継承されたロールはここには表示されません。
 ** *このスコープでのメンバーアクセスを削除する*：このフォルダーまたはフリートで直接ロールが定義されているメンバーの場合、ロールを削除してこのスコープでのアクセスを取り消します。これは、そのメンバーを組織から除名したり、他のスコープでのロールに影響を与えたりするものではありません。
 +
-link:task-iam-manage-roles.html#remove-a-member-from-your-organization["組織からメンバーを削除する"].
+link:task-iam-manage-roles.html#remove-a-member-from-your-organization["組織からメンバーを削除する"]。
 
 
 

@@ -1,0 +1,104 @@
+---
+sidebar: sidebar 
+permalink: reference-permissions-aws.html 
+keywords: aws, permissions, iam, amazon s3, backup and recovery, search and restore, datalock 
+summary: NetApp Consoleのローカル展開でIAMユーザーがNetApp Backup and Recoveryに必要とするAWS権限を確認してください。 
+---
+= AWSの権限：NetApp Backup and Recovery（NetApp Consoleローカル展開）
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+ローカル環境のNetApp ConsoleがAmazon S3のBackup and Recoveryリソースを管理できるように、NetApp Backup and Recoveryに必要なAWS権限を付与します。
+
+Consoleローカル展開に追加するアクセスキーIDとシークレットアクセスキーを持つIAMユーザーに権限を割り当てます。Consoleローカル展開VMは、これらの認証情報を使用してAWS APIリクエストを行います。
+
+バックアップとリカバリには、ONTAPクラスタに対するS3権限も必要です。ONTAPポリシーおよび現在のデスティネーション要件については、 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions["NetApp Backup and RecoveryのS3アクセス許可を設定します"^]を参照してください。
+
+
+
+[[required-aws-permissions-for-backup-and-recovery]]
+== バックアップとリカバリに必要なAWS権限
+
+標準的なバックアップおよびリカバリ操作のために、以下の権限を付与してください：
+
+* s3:GetBucketLocation
+* s3:ListAllMyBuckets
+* s3：ListBucket
+* s3：CreateBucket
+* s3:GetLifecycleConfiguration
+* s3:PutLifecycleConfiguration
+* s3：PutBucketTagging
+* s3:ListBucketVersions
+* s3:GetBucketAcl
+* s3:PutBucketPublicAccessBlock
+* s3:GetObject
+* ec2:DescribeVpcEndpoints
+* kms:ListAliases
+* s3:PutEncryptionConfiguration
+
+
+
+
+[[additional-aws-permissions-for-search-and-restore]]
+== 検索と復元のための追加のAWS権限
+
+検索と復元を使用する際に、以下の追加権限を付与してください：
+
+* s3：CreateBucket
+* s3:DeleteObject
+* s3:DeleteObjectVersion
+* s3:GetBucketAcl
+* s3：ListBucket
+* s3:ListBucketVersions
+* s3:ListBucketMultipartUploads
+* s3:PutObject
+* s3:PutBucketAcl
+* s3:PutLifecycleConfiguration
+* s3:PutBucketPublicAccessBlock
+* s3:AbortMultipartUpload
+* s3:ListMultipartUploadParts
+
+
+
+
+[[additional-aws-permissions-for-datalock]]
+== DataLock用の追加のAWS権限
+
+DataLockを使用する場合は、これらの追加権限を付与してください：
+
+* s3:GetObjectVersionTagging
+* s3:GetBucketObjectLockConfiguration
+* s3:GetObjectVersionAcl
+* s3:PutObjectTagging
+* s3:DeleteObject
+* s3:DeleteObjectTagging
+* s3:GetObjectRetention
+* s3:DeleteObjectVersionTagging
+* s3:PutObject
+* s3:GetObject
+* s3:PutBucketObjectLockConfiguration
+* s3:GetLifecycleConfiguration
+* s3:ListBucketByTags
+* s3:GetBucketTagging
+* s3:DeleteObjectVersion
+* s3:ListBucketVersions
+* s3：ListBucket
+* s3：PutBucketTagging
+* s3：GetObjectTagging
+* s3:PutBucketVersioning
+* s3:PutObjectVersionTagging
+* s3:GetBucketVersioning
+* s3:GetBucketAcl
+* s3:BypassGovernanceRetention
+* s3:PutObjectRetention
+* s3:GetBucketLocation
+* s3:GetObjectVersion
+
+
+権限を設定したら、link:task-adding-aws-accounts.html["Consoleのローカル展開にAWS認証情報を追加する"]。

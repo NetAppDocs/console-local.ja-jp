@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-dashboard-get-started.html 
 keywords: dashboards, quick start, get started, custom dashboards, predefined dashboards, monitoring, netapp console local 
-summary: NetApp Console ローカル展開でダッシュボードを使い始めるには、ホームページと定義済みダッシュボードを確認し、カスタムダッシュボードを作成して最新の状態に保ちます。 
+summary: NetApp Consoleのローカル展開で、ホームページと定義済みのダッシュボードを確認し、カスタムダッシュボードを作成して最新の状態に保ちます。 
 ---
 = NetApp Console ローカル展開でのダッシュボードの使用を開始する
 :hardbreaks:

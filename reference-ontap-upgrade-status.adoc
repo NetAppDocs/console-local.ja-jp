@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: reference-ontap-upgrade-status.html 
+keywords: ontap upgrade status, upgrade progress, upgrade history, precheck, postcheck, netapp console local 
+summary: NetApp Consoleのローカル環境で進行中のONTAPアップグレードおよびアップグレード履歴に表示されるステータス値のリファレンス。 
+---
+= NetApp Consoleローカル展開におけるONTAPアップグレードステータス値
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+「アップグレード中」タブと「アップグレード履歴」タブに表示される、ONTAPアップグレードのステータス値を確認してください。
+
+
+
+[[upgrade-in-progress-status-values]]
+== アップグレード進行中のステータス値
+
+[cols="25,75"]
+|===
+| ステータス | 説明 
+
+
+| 画像をダウンロード中 | ONTAPアップグレードイメージがシステムにダウンロードまたはステージングされています。 
+
+
+| ONTAPのインストール | ONTAPのアップグレードがシステムに適用されています。 
+
+
+| 事前チェックは一時停止されました | アップグレード前のチェック中は、アップグレード処理は一時停止されます。作業を再開する前に、問題点を確認してください。 
+
+
+| ポストチェックは一時停止されています | アップグレード後のチェック中は、アップグレード処理は一時停止されます。作業を再開する前に、問題点を確認してください。 
+|===
+
+
+[[upgrade-history-status-values]]
+== アップグレード履歴ステータス値
+
+[cols="25,75"]
+|===
+| ステータス | 説明 
+
+
+| 完了 | アップグレードは正常に完了しました。 
+
+
+| 画像のアップロードに失敗しました | アップグレードイメージをシステムにアップロードまたはステージングできませんでした。 
+
+
+| 事前チェックに失敗しました | アップグレードを開始する前に、事前チェックが失敗しました。 
+
+
+| ONTAPアップグレードに失敗しました | ONTAPアップグレード自体が完了しませんでした。 
+
+
+| ポストチェックに失敗しました | ONTAPのアップグレードが完了したあと、アップグレード後のチェックが失敗しました。 
+|===
+.関連情報
+* link:concept-ontap-upgrades.html["ONTAP アップグレードについて学ぶ"]
+* link:task-ontap-upgrades-monitor.html["ONTAPアップグレードの準備状況とステータスの監視"]
+

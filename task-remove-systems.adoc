@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: task-remove-systems.html 
+keywords: remove storage systems, delete storage systems, permanently delete, fleet, storage management, ONTAP, StorageGRID, E-Series, netapp console local 
+summary: ストレージシステムをフリートから削除するか、NetApp Consoleのローカル展開から完全に削除します。 
+---
+= NetApp Consoleローカル展開からストレージシステムを削除する
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+ストレージシステムをそのフリートのスコープ内で管理する必要がなくなった場合はフリートから削除し、NetApp Consoleのローカル展開でまったく管理しない場合はシステムを組織から完全に削除します。
+
+.必須アクセスロール
+組織管理者またはスーパー管理者。link:reference-iam-platform-roles.html#organization-admin-roles["組織管理者権限について"]。link:reference-iam-platform-roles.html#super-admin-roles["スーパー管理者権限について学ぶ"]。
+
+組織管理者またはスーパー管理者は、システムをフリートから削除するか、組織から完全に削除することができます。
+
+
+
+[[remove-a-system-from-a-fleet]]
+== フリートからシステムを削除する
+
+ストレージ システム自体や他のフリートへの所属に影響を与えることなく、フリートのスコープを絞り込みます。
+
+.手順
+. *ストレージ > フリート*を選択します。
+. *システム*を選択します。
+. *フリート*フィルタを使用して、削除するシステムが含まれるフリートを選択します。
+. システムを選択し、アクションメニューimage:icon-action.png["3つの点が横に並んだアイコン"]から、*システムの削除*を選択します。
+. *フリートから削除*を選択します。
++
+選択したフリートからシステムが削除されます。システムが他のフリートに属している場合、そのシステムはそれらのフリートで引き続き表示され、基盤となるストレージ システム自体には影響しません。後でシステムをフリートに再度追加するには、システムページで*Associate system*を選択します。
+
+
+
+
+
+[[permanently-delete-a-system-from-the-organization]]
+== 組織からシステムを完全に削除する
+
+組織内のどこからも管理する必要がなくなったシステムは、完全に削除してください。ただし、管理するには再度追加する必要があることに注意してください。
+
+
+NOTE: このオプションは、システムが単一のフリートに属しており、組織管理者またはスーパー管理者のロールを持っている場合にのみ利用可能です。
+
+.手順
+. *ストレージ > フリート*を選択します。
+. *システム*を選択します。
+. *フリート*フィルタを使用して、削除するシステムが含まれるフリートを選択します。
+. システムを選択し、アクションメニューimage:icon-action.png["3つの点が横に並んだアイコン"]から、*システムの削除*を選択します。
+. チェックボックス「*このシステムをフリートおよび組織から削除する。保存期間が満了するとデータは削除されます。*」を選択します。
+. *組織から削除*を選択します。
++
+システムはフリートと組織から削除されます。NetApp Consoleローカル展開では、保持期間が経過するとシステムデータを削除します。それより前にシステムを再度追加すれば、データと履歴は復元されます。
+
++
+** link:task-add-systems.html["ストレージシステムを追加する方法を確認します"]
+** link:task-update-system-credentials.html["ストレージシステムの認証情報を更新する方法"]
+
+
+

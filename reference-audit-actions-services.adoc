@@ -1,0 +1,137 @@
+---
+sidebar: sidebar 
+permalink: reference-audit-actions-services.html 
+keywords: audit, audit log, activity log, audit page, auditable actions, hidden columns, column chooser, services, actions, columns, Service filter, Action filter, Correlation ID, Request ID, Resource, Status, Tenancy, storage-management, Console, Console Assistant, AP Config Manager, Webhook, AutoSupport, AutoSupport Enabled By Default, AddWorkingEnvironment, Console assistant workflow, Create new Organization, CreateWebhook, Delete LLM configuration, DeleteWebhook, Executed storage management tool, LLM configuration, Test LLM configuration, TestWebhook, Update LLM configuration, Update user, UpdateWebhook, NetApp Console local deployment 
+summary: NetApp Consoleのローカル展開で監査ログをフィルタリングするための、サービス、アクション、およびリクエストIDや相関IDなどの列を検索します。 
+---
+= NetApp Consoleローカル展開における監査ページのアクション、サービス、および列
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+監査ページに表示されるサービス、アクション、列を確認して、NetApp Consoleローカル環境で何をフィルタリングして調査すべきかを把握してください。
+
+link:task-audit-console-activity.html#audit-user-activity-from-the-audit-page["監査アクティビティをフィルタリングする方法を確認する"]。
+
+
+
+[[services-in-the-audit-page]]
+[[audit-services]]
+== 監査ページのサービス
+
+「サービス」フィルターを使用して、特定のサービスの活動状況を表示します。
+
+[cols="2*"]
+|===
+| サービス | 表示内容 
+
+
+| *AP Config Manager* | LLMの設定操作（設定の更新など）。 
+
+
+| *Console* | デフォルトでAutoSupportを有効にするなどのConsoleアクション。 
+
+
+| *Consoleアシスタント* | Consoleアシスタントのワークフローと、アシスタントが実行したアクション。link:task-audit-console-activity.html#review-console-assistant-workflows["Consoleアシスタントのワークフローをレビューする方法"]。 
+
+
+| *storage-management* | 作業環境の追加などのストレージ管理操作。 
+
+
+| *テナンシ* | アイデンティティとアクセス管理のアクション。 
+
+
+| *Webhook* | Webhookの操作には、Webhookの作成、更新、テスト、削除などが含まれます。link:task-audit-console-activity.html#export-audit-logs-to-external-applications["監査ログをWebhookにエクスポートする方法"]。 
+|===
+
+
+[[actions-in-the-audit-page]]
+[[audit-actions]]
+== 監査ページでの操作
+
+*アクション*フィルターを使用して、1つのアクションを表示します。アクションを記録するサービスを見つけて、*サービス*フィルターも設定できるようにします。
+
+[cols="2*"]
+|===
+| アクション | サービス 
+
+
+| *AddWorkingEnvironment* | ストレージ管理 
+
+
+| *AutoSupportデフォルトで有効* | コンソール 
+
+
+| *Consoleアシスタントのワークフロー* | Consoleアシスタント 
+
+
+| *新しい組織を作成する* | テナンシ 
+
+
+| *CreateWebhook* | Webhook 
+
+
+| *LLM設定を削除* | AP構成マネージャー 
+
+
+| *DeleteWebhook* | Webhook 
+
+
+| *ストレージ管理ツールを実行しました* | Consoleアシスタント 
+
+
+| *LLM構成のテスト* | AP構成マネージャー 
+
+
+| *TestWebhook* | Webhook 
+
+
+| *LLM設定の更新* | AP構成マネージャー 
+
+
+| *ユーザー情報の更新* | テナンシ 
+
+
+| *UpdateWebhook* | Webhook 
+|===
+
+
+[[columns-in-the-audit-page]]
+[[audit-columns]]
+== 監査ページの列
+
+テーブルヘッダーの末尾にある列選択ツールを使用して、列を表示または非表示にできます。link:task-audit-console-activity.html#download-audit-logs-as-a-csv-file["監査ログのダウンロード方法"]。
+
+[cols="2*"]
+|===
+| 列 | 表示 
+
+
+| *時間* | アクションが発生したとき。 
+
+
+| *アクション* | 実行されたアクション。 
+
+
+| *サービス* | その動作を記録したサービス。 
+
+
+| *リソース* | アクションの影響を受けたリソース。この列には、リソース名、またはリソースに名前がない場合はリソースIDが表示されます。 
+
+
+| *リクエストID* | 各監査イベントの一意のID。 
+
+
+| *相関ID* | イベントをONTAP監査ログと照合するID。デフォルトでは非表示になっています。link:task-audit-console-activity.html#trace-console-action-to-ontap["アクションをONTAPまで追跡する方法を確認します"]。 
+
+
+| *ユーザー* | その操作を実行したユーザー。 
+
+
+| *ステータス* | アクションの結果。 
+|===

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-switch-fleets.html 
 keywords: switch fleets, fleets, navigate between fleets, fleet navigation, iam, identity and access management, netapp console local 
-summary: 組織内に複数のフリートがあり、それらのフリートにアクセスできる場合は、いつでもフリートを切り替えることができます。 
+summary: NetApp Consoleのローカル環境でアクセス可能なフリートを切り替えて、それぞれのリソースを操作します。 
 ---
 = NetApp Console ローカル展開でフリートを切り替える
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: 組織内に複数のフリートがあり、それらのフリート�
 
 
 [role="lead"]
-NetApp Console のローカル展開において、複数のフリートにアクセスできる場合は、いつでも切り替えることができます。
+NetApp Consoleローカル展開で別のフリートに切り替えて、それに属するリソースを操作します。
 
 
 NOTE: 「IDとアクセス」ページを表示している間は、別のフリートに切り替えることはできません。

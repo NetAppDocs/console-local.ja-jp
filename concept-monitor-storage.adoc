@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-monitor-storage.html 
 keywords: monitor, health, performance, alerts, workload analyzer, remediation, netapp console local, console local 
-summary: NetApp Console のローカル展開では、フリート全体の健全性ダッシュボード、詳細なボリューム分析、設定可能なアラート、ガイド付きまたは自動の修復機能が提供されるため、ワークロードに影響が出る前にストレージの問題を特定して解決できます。 
+summary: フリート全体の状態ダッシュボード、ボリューム分析、設定可能なアラート、およびガイド付きまたは自動修復機能を使用して、NetApp Consoleのローカル展開でストレージを監視します。 
 ---
 = NetApp Console ローカル展開におけるストレージ監視
 :hardbreaks:

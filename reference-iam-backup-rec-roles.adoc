@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-backup-rec-roles.html 
-keywords: backup and recovery roles, NetApp Backup and Recovery, backup admin, restore admin, clone admin, backup and recovery viewer, backup and recovery super admin, roles, permissions, rbac, access control, identity and access management, netapp console local 
-summary: 以下のロールをユーザーに割り当てることで、Console 内の NetApp Backup and Recovery へのアクセス権を付与できます。Backup and Recovery のロールを使用すると、組織内でユーザーが実行する必要のあるタスクに特化したロールを柔軟に割り当てることができます。ロールの割り当て方法は、お客様のビジネス慣行およびストレージ管理方法によって異なります。 
+keywords: data protection, workload recovery, recovery readiness, business continuity, backup governance, separation of duties, Backup and recovery super admin, Backup and recovery backup admin, Backup and recovery restore admin, Backup and recovery clone admin, Backup and recovery backup viewer, NetApp Backup and Recovery, data service roles 
+summary: バックアップとリカバリの役割は、NetApp Consoleのローカル展開における保護、リカバリ、クローン作成、および表示の責任を分離します。 
 ---
-= NetApp Backup and Recovery の役割（NetApp Console ローカル展開）
+= ローカル展開されたNetApp Consoleのバックアップおよびリカバリのロール
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,29 +14,33 @@ summary: 以下のロールをユーザーに割り当てることで、Console 
 
 
 [role="lead"]
-NetApp Console ローカル展開では、ユーザーに次のロールを割り当てて、Console 内の NetApp Backup and Recovery へのアクセス権を付与することができます。Backup and Recovery のロールを使用すると、組織内でユーザーが実行する必要のあるタスクに特化したロールを柔軟に割り当てることができます。ロールの割り当て方法は、お客様のビジネス慣行およびストレージ管理方法によって異なります。
+NetApp Consoleローカル展開におけるバックアップとリカバリのロールは、保護、リカバリ、クローニング、および表示の責任を分離し、各メンバーが業務に必要なアクセス権のみを持つようにします。
+
+link:concept-iam-choose-roles.html#data-service-role-examples["データサービスのロールを選択する方法"]。
 
 このサービスは、NetApp Backup and Recovery に固有の次のロールを使用します。
 
-* *バックアップおよびリカバリのスーパー管理者*：NetApp Backup and Recoveryですべてのアクションを実行します。
-* *バックアップとリカバリバックアップ管理者*: ローカルスナップショットへのバックアップ、セカンダリストレージへのレプリケーション、NetApp Backup and Recovery でのオブジェクトストレージへのバックアップアクションを実行します。
-* *バックアップとリカバリ復元管理者*：NetApp Backup and Recovery を使用してワークロードを復元します。
-* *バックアップとリカバリクローン管理者*：NetApp Backup and Recovery を使用してアプリケーションとデータをクローニングします。
-* *バックアップおよびリカバリビューア*：NetApp Backup and Recoveryの情報を表示できますが、アクションは実行できません。
+* [[backup-and-recovery-super-admin]]*バックアップとリカバリのスーパー管理者*：NetApp Backup and Recoveryで任意のアクションを実行します。
+* [[backup-and-recovery-backup-admin]]*バックアップとリカバリのバックアップ管理者*：NetApp Backup and Recoveryで、ローカルスナップショットへのバックアップ、セカンダリストレージへのレプリケーション、およびオブジェクトストレージへのバックアップアクションを実行します。
+* [[backup-and-recovery-restore-admin]]*バックアップとリカバリのリストア管理者*：NetApp Backup and Recoveryを使用してワークロードをリストアします。
+* [[backup-and-recovery-clone-admin]]*バックアップとリカバリクローン管理者*：NetApp Backup and Recoveryを使用して、アプリケーションとデータのクローンを作成します。
+* [[backup-and-recovery-backup-viewer]]*バックアップとリカバリのバックアップビューア*：NetApp Backup and Recoveryの情報を表示しますが、操作は実行しません。
 
 
-すべての NetApp Console アクセスロールの詳細については、 https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["コンソールのセットアップと管理に関するドキュメント"^]を参照してください。
+すべてのバックアップおよびリカバリの権限は、ロールを割り当てる組織、フォルダ、またはフリートのスコープ内のリソースにのみ適用されます。
+
+link:reference-iam-predefined-roles.html["文書化されたすべてのアクセスロールを比較する"]。
 
 
 
-[[roles-used-for-common-actions]]
-== 一般的なアクションに使用されるロール
+[[backup-and-recovery-permissions-for-common-actions]]
+== 一般的な操作に対するBackup and Recoveryの権限
 
-以下の表は、各 NetApp Backup and Recovery ロールがすべてのワークロードに対して実行できるアクションを示しています。
+Backup and Recoveryのロール権限を比較して、ワークロードを保護する担当者、ワークロードを復元および複製する担当者、そしてワークロードを閲覧することのみを許可する担当者を決定します。
 
 [cols="20,20,15,15a,15a,15a"]
 |===
-| 機能とアクション | バックアップとリカバリのスーパー管理者 | バックアップとリカバリ バックアップ管理者 | バックアップとリカバリ復元管理者 | バックアップとリカバリクローン管理者 | バックアップおよびリカバリビューアー 
+| 機能とアクション | バックアップとリカバリのスーパー管理者 | バックアップとリカバリ バックアップ管理者 | バックアップとリカバリ復元管理者 | バックアップとリカバリクローン管理者 | バックアップとリカバリのバックアップビューア 
 
 
 | ホストの追加、編集、または削除 | はい | ×  a| 
@@ -84,7 +88,7 @@ NetApp Console ローカル展開では、ユーザーに次のロールを割�
 
 
 
-| ワークロードの検出を開始する | × | はい  a| 
+| ワークロードの検出を開始する | はい | はい  a| 
 はい
  a| 
 はい
@@ -292,8 +296,8 @@ NetApp Console ローカル展開では、ユーザーに次のロールを割�
 |===
 
 
-[[roles-used-for-workload-specific-actions]]
-== ワークロード固有のアクションに使用される役割
+[[workload-specific-backup-and-recovery-permissions]]
+== ワークロード固有の Backup and Recovery 権限
 
 以下の表は、各 NetApp Backup and Recovery ロールが特定のワークロードに対して実行できるアクションを示しています。
 
@@ -306,7 +310,7 @@ NetApp Console ローカル展開では、ユーザーに次のロールを割�
 
 [cols="20,20,15,15a,15a"]
 |===
-| 機能とアクション | バックアップとリカバリのスーパー管理者 | バックアップとリカバリ バックアップ管理者 | バックアップとリカバリ復元管理者 | バックアップおよびリカバリビューアー 
+| 機能とアクション | バックアップとリカバリのスーパー管理者 | バックアップとリカバリ バックアップ管理者 | バックアップとリカバリ復元管理者 | バックアップとリカバリのバックアップビューア 
 
 
 | クラスター、ネームスペース、ストレージクラス、およびAPIリソースを表示する | はい | はい  a| 

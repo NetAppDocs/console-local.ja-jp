@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: concept-deploy-netapp-console-local.html 
-keywords: deploy, install, vCenter, Linux, high availability, deployment options, netapp console local 
-summary: NetApp Console のローカル展開オプション（vCenter および Linux インストールを含む）について説明します。 
+keywords: deploy, install, vCenter, VMware, OVA, deployment options, netapp console local 
+summary: ここでは、NetApp Console のローカル環境を OVA から VMware vCenter にデプロイする方法について説明します。 
 ---
 = NetApp Consoleのローカル デプロイのデプロイ オプション
 :hardbreaks:
@@ -14,21 +14,21 @@ summary: NetApp Console のローカル展開オプション（vCenter および
 
 
 [role="lead"]
-NetApp Console のローカル展開を vCenter 環境にインストールします。
+NetApp Consoleのローカル展開をVMware vCenterに導入して、組織が管理するインフラストラクチャからONTAPリソースを管理します。
 
 
 
-[[install-in-your-vcenter-environment]]
-=== vCenter 環境へのインストール
+[[install-netapp-console-local-deployment-in-vmware-vcenter]]
+== NetApp Console のローカル展開を VMware vCenter にインストール
 
-事前設定済みのOVAイメージを使用して、お客様のVMware vCenter環境にNetApp Consoleローカル展開を仮想アプライアンスとしてデプロイします。
+事前設定済みの OVA イメージを使用して、VMware vCenter 環境に VM として NetApp Console のローカルデプロイをデプロイします。
 
-link:task-install-agent-on-prem-ova.html["NetApp Console のローカル展開を vCenter 環境にインストールする"].
+link:task-install-console-local-ova.html["NetApp Console のローカル展開を vCenter 環境にインストールする"]。
 
 
 
-[[next-steps]]
-== 次の手順
+[[complete-netapp-console-local-deployment-setup]]
+== NetApp Consoleローカル展開セットアップの完了
 
 デプロイ後、以下のタスクを完了して開始してください：
 

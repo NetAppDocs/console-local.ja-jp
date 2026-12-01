@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-configure-notifications-delivery.html 
-keywords: console local, SMTP, email server, webhook,  notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM 
-summary: NetApp Console ローカル展開の通知配信チャネルを設定します。 
+keywords: console local, SMTP, email server, webhook, webhook destination, audit logs, export audit logs, edit webhook, refresh webhook destination, remove webhook destination, notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM 
+summary: NetApp Consoleローカル展開で、アラート通知と監査ログのエクスポート用にメールとWebhookを設定し、Webhookの宛先を編集、更新、または削除します。 
 ---
-= NetApp Console ローカル展開で通知配信チャネルを設定する
+= NetApp Consoleのローカル環境で、通知と監査ログのEメールおよびWebhook配信を設定する
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,10 +14,10 @@ summary: NetApp Console ローカル展開の通知配信チャネルを設定�
 
 
 [role="lead"]
-NetApp Console のローカル展開では、メールや Webhook など、アラート通知用の複数のチャネルを設定できます。
+アラート通知と監査ログが、それらに対応する担当者やツールに届くように、NetApp Consoleのローカル展開でメールおよびWebhookチャネルを設定します。
 
 .必要なアクセスロール
-スーパー管理者または組織管理者。link:reference-iam-predefined-roles.html["アクセスロールについて"]。
+スーパー管理者、組織管理者、またはConsoleオペレーション管理者。link:reference-iam-console-operations-roles.html["Consoleオペレーション関連の役割について学ぶ"]。
 
 デフォルトでは、コンソールのローカル展開では、組み込みの通知システムを通じて通知が表示されます。追加の配信チャネルを設定することで、ワークフローに最適な方法で通知を受け取ることができます。
 
@@ -83,10 +83,14 @@ SMTPS（ポート465）は即座に暗号化された接続を確立するため
 
 コンソールのローカルデプロイメントから他のツールやサービスに通知を送信するように、Webhookを設定します。複数のWebhookを設定でき、それぞれ異なるエンドポイントを指すように設定できます。例えば、SIEMと、オンコールページングサービス用などです。
 
+Webhookは監査ログも受信できます。link:task-audit-console-activity.html#export-audit-logs-to-external-applications["監査ログをWebhookにエクスポートする方法"]。
+
 Webhookを作成すると、ストレージ管理者ロールを持つユーザーは、それを特定のアラートルールに割り当てることができます。例えば、重要なアラートはメールで送信しつつ、すべてのアラートをWebhook経由でサードパーティの監視ツールに送信するといったことが可能です。
 
 
-NOTE: コンソールのローカル展開では、WebhookエンドポイントへのアクセスコントロールはEnforceされません。エンドポイントURLにアクセスできるユーザーまたはシステムは、アラートデータを受信します。受信アプリケーションへのアクセスは、そのアプリケーション独自のアクセス制御を通じて、承認されたユーザーのみに制限されるようにしてください。
+NOTE: Consoleローカル展開では、Webhookエンドポイントへのアクセス制御は適用されません。エンドポイントURLにアクセスできるユーザーまたはシステムは、アラートデータまたは監査データを受信します。受信アプリケーションへのアクセスは、そのアプリケーション独自のアクセス制御機能を通じて、承認されたユーザーのみに制限されるようにしてください。
+
+認証ヘッダーやトークンなどのWebhook認証情報は、Consoleローカル展開の秘密保管庫に保存されます。スーパー管理者または組織管理者ロールを持つユーザーのみが認証情報の値を表示できます。その他のロールでは、Webhook名、エンドポイント、および配信ステータスのみが表示されます。Webhook認証情報のローテーションは、管理者が手動で開始するアクションです。Consoleローカル展開では、認証情報は自動的にローテーションされません。
 
 .開始する前に
 コンソールのローカル展開がネットワーク経由で受信アプリケーションに到達できることを確認し、エンドポイントURL、HTTPメソッド、およびそのアプリケーションが必要とする認証情報や証明書の詳細情報を収集します。
@@ -98,6 +102,7 @@ NOTE: コンソールのローカル展開では、Webhookエンドポイント�
 . ウェブフックに必要な詳細情報を入力してください：
 +
 ** ウェブフックを表す分かりやすい名前。
+** *概要*：Webhook の用途。通知ルーティングや監査ログルーティングなど。
 ** 受信側アプリケーションから提供されるエンドポイントURL。
 ** HTTPメソッド
 ** オプション：PEM形式の自己署名証明書。
@@ -114,3 +119,61 @@ NOTE: コンソールのローカル展開では、Webhookエンドポイント�
 ウェブフックを保存すると、アラート配信オプションなど、ウェブフックがサポートされている場所をユーザーが選択できるようになります。link:task-alert-rules-manage.html["アラートルールを作成し、アラート配信のための Webhook を割り当てる方法について説明します。"]
 
 
+
+設定済みの各ウェブフックには、最後の配信成功時刻、エラー概要を含む最後の配信失敗時刻、および過去24時間の配信成功率が表示されるため、設定ページから離れることなくウェブフックが正常に動作していることを確認できます。
+
+
+
+[[edit-a-webhook-destination]]
+[[edit-a-webhook]]
+=== ウェブフックの送信先を編集する
+
+受信側のアプリケーションが監査ログを継続的に受信できるように、Webhookのエンドポイント、証明書、ヘッダー、またはフォーマットを更新してください。
+
+.手順
+. *「管理」 > 「監査」 > 「Webhook」*を選択します。
+. ウェブフックの行の最後にある*…*メニューを選択し、*宛先を編集*を選択します。
+. エンドポイントのURL、証明書、ヘッダー、またはフォーマットを変更します。
++
+名前やHTTPメソッドは変更できません。
+
+. 受信側のアプリケーションにアクセスできるかどうかを確認するには、*Test webhook*を選択してください。
+. 「保存」を選択します。
+
+
+.結果
+*Webhooks*ページに戻り、Consoleローカル環境での展開では、*Webhook の設定を更新しました。*というメッセージが表示されます。
+
+
+
+[[refresh-a-webhook-destination]]
+=== ウェブフックの宛先を更新する
+
+Webhookの送信先が監査ログを受信していることを確認するには、ステータスを更新してください。*Webhooks*ページには、各宛先について*接続ステータス*、*最後にキューに正常に登録された日時*、および*最後にキューに失敗した日時*が表示されます。
+
+.手順
+. *「管理」 > 「監査」 > 「Webhook」*を選択します。
+. ウェブフックの行の最後にある*…*メニューを選択し、*宛先を更新*を選択します。
+
+
+.結果
+Consoleローカル展開では、*Webhookの宛先を更新しました。*というメッセージが表示され、宛先のステータスが更新されます。
+
+
+
+[[remove-a-webhook-destination-from-audit-log-export]]
+=== 監査ログのエクスポートからWebhookの宛先を削除する
+
+使用しなくなったウェブフックの宛先への監査ログの送信を、ウェブフック自体を削除せずに停止します。
+
+
+CAUTION: 監査ログは直ちに宛先への送信を停止します。宛先が削除されている間に発生したイベントは、後で再度追加しても配信されません。
+
+.手順
+. *「管理」 > 「監査」 > 「Webhook」*を選択します。
+. ウェブフックの行の最後にある「…」メニューを選択し、「宛先を削除」を選択します。
+. 「デスティネーションの削除」ダイアログで、「削除」を選択します。
+
+
+.結果
+宛先は監査ログを受信しなくなりました。ウェブフックは削除されず、link:task-audit-console-activity.html#select-existing-webhook-destinations["もう一度デスティネーションとして選択します"]。

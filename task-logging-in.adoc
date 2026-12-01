@@ -16,6 +16,8 @@ summary: NetApp Console ローカル展開にサインアップした後、Web�
 [role="lead"]
 組織管理者からコンソールローカル展開の組織ユーザーアカウントへの招待を受けた後、NetApp Console ローカル展開にサインインできます。ログインするには、ログインに関連付けられているメールアドレスを使用します。
 
+新しいデプロイメントに最初にサインインするユーザーである場合、自動的に *組織管理者* と *Console運用管理者* のロールのみが付与され、他のロールは付与されません。link:task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time["最初のユーザーができることを確認する"]。
+
 ログインしてもリソースが表示されない場合は、組織の管理者に問い合わせてください。link:task-user-settings.html#contact-admin["組織の管理者に問い合わせてください"].
 
 .手順

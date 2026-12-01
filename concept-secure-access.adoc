@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-secure-access.html 
 keywords: security, access control, MFA, multi-factor authentication, AD, Active Directory, LDAP, LDAPS, directory services, authentication, zero trust, secure access governance, reduce attack surface, netapp console local 
-summary: NetApp Console ローカル展開で利用可能なセキュリティオプション（Active Directory 統合および多要素認証を含む）について説明します。 
+summary: HTTPS証明書、Active Directory統合、多要素認証によって、NetApp Consoleのローカル環境へのアクセスを保護する方法について説明します。 
 ---
 = NetApp Console ローカル展開への安全なアクセスについて
 :hardbreaks:
@@ -14,7 +14,16 @@ summary: NetApp Console ローカル展開で利用可能なセキュリティ�
 
 
 [role="lead"]
-NetApp Console ローカル展開では、ストレージ管理環境を保護し、アクセスできるユーザーを制御するために、複数のセキュリティ層が提供されます。
+NetApp Consoleローカル環境のセキュリティレイヤを使用して、ストレージ管理環境を保護し、アクセス権限を制御します。
+
+
+
+[[use-a-ca-signed-https-certificate-for-console-access]]
+== ConsoleアクセスにCA署名付きHTTPS証明書を使用する
+
+NetApp Consoleローカル展開では、デフォルトでHTTPSアクセスに自己署名証明書が使用されます。組織で認証局（CA）署名付き証明書が必要な場合は、証明書をインストールするか、既存の証明書を更新することができます。
+
+link:task-install-ca-cert.html["CA署名付きHTTPS証明書をインストールまたは更新する"]。
 
 
 
@@ -56,4 +65,10 @@ link:task-user-settings.html["NetApp Console ローカル展開で MFA を有効
 
 すべてのユーザーアクティビティ（API およびサービス アカウント ユーザーを含む）を NetApp Console ローカル展開でコンプライアンスおよびセキュリティ調査のために追跡します。
 
+ウェブフックを使用して、チームへの通知やフォローアップワークフローの開始を行うように設定された外部アプリケーションに監査レコードを配信します。
+
 link:task-audit-console-activity.html["NetApp Console ローカル展開の監査ログを表示する"].
+
+役割上、監査ページを表示できる場合は、Consoleアシスタントのワークフローを確認し、システム推奨事項をレビューします。link:task-audit-console-activity.html#review-console-assistant-workflows["Consoleアシスタントのワークフローの確認"]。
+
+link:reference-audit-actions-services.html["監査ページのサービス、アクション、列について学習します"]。

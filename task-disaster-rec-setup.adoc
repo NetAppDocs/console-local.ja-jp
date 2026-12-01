@@ -1,0 +1,56 @@
+---
+sidebar: sidebar 
+permalink: task-disaster-rec-setup.html 
+keywords: disaster recovery, set up, get started, license, BYOL, roles, replication plans, failover, failback, data services, netapp console local 
+summary: NetApp Disaster RecoveryをNetApp Consoleのローカル環境にセットアップするには、役割を割り当て、ライセンスを追加し、サービスを設定して使用します。 
+---
+= NetApp Consoleローカル展開でのNetApp Disaster Recoveryのセットアップ
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Disaster Recoveryを使用して、VMwareおよびKubernetesアプリケーションを保護し、停止、障害、または計画メンテナンスのあとに迅速にリカバリします。NetApp Consoleのローカル環境でロールを割り当ててライセンスを追加し、サービスでレプリケーションとリカバリを設定します。
+
+.必要なアクセスロール
+役割の割り当てとライセンスの追加を行うには、組織管理者またはスーパー管理者が必要です。link:reference-iam-predefined-roles.html["アクセスロールについて"]。
+
+
+
+[[control-who-can-use-disaster-recovery-in-console-local-deployment]]
+== Consoleローカル環境でディザスタリカバリを使用できるユーザを制御する
+
+各メンバーがサービスで作業できるように、復旧業務に必要なDisaster Recoveryアクセスを付与してください。
+
+* 各メンバーの復旧業務に合ったDisaster Recoveryロールを選択してください。link:reference-iam-disaster-rec-roles.html["ディザスタリカバリのロールを確認する"]。
+* 組織、フォルダ、またはフリートレベルでロールを割り当てます。link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["メンバーにアクセスロールを追加する方法を確認します"]。
+
+
+
+
+[[license-disaster-recovery-in-console-local-deployment]]
+== Consoleローカル展開における災害復旧のライセンス
+
+サービスを利用できるように、Consoleのローカルデプロイに災害復旧ライセンスを追加してください。
+
+Disaster Recoveryは、bring-your-own-license（BYOL）ライセンスのみをサポートしています。
+
+* ライセンスファイルをConsoleローカル展開にアップロードします。link:task-manage-licenses.html#add-a-license["ライセンスの追加方法を確認する"]。
+* https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["災害復旧ライセンスについて"^]。
+
+
+
+
+[[protect-and-recover-workloads-with-disaster-recovery]]
+== ディザスタリカバリでワークロードを保護および復旧する
+
+レプリケーションを設定し、サービス内でワークロードを復旧することで、アプリケーションを保護します。
+
+Consoleのローカル展開では、Consoleエージェントを使用しません。Disaster Recoveryのドキュメントに記載されているConsoleエージェントの前提条件はスキップしてください。
+
+* 環境を準備し、レプリケーション計画を作成し、ワークロードを復旧します。 https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-quick-start.html["ワークロードの設定方法と復旧方法について学習します"^]。
+

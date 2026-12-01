@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-console-operations-roles.html 
+keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts, platform roles 
+summary: NetApp Consoleのローカル展開では、Console操作ロールによって、構成と、電子メール、プロキシ、通知、および移行設定への読み取り専用アクセスが分離されます。 
+---
+= NetApp Consoleローカル展開のConsoleオペレーションの役割
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Console操作ロールは、NetApp Consoleローカル展開におけるメール、プロキシ、通知配信、および移行設定を構成できるユーザーと、表示のみできるユーザーを制御します。
+
+Consoleローカル展開に最初にサインインしたユーザーには、組織管理者およびConsole運用管理者ロールが自動的に割り当てられます。これにより、そのユーザーは、Active IQ Unified Managerからの移行を含め、Console > システム構成ページですべての設定を行うことができます。他のユーザーにこれらの権限を付与するには、そのユーザーにConsole運用管理者ロールを追加します。link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["既存のメンバーにアクセスロールを追加する方法を確認します"]。
+
+link:concept-iam-choose-roles.html#platform-role-examples["Consoleローカル展開を管理するためのロールを選択する方法を確認します"]。
+
+
+
+[[console-operations-role-permissions]]
+== Consoleオペレーションロールの権限
+
+Consoleオペレーション管理者とConsoleオペレーションビューアーの権限を比較して、誰がConsole > システム構成ページを設定し、誰が閲覧のみを行えるかを決定します。
+
+[cols="2,1,1"]
+|===
+| アクセス許可 | [[console-operations-admin]]Consoleオペレーション管理者 | [[console-operations-viewer]]Console操作ビューア 
+
+
+| メールとプロキシの設定を表示する | はい | はい 
+
+
+| 通知配信とプロキシ設定を構成する | はい | × 
+
+
+| Console設定アラートの表示 | はい | × 
+
+
+| Console移行アラートの表示 | はい | はい 
+
+
+| 移行設定を表示する | はい | はい 
+
+
+| 移行設定を構成する | はい | × 
+|===
