@@ -43,13 +43,13 @@ Active Directoryが利用できない場合、または組織管理者がいな�
 
 ==== 送信トラフィックをプロキシ経由でルーティングする
 
-NetApp Consoleのローカル展開からのアウトバウンドインターネットトラフィックが組織のネットワークポリシーに従うように、明示的または透過的なプロキシ サーバを設定できるようになりました。 https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["プロキシ サーバの構成について"^]
+トラフィックが組織のネットワークポリシーに従うように、NetApp Consoleのローカル展開から送信されるインターネットトラフィックに対して、明示的または透過的なプロキシ サーバを設定できるようになりました。 https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["プロキシ サーバの構成について"^]。
 
 
 
 ==== CA署名付き証明書で接続を保護する
 
-接続が組織のセキュリティポリシーに準拠するように、NetApp Consoleのローカル展開用にCA署名付きHTTPS証明書をインストールできるようになりました https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["CA署名付きHTTPS証明書について"^]。
+NetApp Consoleのローカル環境にCA署名付き証明書をインストールして、組織のセキュリティポリシーを満たすことができるようになりました。 https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["CA署名付きHTTPS証明書について"^]
 
 
 
@@ -71,15 +71,15 @@ NetApp ConsoleのローカルデプロイメントからWebhookの宛先に監�
 
 
 
-==== AutoSupportがNetAppサポートにログとアラートを送信するタイミングを変更する
+==== AutoSupportを有効にして、ログをNetAppサポートに送信する
 
-NetApp Console のローカル展開で AutoSupport の設定を確認し、ストレージ システムのログとアラートを NetApp サポートに送信するタイミングを変更できるようになりました。AutoSupport はデフォルトで有効になっています。 https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["AutoSupport構成について学ぶ"^]。
+AutoSupportが利用可能になり、デフォルトで有効になっています。オンとオフを切り替えたり、NetAppサポートにログを送信する曜日と時間を選択したりできます。また、オンデマンドでAutoSupportメッセージを送信することもできます。 https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["AutoSupport構成について学ぶ"^]
 
 
 
 ==== アップグレードする前に、ブロックされている受信ポートから接続を移動してください
 
-リリース5.1.0では、TCPポート22、443、および6443を除く、NetApp Consoleのローカル環境へのすべての受信トラフィックがブロックされます。WebインターフェイスにTCPポート9083を使用するなど、他のポートを使用する統合は、インストールまたはアップグレード後に機能しなくなるため、アップグレードする前に、ポート443のHTTPSなど、許可されたポートに変更してください。 https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["NetApp Consoleのローカル展開用ネットワークポートについて"^]。
+リリース5.1.0では、TCPポート22、443、および6443を除く、NetApp Consoleのローカル環境へのすべてのインバウンドトラフィックをブロックします。Webインターフェイス用のTCPポート9083など、他のポートを使用する統合は、インストールまたはアップグレード後に機能しなくなるため、アップグレードする前に、ポート443のHTTPSなど、許可されたポートに変更してください。必要最低限のポートのみを開放しておくことで、セキュリティ体制を大幅に強化できます https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["NetApp Consoleのローカル展開用ネットワークポートについて"^]。
 
 
 
@@ -89,9 +89,9 @@ NetApp Console のローカル展開で AutoSupport の設定を確認し、ス�
 
 
 
-==== 展開サイズを選択し、後で増やす
+==== お客様のNetApp環境の規模に基づいてデプロイを選択してください
 
-管理予定のストレージシステムの数に基づいて、NetApp Consoleローカル展開をインストールする際に、小、中、大の展開サイズを選択できるようになりました。環境の拡大に合わせてサイズを大きくすることはできますが、小さいサイズに戻すことはできません。 https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["OVAからのインストールについて"^]および https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["VMサイズを増やす方法について"^]。
+管理する予定のストレージシステムの数に基づいて、NetApp Consoleローカル展開をインストールする際に、小、中、大（プレビュー）の展開サイズを選択できるようになりました。環境の拡大に合わせてサイズを大きくすることはできますが、小さいサイズに戻すことはできません。 https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["OVAからのインストールについて"^]および https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["VMサイズを増やす方法について"^]。
 
 
 
