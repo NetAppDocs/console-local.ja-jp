@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: task-console-asst-use.html 
-keywords: console assistant, ai assistant, Console assistant, provision storage, natural language, netapp console local deployment, read-only, read-write, ask, allow, stop a task, performance, capacity 
+keywords: console assistant, ai assistant, provision storage, natural language, netapp console local deployment, read-only, read-write, ask, allow, stop a task, performance, capacity 
 summary: NetApp Consoleのローカル展開におけるストレージのガイダンス、容量やパフォーマンスに関する質問、プロビジョニング、およびサポートされている操作については、Consoleアシスタントを使用してください。 
 ---
 = NetApp Consoleローカル展開でConsoleアシスタントを使用する

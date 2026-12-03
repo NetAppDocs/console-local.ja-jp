@@ -5476,8 +5476,6 @@
   <block id="73dfafee0feefafba4f69d4583b67a5e" category="paragraph">Consoleローカル展開のアウトバウンド接続を計画するために、プロキシの種類、プロトコル、ホスティング場所がサポートされていることを確認してください。</block>
   <block id="d161c1aa38fabc3fa35ff46142dd493c" category="list-text">透過型プロキシ サーバ</block>
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">明示的なプロキシ サーバ</block>
-  <block id="8eb81fefb79eb5ed1b35cb0907801664" category="list-text">HTTPとHTTPS。</block>
-  <block id="38ee58883a35578ed7234236199aa3f9" category="list-text">プロキシ サーバは、クラウドまたはお客様のネットワーク内に配置できます。</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">プロキシ経由のアクセスを必要とするネットワークポリシーに対応するため、Consoleローカル展開の送信インターネットトラフィックを組織のプロキシ経由でルーティングします。</block>
   <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">*システム構成*ページで、*プロキシ*タイルから*編集*を選択します。</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">プロキシの種類を選択してください。明示的か透過的のどちらかを選択できます。選択したタイプによって、その後の設定手順が決まります。</block>
@@ -5488,7 +5486,6 @@
   <block id="171f8a49eb979bf28bd9fc46b3995e2e" category="list-text">サーバがベーシック認証を要求する場合は、ユーザ名とパスワードを指定してください。</block>
   <block id="80bba58d673fb4fcbcf926f928bf80c7" category="list-text">ドメインユーザーの場合は、次のように \ のASCIIコードを入力する必要があります：domain-name%92user-name</block>
   <block id="5596775e1e7017bff2ae389af56efd57" category="paragraph">例：netapp%92proxy</block>
-  <block id="d501be4ceca84059df2debf5daf16e11" category="list-text">Consoleは「@」文字を含むパスワードをサポートしていません。</block>
   <block id="d1b5f137ff63b60243155548810ffc07" category="list-text">プロキシの種類として透過プロキシを選択した場合：</block>
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">透過プロキシ サーバ用のPEM形式の証明書ファイルをアップロードします。</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">Consoleのローカル展開に使用するプロキシ サーバを更新する</block>
@@ -5761,4 +5758,7 @@
   <block id="1563111564ba1636d03aefbf14407fd3" category="inline-link-macro">必要なアウトバウンドアクセスについて</block>
   <block id="ea19dd56bce9eb6b9f22b42797d75a7a" category="list-text">Consoleのローカル環境から、AutoSupport用の<block ref="77f4cfb5ba8d095881ac19e534f696db" prefix=" " category="inline-code"></block>や<block ref="f0102735f7980e36c06db3319701ce90" prefix=" " category="inline-code"></block>など、必要なエンドポイントへのトラフィックを許可するようにプロキシを設定します。<block ref="40e01cbed8b13f0b9884bbcf51496373" category="inline-link-macro-rx"></block>。</block>
   <block id="7e8b6ee4bd8699f069faa593068c87a8" category="section-title">NetApp Consoleのローカル展開用に明示的または透過的なプロキシを設定する</block>
+  <block id="657a2bd82724972cd8bc7e77f8cfa219" category="list-text">HTTPとHTTPS</block>
+  <block id="514e1c2a83548d35757307270f26cdaa" category="list-text">クラウドまたはネットワーク内のプロキシサーバー</block>
+  <block id="dabdc981ceb3760341e6005d6472710f" category="list-text">Consoleローカル展開では、@文字を含むパスワードはサポートされていません。</block>
 </blocks>

@@ -16,7 +16,7 @@ summary: Active IQ Unified ManagerからNetApp Consoleのローカル環境に�
 [role="lead"]
 クラスター、ユーザー、ディレクトリサーバーとEメールサーバーの設定、およびパフォーマンスサービスレベルをActive IQ Unified Manager（Unified Manager）からNetApp Consoleのローカル環境に移行し、一元管理できるようにします。移行が成功したら、90日間の容量とパフォーマンスの履歴をインポートして、トレンドデータを保持します。
 
-.必須の役割
+.必要なアクセスロール
 スーパー管理者またはConsoleオペレーション管理者。link:reference-iam-console-operations-roles.html["Consoleオペレーション関連の役割について学ぶ"]。
 
 

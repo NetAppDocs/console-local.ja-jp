@@ -21,7 +21,7 @@ NetApp Console ローカル展開で AutoSupport を設定すると、ストレ�
 
 NOTE: Consoleのローカル展開では、AutoSupportが自動的に有効になります。このタスクを使用して、設定を確認したり、メッセージの送信タイミングを変更したりできます。
 
-.必須の役割
+.必要なアクセスロール
 スーパー管理者またはConsoleオペレーション管理者。link:reference-iam-console-operations-roles.html["Consoleオペレーション関連の役割について学ぶ"]。
 
 .開始する前に
