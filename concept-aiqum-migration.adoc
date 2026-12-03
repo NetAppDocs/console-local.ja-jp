@@ -23,7 +23,7 @@ Active IQ Unified Manager（Unified Manager）からNetApp Consoleのローカ�
 
 * スーパー管理者またはConsole運用管理者ロールを持つユーザーは、移行を実行できます。link:task-aiqum-migrate-console.html#before-you-begin["必要なロールを取得する方法を確認する"]。
 * Consoleローカル展開では、Unified Manager 9.13以降からの移行、およびONTAP 9.12以降を実行しているクラスタの移行がサポートされています。
-* Unified Managerのシステム数は、Consoleローカル展開サイズの上限を下回っている必要があります。link:task-console-local-increase-vm-size.html["デプロイメントのサイズについて"]。
+* Consoleローカル展開にすでに存在するシステムと、移行するシステムの合計は、展開サイズの制限を下回っている必要があります：Smallの場合は10未満、Mediumの場合は40未満、Large（プレビュー）の場合は80未満link:task-console-local-increase-vm-size.html["デプロイメントのサイズについて"]。
 
 
 
