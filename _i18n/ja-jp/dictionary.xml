@@ -718,7 +718,6 @@
   <block id="4f9d5100edf765a8f2ae1c53a1a257cc" category="paragraph">AI支援による管理機能により、ユーザーは平易な言葉でリクエストを記述でき、Console のローカル展開でお客様のストレージポリシーが適用されます。</block>
   <block id="60fbe3f23efb906d26a4c4bbd9ca4833" category="paragraph">コンソールローカル展開では、LLMリクエストは設定したエンドポイントにのみ送信されます。</block>
   <block id="cab4ccf93d529848163ed08f0ada7f06" category="section-title">AIを活用したストレージ管理でできること</block>
-  <block id="39602a23041c5f7b663f3da5d0e00558" category="list-text">*検索とガイダンス* ストレージ環境またはONTAP管理について質問できます。NetApp Console のローカルデプロイメントは、ドキュメントと現在のフリートの状態から状況に応じた回答を返します。</block>
   <block id="5f7253fc639860a02e10fa7f2828ed5c" category="section-title">Console アシスタントの読み取り専用または読み取り / 書き込みアクセスを選択する</block>
   <block id="bbe76109c7fbe5aecb4f4a81f82d5417" category="paragraph">ユーザーは、望む結果に基づいてアシスタントのアクセスモードを選択します：</block>
   <block id="16b0540580ea8308b554fe60b549af3f" category="section-title">コンソールアシスタントのアクションを制御するものを理解する</block>
@@ -2018,14 +2017,12 @@
   <block id="a3013708d2cf8c341a84dca962344504" category="list-text">メールサーバーの新しい接続情報を入力してください。</block>
   <block id="21023e438743ec26a85fc29888772fe0" category="list-text">テストが成功したら、*保存*を選択して新しい設定を保存します。</block>
   <block id="6a254a34bb4844c3f68630aa0250b116" category="section-title">ウェブフックを設定する</block>
-  <block id="f19efafccb40e70e49d027a90324485e" category="paragraph">コンソールのローカルデプロイメントから他のツールやサービスに通知を送信するように、Webhookを設定します。複数のWebhookを設定でき、それぞれ異なるエンドポイントを指すように設定できます。例えば、SIEMと、オンコールページングサービス用などです。</block>
   <block id="40654a9753bb71b1c30d40fe1fcb0377" category="paragraph">Webhookを作成すると、ストレージ管理者ロールを持つユーザーは、それを特定のアラートルールに割り当てることができます。例えば、重要なアラートはメールで送信しつつ、すべてのアラートをWebhook経由でサードパーティの監視ツールに送信するといったことが可能です。</block>
   <block id="c76ed5bb2c235cb306a09b26dd9c4d3b" category="paragraph">コンソールのローカル展開がネットワーク経由で受信アプリケーションに到達できることを確認し、エンドポイントURL、HTTPメソッド、およびそのアプリケーションが必要とする認証情報や証明書の詳細情報を収集します。</block>
   <block id="932e8d77de28ff9bd7d0da9a495ef9af" category="list-text">「Webhook integration」セクションで、「Configure」を選択します。</block>
   <block id="4a36456d1fa99ad38c72dfb91c86863b" category="list-text">ウェブフックに必要な詳細情報を入力してください：</block>
   <block id="b4daad23334b6e013506d0fa4d94c56c" category="list-text">ウェブフックを表す分かりやすい名前。</block>
   <block id="d426db0290c87b64679b95c913ab1863" category="list-text">受信側アプリケーションから提供されるエンドポイントURL。</block>
-  <block id="3ded167f4ad4afb85c6ace5862e27ba0" category="list-text">HTTPメソッド</block>
   <block id="7334ecec9262f1c23cd2e7579113f118" category="list-text">オプション：PEM形式の自己署名証明書。</block>
   <block id="a01e9c972911d8de846a4bd2d462a4cd" category="list-text">必要なヘッダーまたはシークレット（認証クレデンシャル）。</block>
   <block id="5897fc546789fbb4cfe11b945ac46027" category="list-text">ウェブフックを送信する際に使用するフォーマット。JSONとOTEL（OpenTelemetry）がサポートされています。</block>
@@ -2160,9 +2157,7 @@
   <block id="f2b5e92952531dba522ce88cb4c16dae" category="inline-link-macro">NetApp Consoleのリソース階層について学ぶ</block>
   <block id="72551437f64d2aa4e99e202dbc428cc4" category="paragraph">NetApp Consoleのローカル展開では、組織を作成する際にデフォルトのフリートが1つ作成されます。フリートを追加して、フォルダでグループ化することができます。<block ref="3ff8a71797cdccee53e5a806a28529f8" category="inline-link-macro-rx"></block>。</block>
   <block id="5a439f074f070478120794cc08a51e55" category="section-title">フォルダーとフリートを使用してリソースを整理する</block>
-  <block id="a3f16600f154c19d4296cbdd7587b7c9" category="paragraph">フォルダーとフリートは、組織の構造をチームの実際の働き方に合わせて構築するために使用する2つの構成要素です。例えば、地域ごとに1つのフォルダを作成し、それぞれのフォルダ内に本番環境用と開発環境用のフリートを配置するといった具合です。</block>
   <block id="efad463356d7f14d553d60fd708a8349" category="list-text">フォルダは関連するフリートをグループ化し、委任された管理とロールの継承をサポートします。</block>
-  <block id="6eb888aa40831b7f3eba2e94053e986b" category="list-text">フリートとは、管理のためにリソースを関連付け、ユーザーに運用アクセス権を付与する方法です。</block>
   <block id="04a7fb9ca5964ac56041f7a8bd9dca8a" category="paragraph">先にフォルダやフリートを作成し、後からリソースやメンバーのアクセス権を追加することができます。これにより、Console のローカルデプロイメントでユーザーやリソースを追加する前に、リソース階層を計画することができます。構造が既に定義されている場合は、フリートを作成する際にリソースを追加し、アクセス権を割り当てることができます。フリートはいつでも更新できます。</block>
   <block id="4764a4374085287149fa09996d3405ef" category="paragraph">例えば、本番環境用のクラスターを本番環境用のフリートに、テスト環境用のクラスターをテスト環境用のフリートに配置し、各チームには自チームが所有するフリートへのアクセス権のみを付与します。</block>
   <block id="0967fd6f556c050ca5171b737952fec6" category="paragraph">フォルダを使用すると、ビジネスユニット、地域、チームなどのビジネス構造ごとにフリートを整理できます。フォルダをネストして、組織を反映させることができます。</block>
@@ -2741,7 +2736,6 @@
   <block id="a0f815fa331e417e035c94057c02da63" category="paragraph"><block ref="9cb01a50e3be9e51b4836d3b61b3a330" category="inline-link-macro-rx"></block>。</block>
   <block id="12818197bdccc6b71577f79083f87ab9" category="summary">NetApp Console のローカル展開が LLM プロバイダーと統合して、AI を活用したストレージ管理、分析、および運用をサポートする方法について説明します。</block>
   <block id="86bd9186f70e386755999e81499ded00" category="paragraph">LLM統合を有効にすると、Console ローカル展開はConsole アシスタントを通じて以下の機能を提供します。</block>
-  <block id="3bbe97361de9c8c53c88bf2d9e8c64a0" category="list-text">*メトリクスと分析* 現在のフリートの状態におけるストレージ容量、パフォーマンス、およびその他のサポートされているメトリクスについて質問できます。この機能は読み取り専用です。</block>
   <block id="59772d058082216c0ad36e64556c225e" category="list-text">アシスタントは、フリート、システム、ストレージリソースにアクセスする際に、サインインしているユーザーのスコープを使用します。</block>
   <block id="70215a79da775b85263f210fed046e9d" category="paragraph"><block ref="1a3a7e8df14b08dab1953f3a058a454f" category="inline-link-macro-rx"></block>。</block>
   <block id="d49c8ce9358d0437778308c33e11e8d7" category="inline-link-macro">LLMを接続してNetApp Consoleアシスタントを有効にする</block>
@@ -3406,8 +3400,6 @@
   <block id="909d356557908e2c8f708bb76de96e41" category="list-text">*システム検出とプロビジョニング*：オプションの手順として、新しく検出されたシステム、または新しく作成されたボリュームやLUNにラベルを適用します。</block>
   <block id="e38454bfda63b6f7b05e53bcce665f36" category="paragraph">UIまたはLabels APIを使用して、Consoleローカルデプロイにラベルを適用します。Consoleローカルデプロイでは、ONTAP、Unified Manager、またはその他のソースシステムにラベルを書き戻しません。</block>
   <block id="81120de5e40ba65f49e35331b6d424f4" category="paragraph">ユーザーがストレージのガイダンス、分析、プロビジョニング、およびサポートされている操作について平易な言葉で問い合わせることができるように、大規模言語モデル（LLM）をNetApp Consoleのローカル展開に接続するかどうかを決定します。</block>
-  <block id="9372627ad8fe06b1916eed4ddbafae8d" category="list-text">*ストレージプロビジョニング* ワークロード要件を平易な言葉で説明してください。Consoleローカルデプロイメントでは、ストレージクラスからプランを選択することを推奨しています。ボリュームを作成する前に内容を確認するか、変更を実行するかを選択できます。</block>
-  <block id="f1410d5be155487928ee6c53e16ac962" category="list-text">*ONTAP管理* 登録済みのONTAPシステムに対してサポートされている管理操作を表示または実行するようアシスタントに依頼します。</block>
   <block id="5c2e7ec1ecbc4f206cf0336a4e130d84" category="list-text">インフラストラクチャの変更を行わずにガイダンスや調査を行うための*読み取り専用*モード。</block>
   <block id="454a8a92e450222f2f3364a26713ea31" category="list-text">アシスタントがストレージを変更できる必要がある場合は、*読み書き*モードを使用します。承認は、各機能の自律性レベルによって異なります。</block>
   <block id="a72896bdfe6f7f96d7f9e592e7bf3711" category="list-text">各機能の自律性レベルは、ストレージの変更前にアシスタントが承認を求めるかどうかを制御します。*ストレージの管理*が*許可*に設定されている場合、承認なしで書き込みが実行されます。<block ref="d321112095cc37984a9997960fd99653" category="inline-link-macro-rx"></block>。</block>
@@ -3949,7 +3941,6 @@
   <block id="f35421bce8bee080cb9c57ed22aee736" category="cell">ドライブ ファームウェア未検証</block>
   <block id="0a84ce5d9606239c1aacc9202a48afa2" category="cell">ダウンリビジョンのドライブ ファームウェアが検出されました</block>
   <block id="893ed59e5d8956c3ec0459685bd6cacc" category="cell">ドライブ フラッシュ テクノロジはサポートされていません</block>
-  <block id="35a0674b82c72d6756fb4d2b1a588012" category="cell">ドライブのフラッシュ テクノロジは、このシステムではサポートされていません。例えば、QLCドライブをサポートしていないシステムにNVMe QLCドライブを搭載したり、QLCドライブを必要とするシステムに非QLCドライブを搭載したりする場合などが挙げられます。</block>
   <block id="cbebf3c6a2766c5866dc94a35be0215f" category="cell">エミュレーションドライブの互換性のないアライメント</block>
   <block id="b6dacb46c025b4bbeb800c434af4eb32" category="cell">エミュレーションドライブのアライメントに互換性がありません</block>
   <block id="b0b4eb82c15deb0f80dc334ed20e5e01" category="cell">無効な構成による互換性のないドライブ</block>
@@ -5525,7 +5516,6 @@
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">透過プロキシ サーバ用のPEM形式の証明書ファイルをアップロードします。</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">Consoleのローカル展開に使用するプロキシ サーバを更新する</block>
   <block id="1ba0131e464bb2a4506d68c5c4ca9a79" category="paragraph">プロキシ設定が変更された場合は、ネットワークに合わせて設定を更新することで、Consoleローカル展開のインターネットアクセスとAutoSupportの配信を維持します。</block>
-  <block id="39600ee3e8771cf6e9261a687fc21875" category="paragraph">ネットワークのプロキシ構成が変更されると、Consoleローカル展開はインターネットへのアクセスを失い、AutoSupportメッセージの送信に失敗する可能性があります。たとえば、プロキシ サーバのパスワードが変更されたり、証明書が更新されたりした場合などです。</block>
   <block id="4c77e98918d6d304ad23355ad01f917e" category="list-text">必要に応じて、プロキシの種類、サーバアドレス、ポート、または認証情報を更新してください。</block>
   <block id="75b01958c6e05268ce4d2df4330a0a23" category="list-text">変更を適用するには、*保存*を選択してください。</block>
   <block id="ac805856cd521af8945374201df6d649" category="summary">ソフトウェアのインストール、組織の作成、統合の設定、データサービスの設定を行って、NetApp Consoleのローカル展開をセットアップします。</block>
@@ -5746,4 +5736,14 @@
   <block id="d25e6dc50b048f62be088974e11243f9" category="paragraph">*構成*を選択し、次に*証明書*を選択します。</block>
   <block id="e4326c3e64913f4f36fe0d1538b16ba8" category="list-text">「戻る」を選択してConsoleローカル展開に戻ります。</block>
   <block id="7175d90d7985689e77d4f73a280995fc" category="list-text">右側のパネルで、警告内の「証明書を更新する」リンクを選択するか、メニュー（⋮）を開いて「証明書を更新する」を選択します。次に「更新」を選択します。</block>
+  <block id="ac70a9f59d1a8b838806087d4e8d6482" category="list-text">*ストレージプロビジョニング*：ワークロード要件を平易な言葉で説明してください。Consoleローカルデプロイメントでは、ストレージクラスからプランを推奨します。ボリュームを作成する前に内容を確認するか、変更を実行するかを選択できます。</block>
+  <block id="4430d4354233b6a0034044169614a703" category="list-text">*指標と分析*：現在のフリート状態のストレージ容量、パフォーマンス、その他のサポートされている指標に関する質問を行います。この機能は読み取り専用です。</block>
+  <block id="80906c93581d0363088c3b042a12752c" category="list-text">*ONTAP管理*：登録済みのONTAPシステムでサポートされている管理操作を表示または実行するようにアシスタントに依頼します。</block>
+  <block id="c718aaf4c1f079efa16b2fbfc7777649" category="list-text">*検索とガイダンス*：ストレージ環境やONTAPの管理について質問します。Consoleのローカル展開では、ドキュメントと現在のフリートの状態から、コンテキストに応じた回答が返されます。</block>
+  <block id="056612d0b462e450540d0123497fc361" category="cell">ドライブのフラッシュ テクノロジは、このシステムではサポートされていません。たとえば、このアラートは、QLCドライブをサポートしていないシステムにNVMe QLCドライブが搭載されている場合、またはQLCドライブを必要とするシステムに非QLCドライブが搭載されている場合に表示されます。</block>
+  <block id="7d2048ffdcc084cead185a017c7179cb" category="paragraph">Consoleのローカル環境から他のツールやサービスに通知を送信するためのWebhookを設定します。複数のWebhookを設定し、それぞれ異なるエンドポイントを指定できます。たとえば、1つをSIEM用に設定し、もう1つをオンコールのページングサービス用に設定できます。</block>
+  <block id="3433dba6c9bf90e2dbe99f5e93b297ca" category="list-text">使用するHTTPメソッド。</block>
+  <block id="a67c625a6ba36da509abece1a3601fdf" category="paragraph">フォルダとフリートは、組織をチームの実際の業務形態に合わせた構造にするために使用する2つの構成要素です。たとえば、地域ごとに1つのフォルダを作成し、それぞれのフォルダ内に本番フリートと開発フリートを配置することができます。</block>
+  <block id="60d43aa158bff85c7f4217d4fe3dc180" category="list-text">フリートとは、管理のためにリソースを関連付け、ユーザーに運用アクセス権を付与する場所です。</block>
+  <block id="5682789bb8b99646ba9acb22bdc72370" category="paragraph">ネットワークのプロキシ構成が変更されると、Consoleローカル展開がインターネットへのアクセスを失い、AutoSupportメッセージの送信に失敗する可能性があります。たとえば、プロキシ サーバのパスワードが変更されたり、証明書が更新されたりする場合があります。</block>
 </blocks>
