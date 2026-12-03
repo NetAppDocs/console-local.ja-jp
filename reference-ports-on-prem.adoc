@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: reference-ports-on-prem.html 
-keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, outbound domains, allow domains, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
-summary: NetApp Consoleのローカル展開で許可またはブロックされる受信ポート、およびNTP、認証情報、AutoSupportに必要な送信ポート、ドメイン、URL。 
+keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, endpoints, outbound domains, allow domains, mysupport.netapp.com, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
+summary: NetApp Consoleのローカル環境への導入で許可またはブロックされるインバウンドポート、およびNTP、認証情報、AutoSupportに必要となるアウトバウンドポートとエンドポイント。 
 ---
 = NetApp Consoleローカル展開のネットワーク要件
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: NetApp Consoleのローカル展開で許可またはブロックされ
 
 
 [role="lead"]
-インストールまたはアップグレードの前にネットワーク アクセスを構成できるように、NetApp Consoleのローカル展開で許可またはブロックされるインバウンドポートと、必要となるアウトバウンドアクセスを確認してください。
+インストールまたはアップグレードの前にネットワーク アクセスを設定できるように、NetApp Consoleのローカル展開で許可またはブロックされる受信ポートと、必要となる送信ポートおよびエンドポイントを確認してください。
 
 
 
@@ -66,23 +66,36 @@ Consoleローカル展開では、以下のポートを含む、その他のす�
 
 
 
-[[required-outbound-ntp-port-for-netapp-console-local-deployment]]
+[[required-outbound-access-for-netapp-console-local-deployment]]
+[[required-outbound-access]]
+== NetApp Consoleのローカル展開に必要なアウトバウンドアクセス
+
+これらのテーブルの送信ポートを開き、Consoleローカル導入VMが、リストされているエンドポイントにアクセスできることを確認してください。Consoleローカル導入用にプロキシ サーバを設定する場合は、プロキシ上のエンドポイントも許可してください。
+
+
+
+[[time-synchronization]]
 [[required-outbound-ntp-port]]
-== NetApp Consoleのローカル展開に必要なアウトバウンドNTPポート
+=== 時刻同期
 
-時刻同期を行うため、Consoleローカル展開VMがUDPポート123経由でネットワークタイムプロトコル（NTP）サーバにアクセスできるようにします。
+[cols="30,10,15,45"]
+|===
+| デスティネーション | ポート | Protocol | 必要でした 
 
 
+| お客様のNTPサーバ | 123 | UDP | 時刻を同期する 
+|===
 
-[[required-outbound-domains-for-aws-and-azure-credentials-in-netapp-console-local-deployment]]
+
+[[aws-and-azure-credentials]]
 [[required-outbound-domains-for-cloud-credentials]]
-== NetApp Consoleのローカル展開におけるAWSおよびAzureの認証情報に必要なアウトバウンドドメイン
+=== AWSおよびAzureの認証情報
 
-AWSまたはAzureの認証情報を追加できるように、Consoleローカル展開VMからの以下の送信接続を許可します。Consoleローカル展開用にプロキシ サーバを設定する場合は、プロキシ上のドメインも許可してください。これらの送信ルールは、Consoleローカル展開で許可される受信ポートとは異なります。
+AWSまたはAzureの認証情報を追加できるように、ConsoleのローカルデプロイメントVMがこれらのエンドポイントにアクセスできるようにします。
 
 [cols="30,8,12,20,30"]
 |===
-| ドメイン | ポート | Protocol | 必要でした | 使用目的 
+| エンドポイント | ポート | Protocol | 必要でした | 使用目的 
 
 
 | `sts.us-east-1.amazonaws.com` | 443 | TCP（HTTPS） | AWS認証情報を追加する | アクセスキーを確認し、そのAWSアカウントIDを読み取る 
@@ -95,8 +108,19 @@ AWSまたはAzureの認証情報を追加できるように、Consoleローカ�
 |===
 
 
-[[required-outbound-url-for-autosupport-in-netapp-console-local-deployment]]
-[[required-outbound-url-for-autosupport]]
-== NetApp Console ローカル展開における AutoSupport に必要なアウトバウンド URL
+[[autosupport-endpoints]]
+[[required-outbound-endpoints-for-autosupport]]
+=== AutoSupportエンドポイント
 
-AutoSupportメッセージがNetAppサポートに届くように、ConsoleローカルデプロイメントVMがHTTPS（TCP 443）経由で `https://support.netapp.com/put/AsupPut`にアクセスできるようにします。Consoleローカルデプロイメント用にプロキシ サーバを設定する場合は、プロキシ上でもURLを許可してください。
+[[required-outbound-url-for-autosupport]]ConsoleのローカルデプロイメントVMがこれらのエンドポイントに到達できるようにして、AutoSupportメッセージがNetAppサポートに届くようにします。
+
+[cols="45,10,15,30"]
+|===
+| エンドポイント | ポート | Protocol | 必要でした 
+
+
+| `https://support.netapp.com` | 443 | TCP（HTTPS） | AutoSupportメッセージを送信する 
+
+
+| `https://mysupport.netapp.com` | 443 | TCP（HTTPS） | AutoSupportメッセージを送信する 
+|===

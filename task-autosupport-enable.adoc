@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-autosupport-enable.html 
-keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment 
-summary: AutoSupportをNetApp Consoleのローカル環境で設定して、ストレージシステムのログとアラートをNetAppサポートに送信し、メッセージのスケジュールを変更します。 
+keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment, proxy, endpoints 
+summary: AutoSupportをNetApp Consoleのローカル環境で設定して、ストレージシステムのログとアラートをNetAppサポートに送信し、メッセージスケジュールを変更し、プロキシ サーバ上を含め、AutoSupportが必要とするエンドポイントを許可します。 
 ---
 = AutoSupportを設定する
 :hardbreaks:
@@ -25,7 +25,7 @@ NOTE: Consoleのローカル展開では、AutoSupportが自動的に有効に�
 スーパー管理者またはConsoleオペレーション管理者。link:reference-iam-console-operations-roles.html["Consoleオペレーション関連の役割について学ぶ"]。
 
 .開始する前に
-* ConsoleローカルデプロイメントVMがHTTPS（TCP 443）経由で `https://support.netapp.com/put/AsupPut`にアクセスできるようにします。link:reference-ports-on-prem.html#required-outbound-url-for-autosupport["AutoSupportに必要なアウトバウンドURLについて確認する"]。
+* ConsoleローカルデプロイメントVMがHTTPS（TCP 443）経由で `https://support.netapp.com`および `https://mysupport.netapp.com`にアクセスできるようにします。link:reference-ports-on-prem.html#required-outbound-endpoints-for-autosupport["AutoSupportに必要な送信エンドポイントについて確認する"]。
 
 
 .手順

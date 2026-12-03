@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-proxy-configure.html 
-keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate 
-summary: NetApp Consoleのローカル展開用に明示的または透過的なプロキシ サーバを構成して、インターネットへの送信トラフィックをプロキシ経由でルーティングします。 
+keywords: proxy, proxy server, internet, HTTP, HTTPS, console local, local deployment, transparent proxy, explicit proxy, proxy certificate, AutoSupport, endpoints 
+summary: NetApp Consoleのローカル展開用に明示的または透過的なプロキシ サーバを構成して、AutoSupportを含む発信インターネットトラフィックをプロキシ経由でルーティングします。 
 ---
 = プロキシ サーバを使用するようにNetApp Consoleローカル展開を設定する
 :hardbreaks:
@@ -19,6 +19,10 @@ summary: NetApp Consoleのローカル展開用に明示的または透過的な
 .必要なアクセスロール
 スーパー管理者、組織管理者、またはConsoleオペレーション管理者。link:reference-iam-console-operations-roles.html["Consoleオペレーション関連の役割について学ぶ"]。
 
+.開始する前に
+* Consoleのローカル環境から、AutoSupport用の `https://support.netapp.com`や `https://mysupport.netapp.com`など、必要なエンドポイントへのトラフィックを許可するようにプロキシを設定します。link:reference-ports-on-prem.html#required-outbound-access["必要なアウトバウンドアクセスについて"]。
+
+
 
 
 [[supported-proxy-configurations]]
@@ -34,8 +38,8 @@ Consoleローカル展開のアウトバウンド接続を計画するために�
 
 
 
-[[enable-an-explicit-proxy-for-netapp-console-local-deployment]]
-== NetApp Consoleローカル展開用の明示的なプロキシを有効にする
+[[configure-an-explicit-or-transparent-proxy-for-netapp-console-local-deployment]]
+== NetApp Consoleのローカル展開用に明示的または透過的なプロキシを設定する
 
 プロキシ経由のアクセスを必要とするネットワークポリシーに対応するため、Consoleローカル展開の送信インターネットトラフィックを組織のプロキシ経由でルーティングします。
 
