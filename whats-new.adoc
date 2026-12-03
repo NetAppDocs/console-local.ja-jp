@@ -207,7 +207,7 @@ NetApp Consoleローカル展開のホームページから直接修復可能な
 
 ==== ONTAPアップグレードの計画と監視
 
-Upgradesダッシュボードから、フリート全体のアップグレードの準備状況、CVEの露出、ONTAPバージョンの分布を確認し、自動化された事前チェックと事後チェックを使用して単一システムのアップグレードを計画できるようになりました。進行中のアップグレードを追跡し、フリート全体のアップグレード履歴を確認します。ONTAPのアップグレードは、NetApp Consoleのローカル環境への導入 https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["ONTAP アップグレードについて学ぶ"^]および https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["アップグレードの監視について"^]におけるテクノロジプレビューです。
+アップグレードダッシュボードから、フリート全体のアップグレードの準備状況、CVEの露出、ONTAPバージョンの分布を表示し、自動化された事前チェックと事後チェックを使用して、最大10台のシステムのアップグレードを並行して計画できるようになりました。進行中のアップグレードを追跡し、フリート全体のアップグレード履歴を確認できます。ONTAPのアップグレードは、NetApp Consoleのローカル環境への導入におけるテクノロジプレビューです。 https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["ONTAP アップグレードについて学ぶ"^]および https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["アップグレードの監視について"^]。
 
 
 

@@ -54,7 +54,7 @@ NOTE: OVAをデプロイした際に、メンテナンスパスワードを設�
 メンテナンス コンソールが新しいリリースを検証して適用できるように、アップグレードISOをダウンロードします。
 
 .手順
-. Consoleのローカル展開ISOを https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab["NetAppサポート サイト"^]からダウンロードします。
+. Consoleのローカル展開ISOを https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab["NetAppサポート サイト"^]からダウンロードします。
 
 
 

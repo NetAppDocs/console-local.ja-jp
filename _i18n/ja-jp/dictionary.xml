@@ -2992,7 +2992,6 @@
   <block id="d0fdead67c69c49018071a1c7b045824" category="section-title">ONTAPアップグレードの計画と監視</block>
   <block id="d5e67ad9e9a84a282caee216233369b4" category="inline-link">ONTAP アップグレードについて学ぶ</block>
   <block id="d80a9faa1edf559bb1b35fe4ab380f45" category="inline-link">アップグレードの監視について</block>
-  <block id="8cf17fdbe26306c194bceceec3b4c792" category="paragraph">Upgradesダッシュボードから、フリート全体のアップグレードの準備状況、CVEの露出、ONTAPバージョンの分布を確認し、自動化された事前チェックと事後チェックを使用して単一システムのアップグレードを計画できるようになりました。進行中のアップグレードを追跡し、フリート全体のアップグレード履歴を確認します。ONTAPのアップグレードは、NetApp Consoleのローカル環境への導入<block ref="186a78527b5ea0803f5e5c4bf8a2b907" category="inline-link-rx"></block>および<block ref="fc5a0ca62465b9bc7edfa1cd129293e1" category="inline-link-rx"></block>におけるテクノロジプレビューです。</block>
   <block id="9fe37e8d0c7d3658ae6e1361a91ef2a3" category="section-title">MetroClusterフリート関係の監視</block>
   <block id="df30499d29b03188ec06821a828b9a00" category="inline-link">MetroClusterフリートサポートについて</block>
   <block id="5463caf252f8a1e28e267008e8ec5f2f" category="paragraph">他の保護関係と同じフリートビューで、ONTAP MetroClusterの保護関係とその健常性を追跡できるようになりました。<block ref="91525d35bf40f2c8b01170b1f3a3c0e5" category="inline-link-rx"></block></block>
@@ -5434,19 +5433,12 @@
   <block id="858ae5240721936b274b59d3ce9daf6c" category="list-text">システムの*現在のバージョン*、*アップグレード準備状況*、*脆弱性*、*最終アップグレード*の概要を確認してください。</block>
   <block id="4b2d6ed2ac399b87a4b45d3889b9deb6" category="list-text">詳細については、*アップグレード準備状況*、*脆弱性*、または*アップグレード履歴*タブを選択してください。</block>
   <block id="884ce3a72bff1b2622b2066945e25dd4" category="list-text">必要に応じて、*事前チェックを実行*を選択すると、アップグレードを計画せずにシステムのアップグレード準備状況を検証できます。</block>
-  <block id="a221de3db30b254d9b9334654f0ea672" category="section-title">単一システムのアップグレード</block>
-  <block id="1c80a731e814f341914c3bd673db0a16" category="paragraph">準備状況タブから、単一システムを直接アップグレードできます。</block>
-  <block id="31e2d0ac4fe1406bfad2aa2174bd786b" category="list-text">アップグレードするシステムについて、使用する*ターゲットバージョン*を選択してください。推奨バージョンがデフォルトで選択されています。</block>
   <block id="9f1553ee32bbe70c36791eb5095bac5e" category="admonition">「メリットを表示」を選択すると、対象バージョンのオプションをより詳細に比較できます。このパネルには、各バージョンの主な特長の概要と、各バージョンで解決されるリスクを示す「脆弱性の影響」タブ、さらにバージョンを選択して同じパネルから計画を開始できる「アップグレードの計画」ボタンが表示されます。</block>
-  <block id="98fc89803a341c5d372a67f2869ea1ae" category="list-text">システムのチェックボックスを選択します。</block>
   <block id="07c9c2a5ebf3d699e8ca2c2c10e71d6c" category="list-text">「プランのアップグレード」を選択します。</block>
-  <block id="145c18ba9dffe6e40eca565347b1ef00" category="list-text">Consoleローカルデプロイメントでは、選択したターゲットバージョンに対して事前チェック検証が実行され、結果を表示するパネルが開きます。</block>
   <block id="3642a43bb9f1618d526f988a04d02451" category="list-text">問題が見つからない場合は、*アップグレード*を選択します。</block>
-  <block id="c7ba4028e2c62dc9f46f9dddf369e383" category="list-text">警告が見つかった場合は、各警告とその影響を受けるノードおよび影響範囲を確認し、続行するには*警告付きでアップグレード*を選択するか、キャンセルして先に警告を解決するには*閉じる*を選択してください。</block>
   <block id="d59048f21fd887ad520398ce677be586" category="inline-xref">詳細情報</block>
   <block id="a29827eeb85782ed6eb44b5ff8ee3317" category="admonition">ブロックされたシステムはアップグレード対象として選択できないため、この段階の事前チェック検証では警告のみが表示され、阻害要因は表示されません。システムが選択可能になる前に、システムの阻害要因を解消してください。<block ref="08e00ed36a9b40d33b597000a3b742f2" category="inline-xref-macro-rx"></block>。</block>
   <block id="9a0b0a7088664162477827971fd5808b" category="list-text">*画像のアップロード*ページで、必要に応じてデフォルトの*アップグレード名*を編集します。</block>
-  <block id="d4cbde80f4fc072a9a10925a9299c2e5" category="list-text">*ONTAP images*で、システムのターゲットバージョン用のセルフホスト型イメージURLを指定します。イメージソースで認証が必要な場合は、*Image source authentication*を有効にして認証情報を指定します。</block>
   <block id="675d1b48f60f024789fcc2219368dd0b" category="inline-xref">進行中のアップグレードを監視する方法を確認する</block>
   <block id="67900f05db45842b135c68bfb327e461" category="paragraph">アップグレードの進行状況を確認するには、「アップグレード進行中」タブに移動してください。<block ref="f7d39419fb1a1d3c780c62bb0abcc851" category="inline-xref-macro-rx"></block>。</block>
   <block id="f952107794aa99ec5c3e3b65a59ba713" category="section-title">進行中のアップグレードを監視します</block>
@@ -5617,7 +5609,6 @@
   <block id="2335d92c3d588941dab48885ebdbfb73" category="list-text">リリース5.1.0へのアップグレード後にActive IQ Unified Manager（Unified Manager）からの移行を計画している場合は、すでに組織管理者ロールを持っているユーザにConsole運用管理者ロールを追加するように計画してください。<block ref="20804f5b214ac369d61cb792a50cf77c" category="inline-link-macro-rx"></block>。</block>
   <block id="905fd507583638d318a9b9993c6af714" category="section-title">NetApp Consoleローカル展開アップグレードISOをダウンロードします</block>
   <block id="43dc64ee99b5aeeb4f9367daa3d15081" category="paragraph">メンテナンス コンソールが新しいリリースを検証して適用できるように、アップグレードISOをダウンロードします。</block>
-  <block id="c34d391a30c8ab75d741d448d18b5ac9" category="list-text">Consoleのローカル展開ISOを<block ref="99637e01fa8caa34a544049093cac68c" category="inline-link-rx"></block>からダウンロードします。</block>
   <block id="f7d5150066f0d06d7aed85882ec45b2e" category="section-title">アップグレードする前に、VMのサイズを確認し、ディスクを追加してください</block>
   <block id="538788666158d0839dc05b1edc3159c7" category="paragraph">VMのサイズを確認し、プロビジョナーディスクを増やし、新しいディスクを追加して、アップグレードが停止しないようにしてください。</block>
   <block id="ccf7632f2cbb6e659b4593260da693d3" category="list-text">VMに少なくとも16個の予約済みvCPUと64GBの予約済みメモリ（中規模デプロイメントサイズ）が割り当てられていることを確認してください。そうでない場合は、<block ref="f40cc4d6cd582a950fa37ad69ed04b42" category="inline-link-macro-rx"></block>。</block>
@@ -5746,4 +5737,17 @@
   <block id="a67c625a6ba36da509abece1a3601fdf" category="paragraph">フォルダとフリートは、組織をチームの実際の業務形態に合わせた構造にするために使用する2つの構成要素です。たとえば、地域ごとに1つのフォルダを作成し、それぞれのフォルダ内に本番フリートと開発フリートを配置することができます。</block>
   <block id="60d43aa158bff85c7f4217d4fe3dc180" category="list-text">フリートとは、管理のためにリソースを関連付け、ユーザーに運用アクセス権を付与する場所です。</block>
   <block id="5682789bb8b99646ba9acb22bdc72370" category="paragraph">ネットワークのプロキシ構成が変更されると、Consoleローカル展開がインターネットへのアクセスを失い、AutoSupportメッセージの送信に失敗する可能性があります。たとえば、プロキシ サーバのパスワードが変更されたり、証明書が更新されたりする場合があります。</block>
+  <block id="641a4ed716b904adb95f69a9d9ad07b7" category="paragraph">アップグレードダッシュボードから、フリート全体のアップグレードの準備状況、CVEの露出、ONTAPバージョンの分布を表示し、自動化された事前チェックと事後チェックを使用して、最大10台のシステムのアップグレードを並行して計画できるようになりました。進行中のアップグレードを追跡し、フリート全体のアップグレード履歴を確認できます。ONTAPのアップグレードは、NetApp Consoleのローカル環境への導入におけるテクノロジプレビューです。<block ref="186a78527b5ea0803f5e5c4bf8a2b907" category="inline-link-rx"></block>および<block ref="fc5a0ca62465b9bc7edfa1cd129293e1" category="inline-link-rx"></block>。</block>
+  <block id="a747bb25ec4a759752606c1ca64a6be5" category="list-text">一度に1つまたは複数のシステムをアップグレードできます。最大10個のシステムを並行してアップグレードできます。</block>
+  <block id="6488e0b923f1aa2dc602c9f764036386" category="section-title">1つ以上のシステムをアップグレードする</block>
+  <block id="8d6b5ef07f8e5c01d72aa86f73e28845" category="paragraph">準備状況タブから、1つまたは複数のシステムを直接アップグレードします。最大10個のシステムアップグレードを並行して実行できます。</block>
+  <block id="8131af8a0dccb5e7839b5c7aeb8e4031" category="list-text">アップグレードするシステムごとに、使用する*ターゲットバージョン*を選択してください。推奨バージョンがデフォルトで選択されています。</block>
+  <block id="da38d0646d94534c47cd9edf3a585494" category="list-text">アップグレードしたいシステムごとにチェックボックスを選択してください。</block>
+  <block id="d8f2e319e1d052251fda57ee7e81aaf4" category="list-text">Consoleローカル展開では、選択されたシステムに対して事前チェック検証が実行され、結果を表示するパネルが開きます。</block>
+  <block id="5b432bea406e40881962694a592ec435" category="list-text">警告が見つかった場合は、各警告、そのシステム、影響を受けるノード、および影響範囲を確認し、続行するには *警告付きでアップグレード* を選択するか、キャンセルして先に警告を解決するには *閉じる* を選択します。</block>
+  <block id="8781aa72a567041e911314fea85fd9a3" category="admonition">アップグレード前に、レプリケーション、SnapMirror、およびアプリケーションの依存関係を確認する必要があります。</block>
+  <block id="11a3ba8154115d89da9c5bd01b23a2ea" category="list-text">*ONTAP images* で、各システムのセルフホスト型ONTAPイメージURLを指定します。URLは.tgzファイルである必要があります。イメージソースに認証が必要な場合は、*Image source authentication* を有効にして認証情報を指定してください。</block>
+  <block id="7c65263c8c9d9d8b3008a370b9de90c6" category="admonition">アップグレード中に、同じ名前の既存のイメージは上書きされます。複数のシステムをアップグレードする場合で、イメージソースごとに異なる認証情報が必要な場合は、それらのシステムを別のアップグレードに含めてください。</block>
+  <block id="42bfcf85094a94c9a1f4c81d54e1dffa" category="list-text">*次へ*を選択して、*確認*ステップに進みます。</block>
+  <block id="ce443b229646ee34f5684a766364c679" category="list-text">Consoleのローカル展開ISOを<block ref="507683dced259d5417b8876aa25c58a0" category="inline-link-rx"></block>からダウンロードします。</block>
 </blocks>
