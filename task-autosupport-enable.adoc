@@ -29,9 +29,10 @@ NOTE: Consoleのローカル展開では、AutoSupportが自動的に有効に�
 
 
 .手順
-. システム構成ページを表示するには、*管理 > Console*を選択します。
-. AutoSupport 設定ページを開くには、*AutoSupport メッセージ* タイルの *編集* を選択します。
+. *管理 > Console > 設定* を選択します。
+. *システム構成*ページで、*AutoSupport*タイルの*編集*を選択して、*AutoSupportの設定*ページを開きます。
 . AutoSupportの設定を確認してください。
 . 設定を変更するには、AutoSupportメッセージを有効にするチェックボックス、または送信する曜日と時刻を更新します。
 . *保存*を選択して、AutoSupport構成を保存します。
+. AutoSupportメッセージをオフにするには、*AutoSupport*タイルの*削除*を選択し、確認画面で*削除*を選択します。これにより、AutoSupportメッセージが無効になり、週間スケジュールが削除されます。
 

@@ -808,11 +808,9 @@
   <block id="06587e130f2573d73d4c83b07927ac0a" category="summary">インベントリを使用して、フリートの健全性を監視し、NetApp Console ローカル展開のストレージリソースを調査します。</block>
   <block id="e56474be30ef1a35f6e451dfc589e00a" category="doc">NetApp Console ローカル展開でインベントリを使用してフリートを監視する</block>
   <block id="5e1ae8951678fa66ac9ad0234257477f" category="section-title">アクセスインベントリ</block>
-  <block id="6eefe6ec902f2dd4b60f82062bd3d595" category="paragraph">Console のローカル展開では、以下を含む複数の場所から *Inventory* にアクセスできます：</block>
   <block id="053344bd7bfa9504698192aed30ee67f" category="list-text">ホームページ</block>
   <block id="8f2dbb67d4204ea53303d86e5e75da25" category="list-text">フリート概要ページ</block>
   <block id="8587734e760fdaa43d1c5a4b8281b6fe" category="list-text">フリートヘルスカードと関連するインベントリビュー</block>
-  <block id="6c7e3469a42cee98a00b34a53b670e03" category="paragraph">*Inventory* にアクセスする場所によって、表示されるスコープは組織レベルまたはフリートレベルになります。</block>
   <block id="25257a9223fd29d78403aead226f8849" category="section-title">在庫ビュー</block>
   <block id="0ff92b7c7f54997022764e54ba8045f0" category="paragraph">*インベントリ*は、ストレージ環境のさまざまな側面を分析するのに役立つ複数のビューを提供します。</block>
   <block id="5fa8031bf6eb0c775e31c6abbbe4eecd" category="list-text">ストレージの使用状況を表示し、ストレージリソースを消費しているシステム、ボリューム、その他のストレージオブジェクトを特定します。</block>
@@ -1909,7 +1907,6 @@
   <block id="caf31aad62e1cb6818026d94f0cddefc" category="list-text">アラートがトリガーされた期間をカバーする時間範囲を入力し、*分析*を選択して分析結果を表示します。<block ref="8abfd8e6ef83a7a1339d62c46936fd02" category="inline-link-macro-rx"></block></block>
   <block id="b5476a3332991d6422e9463b2f6caccf" category="section-title">アラートをCSVファイルにエクスポート</block>
   <block id="8b31001f30769b4338db3f44bc924eb7" category="paragraph">NetApp Console のローカルデプロイメントのアラートリストを CSV ファイルにエクスポートして、オフラインでの分析やレポート作成に使用します。エクスポートされるデータには、現在のスコープ（組織またはフリート）、検索テキスト、およびフィルターが反映されます。</block>
-  <block id="1d95ecbe14ee47d67e205ee33e36a686" category="list-text">*Health &gt; Alerts* を選択し、*アラート* タブを選択します。</block>
   <block id="d6cc7ecaf99ebedc1619694f02484ed1" category="list-text">対象範囲（組織またはフリート）を設定し、エクスポートに含めるフィルターや検索テキストを適用します。</block>
   <block id="e63999cd2f19bd68b28ba52d45cdb298" category="list-text">アラートリストをCSVファイルにエクスポートするには、ダウンロードアイコンを選択してください。</block>
   <block id="59dc8bb89584be10cae9ffbd4a839df8" category="summary">ワークロードアナライザーを使用してボリュームの容量とスナップショットの増加を調査し、物理スペース、ストレージ効率、スナップショット予約の傾向を把握します。</block>
@@ -2000,9 +1997,6 @@
   <block id="5ed73c40c759e235b6776aafe3813777" category="paragraph">通知配信チャネルを設定した後、通知ルールを設定し、それらを異なるチャネルに割り当てることができます。<block ref="7300cc03ff3e804a2fad02a3adcfe081" category="inline-link-macro-rx"></block>。</block>
   <block id="520bcdd4e9c97f976d806d169b2c92c7" category="section-title">メールサーバーの設定</block>
   <block id="52ac57e0f953eeb5df6e0ab4a90de365" category="paragraph">メールサーバーを設定すると、コンソールのローカル展開では、通知、アラート、およびユーザー招待がそのメールサーバー経由で送信されます。コンソールのローカル展開では、SMTPメールサーバーがサポートされており、既存の社内メールサーバー、またはサードパーティのメールサービスを使用できます。</block>
-  <block id="e0b35a2102d6acbde6cc6c48c907a9cc" category="list-text">*「管理」&gt;「コンソール」*を選択してください。</block>
-  <block id="62b62e1ea6d89dd39354ef8d48d8eb85" category="list-text">「設定」を選択して、システム設定ページを開きます。</block>
-  <block id="53b0b3180c8d1b71f5bf25972bf2bd21" category="list-text">「メールサーバー」セクションで、「設定」を選択します。</block>
   <block id="5b466741240128b49568655d40d4fa0f" category="list-text">メールサーバーの接続情報を入力してください：</block>
   <block id="f46d7dd63b2a152a1cc8571ad0dc9aa4" category="list-text">送信者名と送信者のメールアドレスを追加してください。</block>
   <block id="161cd7899d5d1b9041ea920ea8b157f8" category="list-text">*SMTP ホスト*：SMTP サーバーのホスト名または IP アドレス。複数のサーバーがある場合は、プライマリサーバーを入力してください。</block>
@@ -2019,7 +2013,6 @@
   <block id="6a254a34bb4844c3f68630aa0250b116" category="section-title">ウェブフックを設定する</block>
   <block id="40654a9753bb71b1c30d40fe1fcb0377" category="paragraph">Webhookを作成すると、ストレージ管理者ロールを持つユーザーは、それを特定のアラートルールに割り当てることができます。例えば、重要なアラートはメールで送信しつつ、すべてのアラートをWebhook経由でサードパーティの監視ツールに送信するといったことが可能です。</block>
   <block id="c76ed5bb2c235cb306a09b26dd9c4d3b" category="paragraph">コンソールのローカル展開がネットワーク経由で受信アプリケーションに到達できることを確認し、エンドポイントURL、HTTPメソッド、およびそのアプリケーションが必要とする認証情報や証明書の詳細情報を収集します。</block>
-  <block id="932e8d77de28ff9bd7d0da9a495ef9af" category="list-text">「Webhook integration」セクションで、「Configure」を選択します。</block>
   <block id="4a36456d1fa99ad38c72dfb91c86863b" category="list-text">ウェブフックに必要な詳細情報を入力してください：</block>
   <block id="b4daad23334b6e013506d0fa4d94c56c" category="list-text">ウェブフックを表す分かりやすい名前。</block>
   <block id="d426db0290c87b64679b95c913ab1863" category="list-text">受信側アプリケーションから提供されるエンドポイントURL。</block>
@@ -4887,8 +4880,6 @@
   <block id="0ee43194a9fd0db0cd832caba2ccb8be" category="inline-link-macro">NetAppサポートと共有するためにログファイルを手動で送信する方法について説明します。</block>
   <block id="12f583767ed477531fadae4052fd6356" category="paragraph">必要に応じて、AutoSupportメッセージを手動で送信することもできます。<block ref="16d9b6f5f536d173eab47f292623aa96" category="inline-link-macro-rx"></block>。</block>
   <block id="bc26d96eac07f25559a4b39fade9a9da" category="admonition">Consoleのローカル展開では、AutoSupportが自動的に有効になります。このタスクを使用して、設定を確認したり、メッセージの送信タイミングを変更したりできます。</block>
-  <block id="820e2401cd628a6dc49063b80fcfc944" category="list-text">システム構成ページを表示するには、*管理 &gt; Console*を選択します。</block>
-  <block id="ae710cf7d300d59bd5d3056f35631fd6" category="list-text">AutoSupport 設定ページを開くには、*AutoSupport メッセージ* タイルの *編集* を選択します。</block>
   <block id="bb6270ca8f40cd04fa4cabae76a7185b" category="list-text">AutoSupportの設定を確認してください。</block>
   <block id="b8ebf6711f4de47683d6355e5000d8d2" category="list-text">設定を変更するには、AutoSupportメッセージを有効にするチェックボックス、または送信する曜日と時刻を更新します。</block>
   <block id="c0b8a1574b3725119a11b1b72beb959a" category="list-text">*保存*を選択して、AutoSupport構成を保存します。</block>
@@ -4974,8 +4965,6 @@
   <block id="016c9e726d8d0f0f2fb824d2f7a070c0" category="paragraph">Webhookは監査ログも受信できます。<block ref="d2e0a3d8152d248f898f879b31e346e5" category="inline-link-macro-rx"></block>。</block>
   <block id="4113de2531ea56cfe9b60b237819e58c" category="admonition">Consoleローカル展開では、Webhookエンドポイントへのアクセス制御は適用されません。エンドポイントURLにアクセスできるユーザーまたはシステムは、アラートデータまたは監査データを受信します。受信アプリケーションへのアクセスは、そのアプリケーション独自のアクセス制御機能を通じて、承認されたユーザーのみに制限されるようにしてください。</block>
   <block id="f13546ccf9cd2bcfb88ee0f6efa6c874" category="paragraph">認証ヘッダーやトークンなどのWebhook認証情報は、Consoleローカル展開の秘密保管庫に保存されます。スーパー管理者または組織管理者ロールを持つユーザーのみが認証情報の値を表示できます。その他のロールでは、Webhook名、エンドポイント、および配信ステータスのみが表示されます。Webhook認証情報のローテーションは、管理者が手動で開始するアクションです。Consoleローカル展開では、認証情報は自動的にローテーションされません。</block>
-  <block id="e9e08b839bc6adaf1efbfcf9835695ce" category="list-text">*概要*：Webhook の用途。通知ルーティングや監査ログルーティングなど。</block>
-  <block id="ccef0630b9f66d8df2f559be3f13652a" category="paragraph">設定済みの各ウェブフックには、最後の配信成功時刻、エラー概要を含む最後の配信失敗時刻、および過去24時間の配信成功率が表示されるため、設定ページから離れることなくウェブフックが正常に動作していることを確認できます。</block>
   <block id="148b41bd458b5a309a4fdd578a74a415" category="paragraph">受信側のアプリケーションが監査ログを継続的に受信できるように、Webhookのエンドポイント、証明書、ヘッダー、またはフォーマットを更新してください。</block>
   <block id="ca5c197cd7d8a29e70b62eb6148b06ee" category="list-text">ウェブフックの行の最後にある*…*メニューを選択し、*宛先を編集*を選択します。</block>
   <block id="6483489cea9a5e4874949c5deb05478a" category="list-text">エンドポイントのURL、証明書、ヘッダー、またはフォーマットを変更します。</block>
@@ -5243,7 +5232,6 @@
   <block id="bb405ba652d0d1a2ee9da13cad2212af" category="paragraph">Consoleで証明書署名要求（CSR）を生成するか、既存の認証局署名付き証明書をインストールできます。</block>
   <block id="c78e638bcf0018fb4621874e247f81e5" category="section-title">CSRを生成し、CA署名付き証明書をインストールする</block>
   <block id="4fbaadd85fbc518c089ec4947c683c68" category="paragraph">Consoleで証明書署名要求（CSR）を生成すると、Consoleのローカル環境にキーペアが保存され、証明書のインストール時に秘密鍵が取得されます。</block>
-  <block id="8a0af1884ceca11591a68df35f8301a0" category="list-text">*設定*ページで、*証明書*タイルから*編集*を選択します。</block>
   <block id="7b0d4c807c96efe64fe9e2f153bf157f" category="list-text">*セキュリティ証明書の構成*ページで、Consoleローカルデプロイメントホストのホスト名またはDNS（共通名）を入力し、*CSRの生成*を選択します。</block>
   <block id="b3c05dd8a4c3f6c88f019657a79fed51" category="paragraph">Consoleは証明書署名要求を表示します。</block>
   <block id="b8f30cb8519b769ff7f46573bd898cb2" category="list-text">CSRを使用して、認証局（CA）に証明書要求を送信します。</block>
@@ -5259,7 +5247,6 @@
   <block id="9cffd816b9e9fb7ae773568721480953" category="list-text"><block ref="a64b7311c112ce7514ed8cc1d84856e0" category="inline-xref-macro-rx"></block> または <block ref="d937f292002440c9fb46cc5c8a1034ec" category="inline-xref-macro-rx"></block> の手順に従ってください。</block>
   <block id="49c0f39343668c71b712a091bc336528" category="section-title">CA署名証明書の詳細を表示する</block>
   <block id="c5804492e3f80d61627e61ba1b745ecb" category="paragraph">CA署名証明書の詳細を表示することで、有効期限やその他の関連情報を確認できます。</block>
-  <block id="d616915579515ba611c74b97bd87a131" category="list-text">*設定*ページで、*証明書*タイルから*表示*を選択します。</block>
   <block id="4cce1feb59fb7acbc059ad71c9f7d0c3" category="summary">ローカル システムまたはコンテンツ ライブラリから OVA を導入して、VMware vCenter に NetApp Console のローカル導入をインストールします。</block>
   <block id="8134d1223459058f211e5a6511aa4c3d" category="doc">OVA から VMware vCenter に NetApp Console ローカル展開をインストールする</block>
   <block id="4ca23535cdb5307fc6f8ddcb4c08ee80" category="paragraph">組織のインフラストラクチャ内でストレージ管理操作を維持するために、VMware vCenter に NetApp Console のローカル デプロイメントをデプロイします。</block>
@@ -5477,11 +5464,8 @@
   <block id="d161c1aa38fabc3fa35ff46142dd493c" category="list-text">透過型プロキシ サーバ</block>
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">明示的なプロキシ サーバ</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">プロキシ経由のアクセスを必要とするネットワークポリシーに対応するため、Consoleローカル展開の送信インターネットトラフィックを組織のプロキシ経由でルーティングします。</block>
-  <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">*システム構成*ページで、*プロキシ*タイルから*編集*を選択します。</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">プロキシの種類を選択してください。明示的か透過的のどちらかを選択できます。選択したタイプによって、その後の設定手順が決まります。</block>
   <block id="f0440f65a65876fb5efcc18a80268319" category="list-text">プロキシの種類として明示的なプロキシを選択した場合：</block>
-  <block id="dabc8d2c79f6529ca393b4b3d4f75805" category="list-text">*プロキシを有効にする*を選択します。</block>
-  <block id="434e285b9f68e201d6349ad600cd38ad" category="list-text">HTTPプロキシ サーバとポートを指定します。</block>
   <block id="3eb6820c57a71b9639c0b19f4b90b622" category="list-text">プロキシ サーバで必要な場合は、PEM形式の証明書ファイルをアップロードします。</block>
   <block id="171f8a49eb979bf28bd9fc46b3995e2e" category="list-text">サーバがベーシック認証を要求する場合は、ユーザ名とパスワードを指定してください。</block>
   <block id="80bba58d673fb4fcbcf926f928bf80c7" category="list-text">ドメインユーザーの場合は、次のように \ のASCIIコードを入力する必要があります：domain-name%92user-name</block>
@@ -5490,7 +5474,6 @@
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">透過プロキシ サーバ用のPEM形式の証明書ファイルをアップロードします。</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">Consoleのローカル展開に使用するプロキシ サーバを更新する</block>
   <block id="1ba0131e464bb2a4506d68c5c4ca9a79" category="paragraph">プロキシ設定が変更された場合は、ネットワークに合わせて設定を更新することで、Consoleローカル展開のインターネットアクセスとAutoSupportの配信を維持します。</block>
-  <block id="4c77e98918d6d304ad23355ad01f917e" category="list-text">必要に応じて、プロキシの種類、サーバアドレス、ポート、または認証情報を更新してください。</block>
   <block id="75b01958c6e05268ce4d2df4330a0a23" category="list-text">変更を適用するには、*保存*を選択してください。</block>
   <block id="ac805856cd521af8945374201df6d649" category="summary">ソフトウェアのインストール、組織の作成、統合の設定、データサービスの設定を行って、NetApp Consoleのローカル展開をセットアップします。</block>
   <block id="442c2b34db4d1c752dc611d257205940" category="doc">NetApp Consoleローカル展開設定のクイックスタート</block>
@@ -5761,4 +5744,20 @@
   <block id="217b721941aec82a600bd6e06b9e20ef" category="list-text">Consoleローカル展開にすでに存在するシステムと、移行するシステムの合計は、展開サイズの制限を下回っている必要があります：Smallの場合は10未満、Mediumの場合は40未満、Large（プレビュー）の場合は80未満<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
   <block id="23cf51760a45ebc873219b09609e6189" category="paragraph">Consoleローカル展開にすでに存在するシステムと、移行対象として選択したシステムの合計が、展開サイズの制限を下回っていることを確認してください：Smallの場合は10未満、Mediumの場合は40未満、Large（プレビュー）の場合は80未満です。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
   <block id="30ef76c3ee7e72f7113b13f10b5abf51" category="list-text">「リソースの確認と検証」ページで、各セクションを確認し、必要に応じて選択内容を更新してください。デフォルトでは、Consoleローカルデプロイメントで対象となるすべてのリソースが選択されます。すでにConsoleローカルデプロイメントにあるシステムと選択したシステムの合計がデプロイメントサイズの上限に達すると、「クラスター」セクションにエラーが表示され、「検証」と「次へ」がブロックされます。合計が上限を下回るまでクラスターのチェックボックスをオフにし、「検証」を選択してください。</block>
+  <block id="0fc9278ea68e2fab643b9987600caed5" category="paragraph">*インベントリ*を開くには、*ストレージ &gt; フリート &gt; インベントリ*を選択します。1つのフリートまたはすべてのフリートを表示するには、*フリート*フィルタを使用します。</block>
+  <block id="48f86d7259ba5f8b09ddc23e76fd28fb" category="paragraph">また、次のようなConsoleローカル展開の他のいくつかの領域から*インベントリ*を開くこともできます：</block>
+  <block id="9a9c6a4512e8e21f6234a522529fda0e" category="list-text">*ヘルス &gt; アラート &gt; 概要*を選択し、次に*アラート*タブを選択します。</block>
+  <block id="54f88a1e0f77b451b987e349f1f928db" category="list-text">*管理 &gt; Console &gt; 設定* を選択します。</block>
+  <block id="6c4c19f9c6b5a876d1d22d6006932782" category="list-text">*システム構成*ページで、*AutoSupport*タイルの*編集*を選択して、*AutoSupportの設定*ページを開きます。</block>
+  <block id="3a7588aa245a5d3f75f945a4b3aa9ad9" category="list-text">AutoSupportメッセージをオフにするには、*AutoSupport*タイルの*削除*を選択し、確認画面で*削除*を選択します。これにより、AutoSupportメッセージが無効になり、週間スケジュールが削除されます。</block>
+  <block id="775b4930fb50e980f5070c2db001479a" category="list-text">「システム構成」ページで、「メールサーバー」タイルの「構成」を選択します。</block>
+  <block id="52b45668765ea94b1b530fa13c94bfc8" category="list-text">*システム構成*ページで、*メールサーバー*タイルの*編集*を選択します。</block>
+  <block id="67350c2ec37e255939c92f41e7bcee2d" category="list-text">*システム構成*ページで、*Webhooks*タイルの*構成*を選択します。</block>
+  <block id="42db73a0658b1ec3ef9c072d80224f8f" category="list-text">「システム構成」ページで、「セキュリティ証明書」タイルの「構成」を選択します。</block>
+  <block id="f8f6169f2be8040b72abbef27a6b7015" category="list-text">*システム構成*ページで、*セキュリティ証明書*タイルの*証明書の表示*を選択します。</block>
+  <block id="0e8db7e22ecd7bf3e8753391fd7b20ba" category="list-text">「システム構成」ページで、「プロキシ」タイルの「構成」を選択します。</block>
+  <block id="24297f3de4a3afefa4835e93a930143b" category="list-text">ネットワークプロキシとポートを指定してください。</block>
+  <block id="c4eb224b20c8201b8b2872700d6ecb90" category="list-text">「設定」を選択します。</block>
+  <block id="fd47822c90e3f37a5de782c6f7fa095e" category="list-text">*システム構成*ページで、*プロキシ*タイルの*編集*を選択します。</block>
+  <block id="807c886dc9894a46e3d24c59872523a0" category="list-text">必要に応じて、プロキシの種類、ネットワークプロキシ、ポート、または認証の詳細を更新してください。</block>
 </blocks>
